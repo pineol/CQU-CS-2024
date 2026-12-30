@@ -1,0 +1,948 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>操作系统练习题库-分组15</title><style>body{max-width:1000px;margin:32px auto;padding:20px;font:17px/1.8 system-ui}article{border-top:1px solid #bbb;padding:20px 0}img{max-width:100%}pre{white-space:pre-wrap}blockquote{background:#eef4f8;padding:12px}input{padding:12px;width:80%}</style><h1>操作系统练习题库-分组15</h1><p>来源：chyyuu/os_course_exercise_library。原文离线整理，保留原有答案标记和出处；未逐题校对，不作为重庆大学试卷。保留 86 道题。首行数字为原题型标记。原题权利归出题单位或个人，仓库说明其他题目答案采用 CC-BY-SA。图片已嵌入文件。</p><p><a href="https://github.com/chyyuu/os_course_exercise_library/tree/72158a56c18979688c22301a155ab923b3a16c12/data/md/15">原始来源</a></p><input id="q" placeholder="搜索题目或知识点"><article><h2>原题编号 1401.md</h2><p>4
+空闲物理页面的组织数据结构是什么？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1402.md</h2><p>4
+置换算法的接口数据结构？ <br />
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>swap_manager</p>
+</blockquote></article><article><h2>原题编号 1403.md</h2><p>4
+(spoc) 请参考lab3_result的代码，思考如何在lab3_results中实现clock算法，并给出你的概要设计方案，可4人一个小组，说明你的方案中clock算法与LRU算法上相比，潜在的性能差异性。并进一说明LRU算法在lab3实现的可能性评价（给出理由）。
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1404.md</h2><p>4
+(spoc) 理解内存访问的异常。在x86中内存访问会受到段机制和页机制的两层保护，请基于lab3_results的代码（包括lab1的challenge练习实现），请实践并分析出段机制和页机制各种内存非法访问的后果。，可4人一个小组，，找出尽可能多的各种内存访问异常，并在代码中给出实现和测试用例，在执行了测试用例后，ucore能够显示出是出现了哪种异常和尽量详细的错误信息。请在说明文档中指出：某种内存访问异常的原因，硬件的处理过程，以及OS如何处理，是否可以利用做其他有用的事情（比如提供比物理空间更大的虚拟空间）？哪些段异常是否可取消，并用页异常取代？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1405.md</h2><p>2
+进程与程序的关系描述正确的是（） s1
+- [x] A.进程是指一个具有一定独立功能的程序在一个数据集合上的一次动态执行过程
+- [ ] B.进程是一个具有一定独立功能的程序
+- [ ] C.程序是一个动态执行的进程
+- [x] D.进程包含了正在运行的一个程序的所有状态信息</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>AD</p>
+</blockquote></article><article><h2>原题编号 1406.md</h2><p>2
+关于进程控制块的描述正确的是（） s2
+- [x] A.操作系统用进程控制块来描述进程的基本情况以及运行变化的过程
+- [x] B.进程控制块是进程存在的唯一标志
+- [x] C.每个进程都在操作系统中有一个对应的进程控制块
+- [x] D.操作系统管理控制进程运行所用的信息集合是进程控制块</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD</p>
+</blockquote></article><article><h2>原题编号 1407.md</h2><p>2
+关于进程的生命周期的描述正确的是（） s3
+- [x] A.内核选择一个就绪态的进程，让它占用处理机并执行，此时进程处于运行态
+- [x] B.进程请求并等待系统服务，无法马上完成，此时进程处于等待态
+- [x] C.进程执行的当前时间片用完了，此时进程处于就绪态
+- [x] D.进程退出了，但还没被父进程回收，此时进程处于zombie态</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD</p>
+</blockquote></article><article><h2>原题编号 1408.md</h2><p>2
+操作系统来维护一组队列，表示系统中所有进程的当前状态，有关管理进程的描述正确的是（） s5
+- [x] A.就绪态进程维护在进程就绪队列中
+- [x] B.等待态进程维护在进程等待队列中
+- [ ] C.运行态进程维护在进程运行队列中
+- [ ] D.zombie态进程不在任何队列中</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>AB</p>
+</blockquote></article><article><h2>原题编号 1409.md</h2><p>2
+有关线程或进程的描述正确的是（） s6
+- [x] A.进程是资源分配单位，线程是CPU调度单位
+- [x] B.进程拥有一个完整的资源平台，而线程只独享指令流执行的必要资源，如寄存器和栈
+- [x] C.线程能减少并发执行的时间和空间开销
+- [x] D.同一进程的各线程间共享内存和文件资源，可不通过内核进行直接通信</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD</p>
+</blockquote></article><article><h2>原题编号 1410.md</h2><p>2
+常见的线程种类有() s7
+- [x] A.用户线程
+- [x] B.内核线程
+- [x] C.轻量级进程</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABC</p>
+</blockquote></article><article><h2>原题编号 1411.md</h2><p>2
+内核线程的描述正确的是() s8
+- [x] A.由内核维护内核线程的线程控制块
+- [ ] B.由用户线程库维护内核线程的线程控制块
+- [ ] C.内核无法调度内核线程
+- [ ] D.内核线程间无法共享所属进程的资源</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>A</p>
+</blockquote></article><article><h2>原题编号 1412.md</h2><p>4
+(spoc)设计一个简化的进程管理子系统，可以管理并调度如下简化进程.给出了<a href="&quot;https://github.com/chyyuu/ucore_lab/blob/master/related_info/lab4/process-concept-homework.py">参考代码</a>，请理解代码，并完成＂YOUR CODE"部分的内容．　可２个人一组</p>
+<h2>进程的状态</h2>
+<pre><code>    RUNNING - 进程正在使用CPU
+    READY - 进程可使用CPU
+    DONE - 进程结束
+</code></pre>
+<h2>进程的行为</h2>
+<pre><code>    使用CPU,
+    发出YIELD请求,放弃使用CPU
+</code></pre>
+<h2>进程调度</h2>
+<pre><code>    使用FIFO/FCFS：先来先服务,
+        先查找位于proc_info队列的curr_proc元素(当前进程)之后的进程(curr_proc+1..end)是否处于READY态，
+        再查找位于proc_info队列的curr_proc元素(当前进程)之前的进程(begin..curr_proc-1)是否处于READY态
+        如都没有，继续执行curr_proc直到结束
+</code></pre>
+<h2>关键模拟变量</h2>
+<pre><code>    进程控制块
+    PROC_CODE = 'code_'
+    PROC_PC = 'pc_'
+    PROC_ID = 'pid_'
+    PROC_STATE = 'proc_state_'
+</code></pre>
+<ul>
+<li>当前进程 curr_proc</li>
+<li>进程列表：proc_info是就绪进程的队列（list），</li>
+<li>在命令行（如下所示）需要说明每进程的行为特征：（１）使用CPU ;(2)等待I/O</li>
+</ul>
+<pre><code>    -l PROCESS_LIST, --processlist= X1:Y1,X2:Y2,...
+    X 是进程的执行指令数; 
+    Ｙ是执行CPU的比例(0..100) ，如果是100，表示不会发出yield操作
+</code></pre>
+<pre><code>进程切换行为：系统决定何时(when)切换进程:进程结束或进程发出yield请求
+</code></pre>
+<h2>进程执行</h2>
+<pre><code>instruction_to_execute = self.proc_info[self.curr_proc][PROC_CODE].pop(0)
+</code></pre>
+<h2>关键函数</h2>
+<pre><code>    系统执行过程：run
+    执行状态切换函数:　move_to_ready/running/done　
+    调度函数：next_proc
+</code></pre>
+<h2>执行实例</h2>
+<p>例１</p>
+<pre><code>$./process-simulation.py -l 5:50
+Process 0
+  yld
+  yld
+  cpu
+  cpu
+  yld
+
+Important behaviors:
+  System will switch when the current process is FINISHED or ISSUES AN YIELD
+Time     PID: 0 
+  1     RUN:yld 
+  2     RUN:yld 
+  3     RUN:cpu 
+  4     RUN:cpu 
+  5     RUN:yld
+</code></pre>
+<p>例２</p>
+<pre><code>$./process-simulation.py  -l 5:50,5:50
+Produce a trace of what would happen when you run these processes:
+Process 0
+  yld
+  yld
+  cpu
+  cpu
+  yld
+
+Process 1
+  cpu
+  yld
+  cpu
+  cpu
+  yld
+
+Important behaviors:
+  System will switch when the current process is FINISHED or ISSUES AN YIELD
+Time     PID: 0     PID: 1 
+  1     RUN:yld      READY 
+  2       READY    RUN:cpu 
+  3       READY    RUN:yld 
+  4     RUN:yld      READY 
+  5       READY    RUN:cpu 
+  6       READY    RUN:cpu 
+  7       READY    RUN:yld 
+  8     RUN:cpu      READY 
+  9     RUN:cpu      READY 
+ 10     RUN:yld      READY 
+ 11     RUNNING       DONE
+</code></pre>
+<ul>
+<li>[x]</li>
+</ul>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1413.md</h2><p>4
+什么是进程？什么是程序？
+- [x]</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1414.md</h2><p>4
+程序和进程联系和区别是什么？
+- [x]</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1415.md</h2><p>4
+进程控制块的功能是什么？
+- [x]</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1416.md</h2><p>4
+进程控制块中包括什么信息？
+- [x]</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1417.md</h2><p>4
+进程生命周期中的相关事件有些什么？它们对应的进程状态变化是什么？
+- [x]</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1418.md</h2><p>4
+进程切换过程中的几个关键代码分析
+- [x]</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1419.md</h2><p>4
+时钟中断触发调度函数的启动
+- [x]</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1420.md</h2><p>4
+当前进程的现场保存代码
+- [x]</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1421.md</h2><p>4
+进程切换代码 　＞　下一个运行进程的现场恢复
+- [x]</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1422.md</h2><p>4
+运行、就绪和等待三种状态的含义？
+- [x]</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1423.md</h2><p>4
+分析的4个相关状态转换代码和状态修改代码
+- [x]</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1424.md</h2><p>4
+引入挂起状态的目的是什么？内存中的什么内容放到外存中，就算是挂起状态？
+- [x]</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1425.md</h2><p>4
+引入线程的目的是什么？什么是线程？
+- [x]</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1426.md</h2><p>4
+进程与线程的联系和区别是什么？
+- [x]</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1427.md</h2><p>4
+用户线程与内核线程的区别是什么？
+- [x]</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1428.md</h2><p>2
+关于进程切换描述正确的是（） s1
+- [x] A.进程切换会暂停当前运行进程，使其从运行状态变成就绪等其他状态
+- [x] B.进程切换要保存当前进程的上下文
+- [x] C.进程切换要恢复下一个进程的上下文
+- [ ] D.进程切换的进程上下文不包括CPU的寄存器等硬件信息</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABC</p>
+</blockquote></article><article><h2>原题编号 1429.md</h2><p>2
+关于创建新进程的描述正确的是（） s2
+- [x] A.fork() 创建子进程中，会复制父进程的所有变量和内存
+- [x] B.子进程的fork()返回0
+- [x] C.父进程的fork()在创建子进程成功后，返回子进程标识符
+- [x] D.fork() 创建子进程中，会复制父进程的页表</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD</p>
+</blockquote></article><article><h2>原题编号 1430.md</h2><p>2
+关于进程加载执行的描述正确的是（） s3
+- [x] A.系统调用exec( )加载新程序取代当前运行进程
+- [x] B.系统调用exec( )允许进程“加载”一个完全不同的程序，并从main开始执行
+- [x] C.exec调用成功时，它是相同的进程，但是运行了不同的程序
+- [x] D.exec调用成功时，代码段、堆栈和堆(heap)等完全重写了</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD</p>
+</blockquote></article><article><h2>原题编号 1431.md</h2><p>2
+有关管理进程等待的描述正确的是（） s４
+- [x] A.wait()系统调用用于父进程等待子进程的结束
+- [x] B.子进程结束时通过exit()向父进程返回一个值
+- [x] C.当某子进程调用exit()时,唤醒父进程，将exit()返回值作为父进程中wait的返回值
+- [x] D.进程结束执行时调用exit()，完成进程的部分占用资源的回收</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD</p>
+</blockquote></article><article><h2>原题编号 1432.md</h2><p>2
+下列叙述中正确的是() s2
+- [ ] A.lab５建立了用户进程，且0~3GB都是用户可访问空间，用户进程可进行正常读写
+- [ ] B.lab５建立了用户进程，且3GB～４GB都是内核可访问空间，内核可进行正常读写
+- [x] C.lab5中的第一个用户进程是内核创建的。
+- [x] D.lab5中的用户进程可通过fork创建新的用户进程。</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>CD</p>
+</blockquote></article><article><h2>原题编号 1433.md</h2><p>2
+lab5通过do_execve函数执行新的程序，为此需要完成（） s3
+- [x] A.更新用户进程的context
+- [x] B.更新用户进程的代码内容
+- [x] C.更新用户进程的数据内容
+- [ ] D.更新用户进程的页表基址</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABC</p>
+</blockquote></article><article><h2>原题编号 1434.md</h2><p>2
+lab5通过do_icode函数执行新的程序，为此需要完成（）s4
+- [x] A.设置用户堆栈
+- [x] B.修改页表
+- [x] C.根据ELF执行文件的格式描述分配内存并填写内容
+- [x] D.设置用户态的EFLAG寄存器不可屏蔽中断</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD</p>
+</blockquote></article><article><h2>原题编号 1435.md</h2><p>2
+关于进程管理的COW(Copy On Write)机制叙述正确的是（）s6
+- [ ] A.父进程创建子进程需要复制父进程的内存空间
+- [ ] B.父进程创建子进程需要给子进程分配内核堆栈
+- [ ] C.父进程创建子进程需要给子进程分配用户堆栈
+- [x] D.父进程创建子进程需要创建子进程的页表,但不复制父进程内存空间</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>A</p>
+</blockquote></article><article><h2>原题编号 1436.md</h2><p>1
+若当前进程因时间片用完而让出处理机时，该进程应转变为（）状态。 s1
+- (x) A.就绪
+- ( ) B.等待
+- ( ) C.运行
+- ( ) D.完成</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>A</p>
+</blockquote></article><article><h2>原题编号 1437.md</h2><p>1
+最高响应比优先算法的特点是（） s3
+- ( ) A.有利于短作业但不利于长作业
+- (x) B.有利于短作业又兼顾到长作业
+- ( ) C.不利于短作业也不利于长作业
+- ( ) D.不利于短作业但有利于长作业</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>B</p>
+</blockquote></article><article><h2>原题编号 1438.md</h2><p>1
+在单处理器的多进程系统中，进程什么时候占用处理器和能占用多长时间，取决于（） s4
+- ( ) A.进程相应的程序段的长度
+- ( ) B.进程总共需要运行时间多少
+- (x) C.进程自身和进程调度策略
+- ( ) D.进程完成什么功能</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>C</p>
+</blockquote></article><article><h2>原题编号 1439.md</h2><p>1
+时间片轮转调度算法是为了（） s4
+- (x) A.多个终端都能得到系统的及时响应
+- ( ) B.先来先服务
+- ( ) C.优先级高的进程先使用CPU
+- ( ) D.紧急事件优先处理</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>A</p>
+</blockquote></article><article><h2>原题编号 1440.md</h2><p>1
+下面关于硬时限（hard deadlines）和软时限（soft deadlines）的描述错误的是（）。s5
+- ( ) A.如果错过了硬时限，将会发生严重的后果
+- (x) B.硬时限是通过硬件实现的，软时限是通过软件实现的
+- ( ) C.如果软时限没有被满足，系统也可以继续运行
+- ( ) D.硬时限可以保证系统的确定性</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>B</p>
+</blockquote></article><article><h2>原题编号 1441.md</h2><p>1
+在基于优先级的可抢占的调度机制中，当系统强制使高优先级任务等待低优先级任务时，会发生（）s6
+- (x) A.优先级反转
+- ( ) B.优先级重置
+- ( ) C.系统错误
+- ( ) D.死循环</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>A</p>
+</blockquote></article><article><h2>原题编号 1442.md</h2><p>2
+lab6的调度过程包括() s2
+- [x] A.触发：trigger scheduling
+- [x] B.入队：‘enqueue’
+- [x] C.选取：pick up
+- [x] D.出队：‘dequeue’
+- [x] E.切换：process switch</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCDE</p>
+</blockquote></article><article><h2>原题编号 1443.md</h2><p>2
+lab6中涉及到的调度点包括（） s3
+- [x] A.proc.c:do_exit　户线程执行结束，主动放弃CPU
+- [x] B.proc.c:do_wait　用户线程等待子进程结束，主动放弃CPU
+- [x] C.proc.c::cpu_idle　idleproc内核线程选取一个就绪进程并切换
+- [x] D.ｔrap.c::trap　　若时间片用完，则设置need_resched为1，让当前进程放弃CPU</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD</p>
+</blockquote></article><article><h2>原题编号 1444.md</h2><p>2
+lab6调度算法支撑框架包括的函数指针有（）s4
+- [x] A.(enqueue)(struct run_queue rq, …);
+- [x] B.(dequeue)(struct run_queue rq, …);
+- [x] C.(pick_next)(struct run_queue rq);
+- [x] D.(proc_tick)(struct run_queue rq, …);</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD</p>
+</blockquote></article><article><h2>原题编号 1445.md</h2><p>2
+lab6调度算法支撑框架中与时钟中断相关的函数指针有（）s4
+- [ ] A.(enqueue)(struct run_queue rq, …);
+- [ ] B.(dequeue)(struct run_queue rq, …);
+- [ ] C.(pick_next)(struct run_queue rq);
+- [x] D.(proc_tick)(struct run_queue rq, …);</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>D</p>
+</blockquote></article><article><h2>原题编号 1446.md</h2><p>2
+lab6中的RR调度算法在( )时对当前进程的完成时间片的递减 s5
+- [ ] A.等待进程结束
+- [ ] B.进程退出
+- [ ] C.进程睡眠
+- [x] D.进程被时钟中断打断</p>
+<p>知识点:进程和线程管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>D</p>
+</blockquote></article><article><h2>原题编号 1447.md</h2><p>1
+临界资源是什么类型的共享资源（） s2
+- ( ) A.临界资源不是共享资源
+- ( ) B.用户共享资源
+- (x) C.互斥共享资源
+- ( ) D.同时共享资源</p>
+<p>知识点:同步互斥
+出处:网络
+难度:1</p>
+<blockquote>
+<p>C</p>
+</blockquote></article><article><h2>原题编号 1448.md</h2><p>1
+操作系统中，两个或多个并发进程各自占有某种资源而又都等待别的进程释放它们所占有的资源的现象叫做什么（） s２
+- ( ) A.饥饿
+- (x) B.死锁
+- ( ) C.死机
+- ( ) D.死循环</p>
+<p>知识点:同步互斥
+出处:网络
+难度:1</p>
+<blockquote>
+<p>B</p>
+</blockquote></article><article><h2>原题编号 1449.md</h2><p>1
+共享变量是指（）访问的变量　s2
+- ( ) A.只能被系统进程
+- ( ) B.只能被多个进程互斥
+- ( ) C.只能被用户进程
+- (x) D.可被多个进程</p>
+<p>知识点:同步互斥
+出处:网络
+难度:1</p>
+<blockquote>
+<p>D</p>
+</blockquote></article><article><h2>原题编号 1450.md</h2><p>1
+要想进程互斥地进入各自的同类资源的临界区，需要（） s3
+- ( ) A.在进程间互斥使用共享资源
+- ( ) B.在进程间非互斥使用临界资源
+- (x) C.在进程间互斥地使用临界资源
+- ( ) D.在进程间不使用临界资源</p>
+<p>知识点:同步互斥
+出处:网络
+难度:1</p>
+<blockquote>
+<p>C</p>
+</blockquote></article><article><h2>原题编号 1451.md</h2><p>2
+锁的实现方法有哪几种（） s4
+- [x] A.禁用中断
+- [x] B.软件方法
+- [ ] C.添加硬件设备
+- [x] D.原子操作指令</p>
+<p>知识点:同步互斥
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABD</p>
+</blockquote></article><article><h2>原题编号 1452.md</h2><p>2
+一个进程由阻塞队列进入就绪队列，可能发生了哪种情况（） s5
+- [x] A.一个进程释放一种资源
+- [ ] B.系统新创建了一个进程
+- [ ] C.一个进程从就绪队列进入阻塞队列
+- [ ] D.一个在阻塞队列中的进程被系统取消了</p>
+<p>知识点:同步互斥
+出处:网络
+难度:1</p>
+<blockquote>
+<p>A</p>
+</blockquote></article><article><h2>原题编号 1453.md</h2><p>1
+如果有5个进程共享同一程序段，每次允许3个进程进入该程序段，若用PV操作作为同步机制则信号量S为-1时表示什么（） s1
+- ( ) A.有四个进程进入了该程序段
+- ( ) B.有一个进程在等待
+- (x) C.有三个进程进入了程序段，有一个进程在等待
+- ( ) D.有一个进程进入了该程序段，其余四个进程在等待</p>
+<p>知识点:信号量与管程
+出处:网络
+难度:1</p>
+<blockquote>
+<p>C</p>
+</blockquote></article><article><h2>原题编号 1454.md</h2><p>1
+2元信号量可以初始化为（） s2
+- (x) A.0或1
+- ( ) B.0或-1
+- ( ) C.只能为1
+- ( ) D.任意值</p>
+<p>知识点:信号量与管程
+出处:网络
+难度:1</p>
+<blockquote>
+<p>A</p>
+</blockquote></article><article><h2>原题编号 1455.md</h2><p>1
+多个进程对信号量S进行了6次P操作，2次V操作后，现在信号量的值是-3，与信号量S相关的处于阻塞状态的进程有几个（） s2
+- ( ) A.1个
+- ( ) B.2个
+- (x) C.3个
+- ( ) D.4个</p>
+<p>知识点:信号量与管程
+出处:网络
+难度:1</p>
+<blockquote>
+<p>C</p>
+</blockquote></article><article><h2>原题编号 1456.md</h2><p>1
+(2011年全国统考)有两个并发执行的进程P1和P2，共享初值为1的变量x。P1对x加1，P2对x减一。加1和减1操作的指令序列分别如下所示,两个操作完成后，x的值（）。 s2</p>
+<pre><code>加一操作            减一操作
+Load R1,x          load R2,x
+inc R1             dec R2
+store x,R1         store x,R2
+</code></pre>
+<ul>
+<li>( ) A.可能为-1或3</li>
+<li>( ) B.只能为1</li>
+<li>(x) C.可能为0、1或2</li>
+<li>( ) D.可能为-1、0、1、1或2</li>
+</ul>
+<p>知识点:信号量与管程
+出处:网络
+难度:1</p>
+<blockquote>
+<p>C</p>
+</blockquote></article><article><h2>原题编号 1457.md</h2><p>2
+管程的主要特点有（） s3
+- [x] A.局部数据变量只能被管程的过程访问
+- [x] B.一个进程通过调用管程的一个过程进入管程
+- [ ] C.不会出现死锁
+- [x] D.在任何时候，只能有一个进程在管程中执行</p>
+<p>知识点:信号量与管程
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABD</p>
+</blockquote></article><article><h2>原题编号 1458.md</h2><p>1
+关于管程的叙述正确的是（） s3
+- (x) A.管程中的局部数据变量可以被外部直接访问
+- (x) A.当一个进程在管程中执行时，调用管程的其他进程都不会被阻塞
+- (x) A.在管程中的signal()与信号量中的signal()操作实现及意义完全相同
+- (x) A.管程通过使用条件变量提供对同步的支持，这些条件变量包含在管程中，并且只有管程才能访问</p>
+<p>知识点:信号量与管程
+出处:网络
+难度:1</p>
+<blockquote>
+<p>D</p>
+</blockquote></article><article><h2>原题编号 1459.md</h2><p>2
+ucore为支持内核中的信号量机制，需用到的支撑机制包括（） s2 底层支撑
+- [x] A.处理器调度
+- [x] B.屏蔽中断
+- [x] C.等待队列
+- [ ] D.动态内存分配</p>
+<p>知识点:lab7
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABC 需用到前三个，动态内存分配不是必须的</p>
+</blockquote></article><article><h2>原题编号 1460.md</h2><p>2
+ucore实现的信号量机制被用于（） s3 信号量设计与实现
+- [x] A.条件变量实现
+- [x] B.mm内存管理实现
+- [x] C.哲学家问题实现
+- [ ] D.中断机制实现</p>
+<p>知识点:lab7
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABC 中断机制是支持信号量的，所以不选</p>
+</blockquote></article><article><h2>原题编号 1461.md</h2><p>2
+关于ucore实现的管程和条件变量的阐述正确的是（） s4 管程和条件变量设计实现
+- [x] A.管程中采用信号量用于互斥操作
+- [x] B.管程中采用信号量用于同步操作
+- [x] C.管程中采用条件变量用于同步操作
+- [x] D.属于管程的共享变量访问的函数需要用互斥机制进行保护</p>
+<p>知识点:lab7
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD</p>
+</blockquote></article><article><h2>原题编号 1462.md</h2><p>2
+死锁产生的必要条件包括（） s1
+- [x] A.互斥
+- [x] A.持有并等待
+- [x] A.非抢占
+- [x] A.循环等待</p>
+<p>知识点:死锁
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD</p>
+</blockquote></article><article><h2>原题编号 1463.md</h2><p>2
+死锁处理方法主要包括（） s２
+- [x] A.死锁预防(Deadlock Prevention):确保系统永远不会进入死锁状态
+- [x] A.死锁避免(Deadlock Avoidance):在使用前进行判断，只允许不会出现死锁的进程请求资源
+- [x] A.死锁检测和恢复(Deadlock Detection &amp; Recovery)：在检测到运行系统进入死锁状态后，进行恢复
+- [x] A.由应用进程处理死锁：通常操作系统忽略死锁</p>
+<p>知识点:死锁
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD</p>
+</blockquote></article><article><h2>原题编号 1464.md</h2><p>1
+可以使用银行家算法_ 死锁。s3
+- ( ) A.预防
+- ( ) B.检测
+- ( ) C.解除
+- (x) D.避免</p>
+<p>知识点:死锁
+出处:网络
+难度:1</p>
+<blockquote>
+<p>D 是死锁避免</p>
+</blockquote></article><article><h2>原题编号 1465.md</h2><p>1
+对于进程个数为n，资源类型为m的死锁检测算法的时间复杂度为（） s4
+- (x) A.O(m<em>n^2)
+- ( ) B.O(m^2</em>n)
+- ( ) C.O(m^2<em>n^2)
+- ( ) D.O(m</em>n)</p>
+<p>知识点:死锁
+出处:网络
+难度:1</p>
+<blockquote>
+<p>A 是O(m*n^2)</p>
+</blockquote></article><article><h2>原题编号 1466.md</h2><p>2
+关于进程通信原理的阐述正确的是（） s5
+- [x] A.进程通信是进程进行通信和同步的机制
+- [x] A.进程通信可划分为阻塞（同步）或非阻塞（异步）
+- [x] A.进程通信可实现为直接通信和间接通信
+- [x] A.进程通信的缓冲区是有限的</p>
+<p>知识点:进程间通信
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD</p>
+</blockquote></article><article><h2>原题编号 1467.md</h2><p>2
+关于信号和管道的进程通信机制的阐述正确的是（） s6
+- [x] A.信号（signal）是一种进程间的软件中断通知和处理机制
+- [x] B.信号的接收处理方式包括：捕获(catch)，忽略(Ignore)，屏蔽（Mask）
+- [x] C.管道（pipe）是一种进程间基于内存文件（或内存缓冲区 ）的通信机制
+- [ ] D.管道（pipe）的实现需要在磁盘文件系统上创建一个文件</p>
+<p>知识点:进程间通信
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD 管道（pipe）的实现只需基于内存即可。</p>
+</blockquote></article><article><h2>原题编号 1468.md</h2><p>2
+关于消息队列和共享内存的进程通信机制的阐述正确的是（） s7
+- [x] A.消息队列是由操作系统维护的以字节序列为基本单位的间接通信机制
+- [x] A.共享内存是把同一个物理内存区域同时映射到多个进程的内存地址空间的通信机制
+- [x] A.消息队列机制可用于进程间的同步操作
+- [x] A.共享内存机制可用于进程间的数据共享</p>
+<p>知识点:进程间通信
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD</p>
+</blockquote></article><article><h2>原题编号 1469.md</h2><p>2
+关于文件系统功能的阐述正确的是（） s1
+- [x] A.负责数据持久保存
+- [x] B.文件分配
+- [x] C.文件管理
+- [x] D.数据可靠和安全</p>
+<p>知识点:文件系统
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1470.md</h2><p>2
+打开文件时，文件系统要维护哪些信息（） s２
+- [x] A.文件指针
+- [x] B.打开文件计数
+- [x] C.文件访问权限
+- [x] D.文件位置和数据缓存</p>
+<p>知识点:文件系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD</p>
+</blockquote></article><article><h2>原题编号 1471.md</h2><p>2
+关于目录和别名的阐述正确的是（）s3
+- [x] A.目录是一类特殊的文件
+- [x] B.目录的内容是文件索引表&lt;文件名, 指向文件的指针&gt;
+- [x] C.可通过硬链接机制实现文件别名
+- [x] D.可通过软链接机制实现文件别名</p>
+<p>知识点:文件系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD</p>
+</blockquote></article><article><h2>原题编号 1472.md</h2><p>2
+虚拟文件系统可支持的具体文件系统包括（） s4
+- [x] A.磁盘文件系统
+- [x] B.设备文件系统
+- [x] C.网络文件系统
+- [x] D.系统状态文件系统（proc...）</p>
+<p>知识点:文件系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD</p>
+</blockquote></article><article><h2>原题编号 1473.md</h2><p>2
+关于文件缓存和打开文件的阐述正确的是（） s5
+- [x] A.打开文件后，可通过把文件数据块按需读入内存来减少IO操作次数
+- [x] B.文件数据块使用后被缓存在内存中，可用于再次读写，从而减少IO操作次数
+- [x] C.在虚拟地址空间中虚拟页面可映射到本地外存文件中，这样访问文件就像访问内存一样
+- [ ] D.多个进程打开同一文件进行读写访问不需要用锁机制进行互斥保护</p>
+<p>知识点:文件系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABC 文件是共享资源，对于写操作需要互斥保护</p>
+</blockquote></article><article><h2>原题编号 1474.md</h2><p>2
+关于文件分配的阐述正确的是（） s6
+- [x] A.连续分配会产生外碎片
+- [ ] B.链式分配会产生外碎片
+- [ ] C.索引分配会产生外碎片
+- [x] D.多级索引分配可支持大文件</p>
+<p>知识点:文件系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>AD 链式分配和索引分配不会产生外碎片</p>
+</blockquote></article><article><h2>原题编号 1475.md</h2><p>2
+关于冗余磁盘阵列(RAID, Redundant Array of Inexpensive Disks)的阐述正确的是（） s7
+- [x] A.采用RAID机制可提高磁盘IO的吞吐量(通过并行)
+- [x] B.采用RAID机制可提高磁盘IO的可靠性和可用性 (通过冗余)
+- [ ] C.采用RAID-0可提高磁盘IO的可靠性和可用性
+- [ ] D.采用RAID-1可提高磁盘IO的吞吐量</p>
+<p>知识点:文件系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>AB RAID-0提高并行性，RAID-1提高可靠性</p>
+</blockquote></article><article><h2>原题编号 1476.md</h2><p>2
+ucore实现的文件系统抽象包括（） s1 总体介绍
+- [x] A.文件
+- [x] B.目录项
+- [x] C.索引节点
+- [ ] D.安装点</p>
+<p>知识点:文件系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABC</p>
+</blockquote></article><article><h2>原题编号 1477.md</h2><p>1
+ucore实现的simple FS（简称SFS）采用的文件分配机制是（） s2 ucore 文件系统架构
+- ( ) A.连续分配
+- ( ) B.链式分配
+- (x) C.索引分配
+- ( ) D.位图分配</p>
+<p>知识点:文件系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>C 索引分配</p>
+</blockquote></article><article><h2>原题编号 1478.md</h2><p>2
+关于ucore实现的SFS阐述正确的是（） s3 Simple File System分析
+- [x] A.SFS的超级块保存在硬盘上，在加载simple FS时会读入内存中
+- [x] B.SFS的free map结构保存在硬盘上，表示硬盘可用的数据块（扇区）
+- [x] C.SFS的root-dir inode结构保存在硬盘上，表示SFS的根目录的元数据信息
+- [ ] D.硬盘上的SFS ，除保存上述三种结构外，剩下的都用于保存文件的数据内容</p>
+<p>知识点:文件系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABC 除了前三种结构，剩下的用于保存文件的inode, dir/file的data</p>
+</blockquote></article><article><h2>原题编号 1479.md</h2><p>2
+关于ucore实现的Virtual FS（简称VFS）阐述正确的是() s4 Virtual File System分析
+- [x] A.已支持磁盘文件系统
+- [x] B.已支持设备文件系统
+- [ ] C.已支持网络文件系统
+- [ ] D.已支持系统状态文件系统</p>
+<p>知识点:文件系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>AB 后两种可实现，但现在还没实现</p>
+</blockquote></article><article><h2>原题编号 1480.md</h2><p>2
+关于ucore文件系统支持的I/O 设备包括() s5 I/O 设备接口分析
+- [x] A.串口设备
+- [x] A.并口设备
+- [x] A.CGA设备
+- [x] A.键盘设备</p>
+<p>知识点:文件系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD</p>
+</blockquote></article><article><h2>原题编号 1481.md</h2><p>2
+字符设备包括（） s1
+- [x] A.键盘
+- [x] B.鼠标
+- [x] C.并口
+- [x] D.串口</p>
+<p>知识点:I/O子系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD</p>
+</blockquote></article><article><h2>原题编号 1482.md</h2><p>2
+块设备包括（） s1
+- [x] A.硬盘
+- [x] B.软盘
+- [x] C.光盘
+- [x] D.U盘</p>
+<p>知识点:I/O子系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD</p>
+</blockquote></article><article><h2>原题编号 1483.md</h2><p>2
+网络设备包括（） s1
+- [x] A.以太网卡
+- [x] B.wifi网卡
+- [x] C.蓝牙设备
+- [ ] D.网盘设备</p>
+<p>知识点:I/O子系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABC 网盘在模拟实现上应该算块设备</p>
+</blockquote></article><article><h2>原题编号 1484.md</h2><p>2
+关于CPU与设备的通信方式包括（） s2
+- [x] A.轮询
+- [x] B.设备中断
+- [x] C.DMA
+- [ ] D.PIPE</p>
+<p>知识点:I/O子系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABC PIPE是用于进程间通信</p>
+</blockquote></article><article><h2>原题编号 1485.md</h2><p>2
+关于IO数据传输的阐述正确的是（） s3
+- [x] A.程序控制I/O(PIO, Programmed I/O)通过CPU的in/out或者load/store传输所有数据
+- [x] B.DMA设备控制器可直接访问系统总线并直接与内存互相传输数据
+- [ ] C.DMA机制适合字符设备
+- [ ] D.PIO机制适合块设备</p>
+<p>知识点:I/O子系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>AB DMA机制适合块设备，PIO机制适合简单，低速的字符设备等</p>
+</blockquote></article><article><h2>原题编号 1487.md</h2><p>2
+在设备管理子系统中，引入缓冲区的目的主要有() s5 缓冲区
+- [x] A.缓和CPU与I/O设备间速度不匹配的矛盾
+- [x] B.减少对CPU的中断频率，放宽对CPU中断响应时间的限制
+- [x] C.解决基本数据单元大小（即数据粒度）不匹配的问题
+- [x] D.提高CPU和I/O设备之间的并行性</p>
+<p>知识点:I/O子系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD</p>
+</blockquote></article><script>document.querySelector("#q").oninput=function(){document.querySelectorAll("article").forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(this.value.toLowerCase()))}</script></html>

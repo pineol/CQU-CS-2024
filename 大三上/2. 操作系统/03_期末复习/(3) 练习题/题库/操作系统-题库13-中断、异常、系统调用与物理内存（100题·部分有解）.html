@@ -1,0 +1,838 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>操作系统练习题库-分组13</title><style>body{max-width:1000px;margin:32px auto;padding:20px;font:17px/1.8 system-ui}article{border-top:1px solid #bbb;padding:20px 0}img{max-width:100%}pre{white-space:pre-wrap}blockquote{background:#eef4f8;padding:12px}input{padding:12px;width:80%}</style><h1>操作系统练习题库-分组13</h1><p>来源：chyyuu/os_course_exercise_library。原文离线整理，保留原有答案标记和出处；未逐题校对，不作为重庆大学试卷。保留 100 道题。首行数字为原题型标记。原题权利归出题单位或个人，仓库说明其他题目答案采用 CC-BY-SA。图片已嵌入文件。</p><p><a href="https://github.com/chyyuu/os_course_exercise_library/tree/72158a56c18979688c22301a155ab923b3a16c12/data/md/13">原始来源</a></p><input id="q" placeholder="搜索题目或知识点"><article><h2>原题编号 1201.md</h2><p>1
+(2012统考)下列选项中，不可能在用户态发生的是（ ）
+- ( ) A.系统调用
+- ( ) B.外部中断
+- (x) C.进程切换
+- ( ) D.缺页</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<p>C 系统调用是提供给应用程序使用的，由用户态发出，进入内核态执行。外部中断随时可能发生；应用程序执行时可能发生缺页；进程切换完全由内核来控制。</p>
+</blockquote></article><article><h2>原题编号 1202.md</h2><p>1
+（2012统考）中断处理和子程序调用都需要压栈以保护现场。中断处理一定会保存而子程序调用不需要保存其内容的是（ ）
+- ( ) A.程序计数器
+- (x) B.程序状态字寄存器
+- ( ) C.通用数据寄存器
+- ( ) D.通用地址寄存器</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<p>B 程序状态字（PSW）寄存器用于记录当前处理器的状态和控制指令的执行顺序，并且保留与运行程序相关的各种信息，
+主要作用是实现程序状态的保护和恢复。所以中断处理程序要将PSW保存，子程序调用在进程内部执行，不会更改PSW。</p>
+</blockquote></article><article><h2>原题编号 1203.md</h2><p>1
+（华中科技大学）中断向量地址是（ ）
+- ( ) A.子程序入口地址
+- (x) B.中断服务例程入口地址
+- ( ) C.中断服务例程入口地址的地址
+- ( ) D.例行程序入口地址</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<p>B</p>
+</blockquote></article><article><h2>原题编号 1204.md</h2><p>1
+下列选项中， ____可以执行特权指令？
+- (x) A.中断处理例程
+- ( ) B.普通用户的程序
+- ( ) C.通用库函数
+- ( ) D.管理员用户的程序</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<p>A 中断处理例程（也可称为中断处理程序）需要执行打开中断，关闭中断等特权指令，而这些指令只能在内核态下才能正确执行，所以中断处理例程位于操作系统内核中。而1,3,4都属于用户程序和用于用户程序的程序库。
+以ucore OS为例，在lab1中就涉及了中断处理例程，可查看intr_enable，sti，trap等函数完成了啥事情?被谁调用了?</p>
+</blockquote></article><article><h2>原题编号 1205.md</h2><p>1
+一般来讲，中断来源于____（）
+- (x) A.外部设备
+- ( ) B.应用程序主动行为
+- ( ) C.操作系统主动行为
+- ( ) D.软件故障</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<p>A 中断来源与外部设备，外部设备通过中断来通知CPU与外设相关的各种事件。第2选项如表示是应用程序向操作系统发出的主动行为，应该算是系统调用请求。
+第4选项说的软件故障也可称为软件异常，比如除零錯等。 以ucore OS为例，外设产生的中断典型的是时钟中断、键盘中断、串口中断。
+在lab1中，具体的中断处理例程在trap.c文件中的trap_dispatch函数中有对应的实现。对软件故障/异常的处理也在trap_dispatch函数中的相关case default的具体实现中完成。在lab1的challenge练习中和lab5中，有具体的系统调用的设计与实现。</p>
+</blockquote></article><article><h2>原题编号 1206.md</h2><p>1
+用户程序通过____向操作系统提出访问外部设备的请求
+- ( ) A.I/O指令
+- (x) B.系统调用
+- ( ) C.中断
+- ( ) D.创建新的进程</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<p>B 以ucore OS为例，在lab5中有详细的syscall机制的设计实现。比如用户执行显示输出一个字符的操作，由于涉及向屏幕和串口等外设输出字符，
+需要向操作系统发出请求，具体过程是应用程序运行在用户态，通过用户程序库函数cputch，会调用sys_putc函数，
+并进一步调用syscall函数（在usr/libs/syscall.c文件中），而这个函数会执行“int 0x80”来发出系统调用请求。在ucore OS内核中，
+会接收到这个系统调用号（0x80）的中断（参见 kernel/trap/trap.c中的trap_dispatch函数有关 “case T_SYSCALL:”的实现）,
+并进一步调用内核syscall函数（参见 kernel/syscall/syscall.c中的实现）来完成用户的请求。内核在内核态（也称特权态）完成后，
+通过执行“iret”指令（kernel/trap/trapentry.S中的“__trapret:”下面的指令），返回到用户态应用程序发出系统调用的下一条指令继续执行应用程序。</p>
+</blockquote></article><article><h2>原题编号 1207.md</h2><p>1
+应用程序引发异常的时候，操作系统可能的反应是（）
+- ( ) A.删除磁盘上的应用程序
+- ( ) B.重启应用程序
+- (x) C.杀死应用程序
+- ( ) D.修复应用程序中的错误</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<p>C 更合适的答案是3。因为应用程序发生异常说明应用程序有错误或bug，如果应用程序无法应对这样的错误，这时再进一步执行应用程序意义不大。
+如果应用程序可以应对这样的错误（比如基于当前c++或java的提供的异常处理机制，或者基于操作系统的信号（signal）机制（后续章节“进程间通信”会涉及）），
+则操作系统会让应用程序转到应用程序的对应处理函数来完成后续的修补工作。以ucore OS为例，目前的ucore实现在应对应用程序异常时做的更加剧烈一些。
+在lab5中有有对用户态应用程序访问内存产生错误异常的处理（参见 kernel/trap/trap.c中的trap_dispatch函数有关 “case T_PGFLT: ”的实现），
+即ucore判断用户态程序在运行过程中发生了内存访问错误异常，这是ucore认为重点是查找错误，所以会调用panic函数，进入kernel的监控器子系统，
+便于开发者查找和发现问题。这样ucore也就不再做正常工作了。当然，我们可以简单修改ucore当前的实现，不进入内核监控器，而是直接杀死进程即可。你能完成这个修改吗？</p>
+</blockquote></article><article><h2>原题编号 1208.md</h2><p>1
+操作系统与用户的接口包括____
+- (x) A.系统调用
+- ( ) B.进程调度
+- ( ) C.中断处理
+- ( ) D.程序编译</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<p>A 更合适的答案是1。根据对当前操作系统设计与实现的理解，系统调用是应用程序向操作系统发出服务请求并获得操作系统服务的唯一通道和结果。</p>
+</blockquote></article><article><h2>原题编号 1209.md</h2><p>2
+操作系统处理中断的流程包括____（）
+- [x] A.保护当前正在运行程序的现场
+- [x] B.分析是何种中断，以便转去执行相应的中断处理程序
+- [x] C.执行相应的中断处理程序
+- [x] D.恢复被中断程序的现场</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD 中断是异步产生的，会随时打断应用程序的执行，且在操作系统的管理之下，应用程序感知不到中断的产生。
+所以操作系统需要保存被打断的应用程序的执行现场，处理具体的中断，然后恢复被打断的应用程序的执行现场，使得应用程序可以继续执行。
+以ucore OS为例（lab5实验），产生一个中断XX后，操作系统的执行过程如下： vectorXX(vectors.S)--&gt; __alltraps(trapentry.S)--&gt;trap(trap.c)--&gt;trap_dispatch(trap.c)--&gt;--&gt;……具体的中断处理--&gt;__trapret(trapentry.S) 通过查看上述函数的源码，可以对应到答案1-4。
+另外，需要注意，在ucore中，应用程序的执行现场其实保存在trapframe数据结构中。</p>
+</blockquote></article><article><h2>原题编号 1210.md</h2><p>2
+下列程序工作在内核态的有____()
+- [x] A.系统调用的处理程序
+- [x] B.中断处理程序
+- [x] C.进程调度
+- [x] D.内存管理</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD 这里说的“程序”是一种指称，其实就是一些功能的代码实现。而1-4都是操作系统的主要功能，需要执行相关的特权指令，所以工作在内核态。 以ucore OS为例（lab5实验），系统调用的处理程序在kern/syscall目录下，中断处理程序在kern/trap目录下，进程调度在kern/schedule目录下，内存管理在kern/mm目录下</p>
+</blockquote></article><article><h2>原题编号 1211.md</h2><p>4
+Linux的系统调用有哪些？大致的功能分类有哪些？ 
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1212.md</h2><p>4
+以ucore lab8的answer为例，uCore的系统调用有哪些？大致的功能分类有哪些？ 
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1213.md</h2><p>1
+(西北工业大学)CPU执行操作系统代码的时候称为处理机处于（ ）
+- ( ) A.自由态
+- ( ) B.目态
+- (x) C.管态
+- ( ) D.就绪态</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<p>C 内核态又称为管态</p>
+</blockquote></article><article><h2>原题编号 1214.md</h2><p>1
+（2013统考）下列选项中，会导致用户进程从用户态切换到内核态的操作是（ ） </p>
+<pre><code>1）整数除以0 
+2）sin()函数调用 
+3）read系统调用
+</code></pre>
+<ul>
+<li>( ) A.1、2</li>
+<li>(x) B.1、3</li>
+<li>( ) C.2、3</li>
+<li>( ) D.1、2、3</li>
+</ul>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<p>B 函数调用并不会切换到内核态，而除零操作引发中断，中断和系统调用都会切换到内核态进行相应处理。</p>
+</blockquote></article><article><h2>原题编号 1215.md</h2><p>1
+系统调用的主要作用是（）
+- ( ) A.处理硬件问题
+- ( ) B.应对软件异常
+- (x) C.给应用程序提供服务接口
+- ( ) D.管理应用程序</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<p>C 应用程序一般无法直接访问硬件，也无法执行特权指令。所以，需要通过操作系统来间接完成相关的工作。而基于安全和可靠性的需求，
+应用程序运行在用户态，操作系统内核运行在内核态，导致应用程序无法通过函数调用来访问操作系统提供的各种服务，
+于是通过系统调用的方式就成了应用程序向OS发出请求并获得服务反馈的唯一通道和接口。 以ucore OS为例，在lab1的challenge练习中和lab5中，
+系统调用机制的初始化也是通过建立中断向量表来完成的（可查看lab1的challenge的答案中在trap.c中idt_init函数的实现），
+中断向量表描述了但应用程序产生一个用于系统调用的中断号时，对应的中断服务例程的具体虚拟地址在哪里，
+即建立了系统调用的中断号和中断服务例程的对应关系。这样当应用程序发出类似 “int 0x80”这样的指令时（可查看lab1的challenge的答案中在init.c中lab1_switch_to_kernel函数的实现），操作系统的中断服务例程会被调用，
+并完成相应的服务（可查看lab1的challenge的答案中在trap.c中trap_dispatch函数有关“case T_SWITCH_TOK:”的实现）。</p>
+</blockquote></article><article><h2>原题编号 1216.md</h2><p>1
+下列关于系统调用的说法错误的是（）
+- ( ) A.系统调用一般有对应的库函数
+- (x) B.应用程序可以不通过系统调用来直接获得操作系统的服务
+- ( ) C.应用程序一般使用更高层的库函数而不是直接使用系统调用
+- ( ) D.系统调用可能执行失败</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<p>B 更合适的答案是2。根据对当前操作系统设计与实现的理解，系统调用是应用程序向操作系统发出服务请求并获得操作系统服务的唯一通道和结果。
+如果操作系统在执行系统调用服务时，产生了错误，就会导致系统调用执行失败。 以ucore OS为例，在用户态的应用程序（lab5,6,7,8中的应用程序）都是通过系统调用来获得操作系统的服务的。
+为了简化应用程序发出系统调用请求，ucore OS提供了用户态的更高层次的库函数（user/libs/ulib.[ch]和syscall.[ch]），简化了应用程序的编写。如果操作系统在执行系统调用服务时，产生了错误，就会导致系统调用执行失败。</p>
+</blockquote></article><article><h2>原题编号 1217.md</h2><p>1
+以下关于系统调用和常规调用的说法中，错误的是（）
+- ( ) A.系统调用一般比常规函数调用的执行开销大
+- ( ) B.系统调用需要切换堆栈
+- ( ) C.系统调用可以引起特权级的变化
+- (x) D.常规函数调用和系统调用都在内核态执行</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<p>D 系统调用相对常规函数调用执行开销要大，因为这会涉及到用户态栈和内核态栈的切换开销，特权级变化带来的开销，
+以及操作系统对用户态程序传来的参数安全性检查等开销。如果发出请求的请求方和应答请求的应答方都在内核态执行，则不用考虑安全问题了，
+效率还是需要的，直接用常规函数调用就够了。 以ucore OS为例，我们可以看到系统调用的开销在执行“int 0x80”和“iret”带来的用户态栈和内核态栈的切换开销，
+两种特权级切换带来的执行状态（关注 kern/trap/trap.h中的trapframe数据结构）的保存与恢复等（可参看 kern/trap/trapentry.S的__alltraps和__trapret的实现）。而函数调用使用的是"call"和“ret”指令，只有一个栈，不涉及特权级转变带来的各种开销。如要了解call, ret, int和iret指令的具体功能和实现，
+可查看“英特尔 64 和 iA-32 架构软件开发人员手册卷 2a's,指令集参考（A-M）”和“英特尔64 和 iA-32 架构软件开发人员手册卷 2B’ s,指令集参考（N-Z）”一书中对这些指令的叙述。</p>
+</blockquote></article><article><h2>原题编号 1218.md</h2><p>4
+通过分析<a href="https://github.com/chyyuu/ucore_lab/blob/master/related_info/lab1/lab1-ex0.md">lab1_ex0</a>了解Linux应用的系统调用编写和含义。
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1219.md</h2><p>4
+通过调试<a href="https://github.com/chyyuu/ucore_os_lab/blob/master/related_info/lab1/lab1-ex1.md">lab1_ex1</a>了解Linux应用的系统调用执行过程
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1220.md</h2><p>4
+举例说明Linux中有哪些中断，哪些异常？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1221.md</h2><p>4
+Linux的系统调用有哪些？大致的功能分类有哪些？ (w2l1)
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<ul>
+<li>采分点：说明了Linux的大致数量（上百个），说明了Linux系统调用的主要分类（文件操作，进程管理，内存管理等）</li>
+<li>答案没有涉及上述两个要点；（0分）</li>
+<li>答案对上述两个要点中的某一个要点进行了正确阐述（1分）</li>
+<li>答案对上述两个要点进行了正确阐述（2分）</li>
+<li>答案除了对上述两个要点都进行了正确阐述外，还进行了扩展和更丰富的说明（3分）</li>
+</ul>
+</blockquote></article><article><h2>原题编号 1222.md</h2><p>4
+以ucore lab8的answer为例，uCore的系统调用有哪些？大致的功能分类有哪些？(w2l1)
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<ul>
+<li>采分点：说明了ucore的大致数量（二十几个），说明了ucore系统调用的主要分类（文件操作，进程管理，内存管理等）</li>
+<li>答案没有涉及上述两个要点；（0分）</li>
+<li>答案对上述两个要点中的某一个要点进行了正确阐述（1分）</li>
+<li>答案对上述两个要点进行了正确阐述（2分）</li>
+<li>答案除了对上述两个要点都进行了正确阐述外，还进行了扩展和更丰富的说明（3分）</li>
+</ul>
+</blockquote></article><article><h2>原题编号 1223.md</h2><p>4
+比较UEFI和BIOS的区别。
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1224.md</h2><p>4
+描述PXE的大致启动流程。
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1225.md</h2><p>4
+了解NTLDR的启动流程。
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1226.md</h2><p>4
+了解GRUB的启动流程。
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1227.md</h2><p>4
+比较NTLDR和GRUB的功能有差异。
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1228.md</h2><p>4
+了解u-boot的功能。
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1229.md</h2><p>4
+ucore的系统调用中参数传递代码分析。
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1230.md</h2><p>4
+ucore的系统调用中返回结果的传递代码分析。
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1231.md</h2><p>4
+以ucore lab8的answer为例，分析ucore 应用的系统调用编写和含义。
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1232.md</h2><p>4
+以ucore lab8的answer为例，尝试修改并运行ucore OS kernel代码，使其具有类似Linux应用工具strace的功能，即能够显示出应用程序发出的系统调用，从而可以分析ucore应用的系统调用执行过程。
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1233.md</h2><p>4
+请分析函数调用和系统调用的区别,请从代码编写和执行过程来说明。说明int、iret、call和ret的指令准确功能.
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1234.md</h2><p>1
+80386机器加电启动后，CPU立刻跳转到()执行
+- ( ) A.ucore第一条指令
+- ( ) B.bootloader第一条指令
+- (x) C.BIOS的第一条指令
+- ( ) D.GRUB的第一条指令</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<p>C 是调到BIOS去执行</p>
+</blockquote></article><article><h2>原题编号 1235.md</h2><p>1
+应用程序中的C函数调用中不需要用到()指令
+- ( ) A.push
+- ( ) B.ret
+- (x) C.iret
+- ( ) D.call</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<p>C iret用于中断返回</p>
+</blockquote></article><article><h2>原题编号 1236.md</h2><p>1
+GCC内联汇编 asm("movl %ecx, %eax"); 的含义是()
+- (x) A.把 ecx 内容移动到 eax
+- ( ) B.把 eax 内容移动到 ecx</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<p>A 把 ecx 内容移动到 eax</p>
+</blockquote></article><article><h2>原题编号 1237.md</h2><p>2
+为了让系统正确完成80386的中断处理过程中，操作系统需要正确设置()
+- [x] A.全局描述符表
+- [x] B.中断描述符表
+- [x] C.中断服务例程
+- [x] D.内核堆栈</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD 在ucore处理中，上述几个都是要设置好的。</p>
+</blockquote></article><article><h2>原题编号 1238.md</h2><p>4
+请描述ucore OS配置和驱动外设时钟的准备工作包括哪些步骤？ (w2l2)
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<ul>
+<li>采分点：说明了ucore OS在让外设时钟正常工作的主要准备工作</li>
+<li>答案没有涉及如下3点；（0分）</li>
+<li>描述了对IDT的初始化，包了针时钟中断的中断描述符的设置（1分）</li>
+<li>除第二点外，进一步描述了对8259中断控制器的初始过程（2分）</li>
+<li>除上述两点外，进一步描述了对8253时钟外设的初始化，或描述了对EFLAG操作使能中断（3分）</li>
+</ul>
+</blockquote></article><article><h2>原题编号 1239.md</h2><p>4
+lab1中完成了对哪些外设的访问？ (w2l2)
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<ul>
+<li>采分点：说明了ucore OS访问的外设</li>
+<li>答案没有涉及如下3点；（0分）</li>
+<li>说明了时钟（1分）</li>
+<li>除第二点外，进一步说明了串口（2分）</li>
+<li>除上述两点外，进一步说明了并口，或说明了CGA，或说明了键盘（3分）</li>
+</ul>
+</blockquote></article><article><h2>原题编号 1240.md</h2><p>4
+lab1中的cprintf函数最终通过哪些外设完成了对字符串的输出？ (w2l2)
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<ul>
+<li>采分点：说明了cprintf函数用到的3个外设</li>
+<li>答案没有涉及如下3点；（0分）</li>
+<li>说明了串口（1分）</li>
+<li>除第二点外，进一步说明了并口（2分）</li>
+<li>除上述两点外，进一步说明了CGA（3分）</li>
+</ul>
+</blockquote></article><article><h2>原题编号 1241.md</h2><p>4
+lab1中printfmt函数用到了可变参，请参考写一个小的linux应用程序，完成实现定义和调用一个可变参数的函数。(spoc)
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1242.md</h2><p>4
+如果让你来一个阶段一个阶段地从零开始完整实现lab1（不是现在的填空考方式），你的实现步骤是什么？（比如先实现一个可显示字符串的bootloader（描述一下要实现的关键步骤和需要注意的事项），再实现一个可加载ELF格式文件的bootloader（再描述一下进一步要实现的关键步骤和需要注意的事项）...） (spoc)
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1243.md</h2><p>4
+如何能获取一个系统调用的调用次数信息？如何可以获取所有系统调用的调用次数信息？请简要说明可能的思路。(spoc)
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1244.md</h2><p>4
+如何修改lab1, 实现一个可显示字符串"THU LAB1"且依然能够正确加载ucore OS的bootloader？如果不能完成实现，请说明理由。
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1245.md</h2><p>4
+对于ucore_lab中的labcodes/lab1，我们知道如果在qemu中执行，可能会出现各种稀奇古怪的问题，比如reboot，死机，黑屏等等。请通过qemu的分析功能来动态分析并回答lab1是如何执行并最终为什么会出现这种情况？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1246.md</h2><p>4
+对于ucore_lab中的labcodes/lab1,如果出现了reboot，死机，黑屏等现象，请思考设计有效的调试方法来分析常在现背后的原因。
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1247.md</h2><p>4
+如何修改lab1, 实现在出现除零错误异常时显示一个字符串的异常服务例程的lab1？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1248.md</h2><p>4
+在lab1/bin目录下，通过objcopy -O binary kernel kernel.bin可以把elf格式的ucore kernel转变成体积更小巧的binary格式的ucore kernel。为此，需要如何修改lab1的bootloader, 能够实现正确加载binary格式的ucore OS？ (hard)
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1249.md</h2><p>4
+GRUB是一个通用的bootloader，被用于加载多种操作系统。如果放弃lab1的bootloader，采用GRUB来加载ucore OS，请问需要如何修改lab1, 能够实现此需求？ (hard)
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1250.md</h2><p>4
+如果没有中断，操作系统设计会有哪些问题或困难？在这种情况下，能否完成对外设驱动和对进程的切换等操作系统核心功能？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1251.md</h2><p>4
+读入ucore内核的代码？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1252.md</h2><p>4
+跳转到ucore内核的代码？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1253.md</h2><p>4
+全局描述符表的初始化代码？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1254.md</h2><p>4
+GDT内容的设置格式？初始映射的基址和长度？特权级的设置位置？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1255.md</h2><p>4
+可执行文件格式elf的各个段的数据结构？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1256.md</h2><p>4
+如果ucore内核的elf是否要求连续存放？为什么？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1257.md</h2><p>4
+函数调用的stackframe结构？函数调用的参数传递方法有哪几种？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1258.md</h2><p>4
+系统调用的stackframe结构？系统调用的参数传递方法有哪几种？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1259.md</h2><p>4
+使用内联汇编的原因？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<p>特权指令、性能优化</p>
+</blockquote></article><article><h2>原题编号 1260.md</h2><p>4
+对ucore中的一段内联汇编进行完整的解释？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1261.md</h2><p>4
+中断描述符表IDT的结构？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1262.md</h2><p>4
+中断描述表到中断服务例程的地址计算过程？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1263.md</h2><p>4
+中断处理中硬件压栈内容？用户态中断和内核态中断的硬件压栈有什么不同？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1264.md</h2><p>4
+中断处理中硬件保存了哪些寄存器？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1265.md</h2><p>4
+trap类型的中断门与interrupt类型的中断门有啥设置上的差别？如果在设置中断门上不做区分，会有什么可能的后果?
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1266.md</h2><p>4
+ucore编译过程,gcc编译、ld链接和dd生成两个映像对应的makefile脚本行？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1267.md</h2><p>4
+在函数print_stackframe中要调用函数print_debuginfo(uintptr_t eip)来打印函数源码位置信息，</p>
+<pre><code>   print_stackframe(void)
+   eip = read_eip();
+   #option 1
+   print_debuginfo(eip - 1);
+   #option 2
+   print_debuginfo(eip );
+</code></pre>
+<p>请问option1和 option2 的结有何区别？请说明。
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1268.md</h2><p>4
+对于如下5条语句执行后得到的5个eip（类型为uint32_t）的结果的数值关系是什么？</p>
+<pre><code>  eip = ((uint32_t *)ebp)[2];
+  eip = ((uint32_t *)ebp)[1];
+  eip = ((uint32_t *)(ebp+4);
+  eip = ((uint32_t *)(ebp+2);
+  eip = ((uint32_t *)(ebp+1);
+</code></pre>
+<ul>
+<li>[x]</li>
+</ul>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1269.md</h2><p>4
+qemu的命令行参数含义解释？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1270.md</h2><p>4
+gdb命令格式？反汇编、运行、断点设置
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1271.md</h2><p>4
+A20的使能代码分析？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1272.md</h2><p>4
+qemu的命令行参数含义解释？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1273.md</h2><p>4
+生成主引导扇区的过程分析？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1274.md</h2><p>4
+保护模式的切换代码？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1275.md</h2><p>4
+如何识别elf格式？对应代码分析？？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1276.md</h2><p>4
+跳转到elf的代码？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1277.md</h2><p>4
+函数调用栈获取？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1278.md</h2><p>4
+函数read_ebp是inline的，而函数read_eip是__noinline的，能否正好相反设置，即设置函数read_ebp是_noinline的，而函数read_eip是inline的？为什么？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1279.md</h2><p>4
+如何识别elf格式？对应代码分析？？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1280.md</h2><p>4
+各种设备的中断初始化？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1281.md</h2><p>4
+中断描述符表IDT的排列顺序？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1282.md</h2><p>4
+中断号 CPU加电初始化后中断是使能的吗？为什么？1282.md</p>
+<ul>
+<li>[x]</li>
+</ul>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1283.md</h2><p>4
+中断服务例程的入口地址在什么地方设置的？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1284.md</h2><p>4
+alltrap的中断号是在哪写入到trapframe结构中的？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1285.md</h2><p>4
+trapframe结构？
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1286.md</h2><p>1
+在启动页机制的情况下，在CPU运行的用户进程访问的地址空间是()
+- ( ) A.物理地址空间
+- (x) B.逻辑地址空间
+- ( ) C.外设地址空间
+- ( ) D.都不是</p>
+<p>知识点:物理内存管理:
+出处:网络
+难度:1</p>
+<blockquote>
+<p>B 用户进程访问的内存地址是虚拟地址</p>
+</blockquote></article><article><h2>原题编号 1287.md</h2><p>1
+在使能分页机制的情况下，更合适的外碎片整理方法是()
+- ( ) A.紧凑(compaction)
+- ( ) B.分区对换(Swapping in/out)
+- (x) C.都不是</p>
+<p>知识点:物理内存管理:
+出处:网络
+难度:1</p>
+<blockquote>
+<p>C 分页方式不会有外碎片</p>
+</blockquote></article><article><h2>原题编号 1288.md</h2><p>2
+操作系统中可采用的内存管理方式包括()
+- [x] A.重定位(relocation)
+- [x] B.分段(segmentation
+- [x] C.分页(paging)
+- [x] D.段页式（segmentation+paging）</p>
+<p>知识点:物理内存管理:
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD 都有</p>
+</blockquote></article><article><h2>原题编号 1289.md</h2><p>2
+连续内存分配的算法中，会产生外碎片的是()
+- [x] A.最先匹配算法
+- [x] B.最差匹配算法
+- [x] C.最佳匹配算法
+- [ ] D.都不会</p>
+<p>知识点:物理内存管理:
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABC 三种算法都会有外碎片</p>
+</blockquote></article><article><h2>原题编号 1290.md</h2><p>2
+描述伙伴系统(Buddy System)特征正确的是()
+- [x] A.多个小空闲空间可合并为大的空闲空间
+- [x] B.会产生外碎片
+- [x] C.会产生内碎片
+- [x] D.都不对</p>
+<p>知识点:物理内存管理:
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABC 前三个是对的。</p>
+</blockquote></article><article><h2>原题编号 1291.md</h2><p>4
+请简要分析最优匹配，最差匹配，最先匹配，buddy systemm分配算法的优势和劣势，并尝试提出一种更有效的连续内存分配算法 (w3l1)
+- [x]</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<ul>
+<li>采分点：说明四种算法的优点和缺点</li>
+<li>答案没有涉及如下3点；（0分）</li>
+<li>正确描述了二种分配算法的优势和劣势（1分）</li>
+<li>正确描述了四种分配算法的优势和劣势（2分）</li>
+<li>除上述两点外，进一步描述了一种更有效的分配算法（3分）</li>
+</ul>
+</blockquote></article><article><h2>原题编号 1292.md</h2><p>4
+请参考ucore lab2代码，采用struct pmm_manager 根据你的学号 mod 4的结果值，选择四种（0:最优匹配，1:最差匹配，2:最先匹配，3:buddy systemm）分配算法中的一种或多种，在应用程序层面(可以 用python,ruby,C++，C，LISP等高语言)来实现，给出你的设思路，并给出测试用例。 (spoc)</p>
+<pre><code>如何表示空闲块？ 如何表示空闲块列表？ 
+[(start0, size0),(start1,size1)...]
+在一次malloc后，如果根据某种顺序查找符合malloc要求的空闲块？如何把一个空闲块改变成另外一个空闲块，或消除这个空闲块？如何更新空闲块列表？
+在一次free后，如何把已使用块转变成空闲块，并按照某种顺序（起始地址，块大小）插入到空闲块列表中？考虑需要合并相邻空闲块，形成更大的空闲块？
+如果考虑地址对齐（比如按照4字节对齐），应该如何设计？
+如果考虑空闲/使用块列表组织中有部分元数据，比如表示链接信息，如何给malloc返回有效可用的空闲块地址而不破坏
+元数据信息？
+伙伴分配器的一个极简实现
+http://coolshell.cn/tag/buddy
+</code></pre>
+<ul>
+<li>[x]</li>
+</ul>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1293.md</h2><p>4
+阅读<a href="http://en.wikipedia.org/wiki/Slab_allocation">slab</a>分配算法，尝试在应用程序中实现slab分配算法，给出设计方案和测试用例。
+- [x]</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1294.md</h2><p>4
+MMU的工作机理？
+- [x]</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>http://en.wikipedia.org/wiki/Memory_management_unit</p>
+</blockquote></article><article><h2>原题编号 1295.md</h2><p>4
+L1和L2高速缓存有什么区别？
+- [x]</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>http://superuser.com/questions/196143/where-exactly-l1-l2-and-l3-caches-located-in-computer Where exactly L1, L2 and L3 Caches located in computer?
+http://en.wikipedia.org/wiki/CPU_cache CPU cache</p>
+</blockquote></article><article><h2>原题编号 1296.md</h2><p>4
+编译、链接和加载的过程了解？
+- [x]</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1297.md</h2><p>4
+动态链接如何使用？
+- [x]</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1298.md</h2><p>4
+什么是内碎片、外碎片？
+- [x]</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1299.md</h2><p>4
+为什么最先匹配会越用越慢？
+- [x]</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1300.md</h2><p>4
+为什么最差匹配会的外碎片少？
+- [x]</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><script>document.querySelector("#q").oninput=function(){document.querySelectorAll("article").forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(this.value.toLowerCase()))}</script></html>

@@ -1,0 +1,944 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>操作系统练习题库-分组14</title><style>body{max-width:1000px;margin:32px auto;padding:20px;font:17px/1.8 system-ui}article{border-top:1px solid #bbb;padding:20px 0}img{max-width:100%}pre{white-space:pre-wrap}blockquote{background:#eef4f8;padding:12px}input{padding:12px;width:80%}</style><h1>操作系统练习题库-分组14</h1><p>来源：chyyuu/os_course_exercise_library。原文离线整理，保留原有答案标记和出处；未逐题校对，不作为重庆大学试卷。保留 100 道题。首行数字为原题型标记。原题权利归出题单位或个人，仓库说明其他题目答案采用 CC-BY-SA。图片已嵌入文件。</p><p><a href="https://github.com/chyyuu/os_course_exercise_library/tree/72158a56c18979688c22301a155ab923b3a16c12/data/md/14">原始来源</a></p><input id="q" placeholder="搜索题目或知识点"><article><h2>原题编号 1301.md</h2><p>4
+在几种算法中分区释放后的合并处理如何做？
+- [x]</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1302.md</h2><p>4
+一个处于等待状态的进程被对换到外存（对换等待状态）后，等待事件出现了。操作系统需要如何响应？
+- [x]</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1303.md</h2><p>4
+伙伴系统的空闲块如何组织？
+- [x]</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1304.md</h2><p>4
+伙伴系统的内存分配流程？
+- [x]</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1305.md</h2><p>4
+伙伴系统的内存回收流程？
+- [x]</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1306.md</h2><p>4
+struct list_entry是如何把数据元素组织成链表的？
+- [x]</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1307.md</h2><p>2
+描述段管理机制正确的是() s2
+- [x] A.段的大小可以不一致
+- [x] B.段可以有重叠
+- [x] C.段可以有特权级
+- [x] D.段与段之间是可以不连续的</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD</p>
+</blockquote></article><article><h2>原题编号 1308.md</h2><p>2
+描述页管理机制正确的是() s3
+- [x] A.页表在内存中
+- [x] B.页可以是只读的
+- [x] C.页可以有特权级
+- [ ] D.上诉说法都不对</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABC</p>
+</blockquote></article><article><h2>原题编号 1309.md</h2><p>2
+页表项标志位包括() s4
+- [x] A.存在位(resident bit)
+- [x] B.修改位(dirty bit)
+- [x] C.引用位(clock/reference bit)
+- [x] D.只读位(read only OR read/write bit)</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD</p>
+</blockquote></article><article><h2>原题编号 1310.md</h2><p>2
+可有效应对大地址空间可采用的页表手段是() s7
+- [x] A.多级页表
+- [x] B.反置页表
+- [ ] C.页寄存器方案
+- [ ] D.单级页表</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>AB</p>
+</blockquote></article><article><h2>原题编号 1311.md</h2><p>4
+(w3l2) 请简要分析64bit CPU体系结构下的分页机制是如何实现的.
+- [x]</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<ul>
+<li>采分点：说明64bit CPU架构的分页机制的大致特点和页表执行过程</li>
+<li>答案没有涉及如下3点；（0分）</li>
+<li>正确描述了64bit CPU支持的物理内存大小限制（1分）</li>
+<li>正确描述了64bit CPU下的多级页表的级数和多级页表的结构或反置页表的结构（2分）</li>
+<li>除上述两点外，进一步描述了在多级页表或反置页表下的虚拟地址--&gt;物理地址的映射过程（3分）</li>
+</ul>
+</blockquote></article><article><h2>原题编号 1312.md</h2><p>4
+(spoc) 某系统使用请求分页存储管理，若页在内存中，满足一个内存请求需要150ns (10^-9s)。若缺页率是10%，为使有效访问时间达到0.5us(10^-6s),求不在内存的页面的平均访问时间。请给出计算步骤。 
+- [x]</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>500=0.9<em>150+0.1</em>x</p>
+</blockquote></article><article><h2>原题编号 1313.md</h2><p>4
+(spoc) 有一台假想的计算机，页大小（page size）为32 Bytes，支持32KB的虚拟地址空间（virtual address space）,有4KB的物理内存空间（physical memory），采用二级页表，一个页目录项（page directory entry ，PDE）大小为1 Byte,一个页表项（page-table entries PTEs）大小为1 Byte，1个页目录表大小为32 Bytes，1个页表大小为32 Bytes。页目录基址寄存器（page directory base register，PDBR）保存了页目录表的物理地址（按页对齐）。</p>
+<p>PTE格式（8 bit） :</p>
+<pre><code>  VALID | PFN6 ... PFN0
+</code></pre>
+<p>PDE格式（8 bit） :</p>
+<pre><code>  VALID | PT6 ... PT0
+</code></pre>
+<p>其</p>
+<pre><code>VALID==1表示，表示映射存在；VALID==0表示，表示映射不存在。
+PFN6..0:页帧号
+PT6..0:页表的物理基址&gt;&gt;5
+</code></pre>
+<p>在物理内存模拟数据文件中，给出了4KB物理内存空间的值，请回答下列虚地址是否有合法对应的物理内存，请给出对应的pde index, pde contents, pte index, pte contents。</p>
+<pre><code>Virtual Address 6c74
+Virtual Address 6b22
+Virtual Address 03df
+Virtual Address 69dc
+Virtual Address 317a
+Virtual Address 4546
+Virtual Address 2c03
+Virtual Address 7fd7
+Virtual Address 390e
+Virtual Address 748b
+</code></pre>
+<p>比如答案可以如下表示：</p>
+<pre><code>Virtual Address 7570:
+  --&gt; pde index:0x1d  pde contents:(valid 1, pfn 0x33)
+    --&gt; pte index:0xb  pte contents:(valid 0, pfn 0x7f)
+      --&gt; Fault (page table entry not valid)
+
+Virtual Address 21e1:
+  --&gt; pde index:0x8  pde contents:(valid 0, pfn 0x7f)
+      --&gt; Fault (page directory entry not valid)
+
+Virtual Address 7268:
+  --&gt; pde index:0x1c  pde contents:(valid 1, pfn 0x5e)
+    --&gt; pte index:0x13  pte contents:(valid 1, pfn 0x65)
+      --&gt; Translates to Physical Address 0xca8 --&gt; Value: 16
+</code></pre>
+<ul>
+<li>[x]</li>
+</ul>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1314.md</h2><p>4
+请基于你对原理课二级页表的理解，并参考Lab2建页表的过程，设计一个应用程序（可基于python, ruby, C, C++，LISP等）可模拟实现(2)题中描述的抽象OS，可正确完成二级页表转换。
+- [x]</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1315.md</h2><p>4
+假设你有一台支持<a href="http://en.wikipedia.org/wiki/Page_table#Inverted_page_table">反置页表</a>的机器，请问你如何设计操作系统支持这种类型计算机？请给出设计方案。
+- [x]</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1316.md</h2><p>4
+阅读64bit IBM Powerpc CPU架构是如何实现<a href="http://en.wikipedia.org/wiki/Page_table#Inverted_page_table">反置页表</a>，给出分析报告。
+- [x]</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1317.md</h2><p>1
+80386 CPU保护模式下的特权级个数是() s1
+- ( ) A.1
+- ( ) B.2
+- ( ) C.3
+- (x) D.4</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>D ring0-ring3</p>
+</blockquote></article><article><h2>原题编号 1318.md</h2><p>2
+ucore OS中使用了的80386 CPU保护模式下的特权级的级别包括() s1
+- [x] A.0
+- [ ] B.1
+- [ ] C.2
+- [x] D.3</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>AD ring 0 for OS， ring3 for application</p>
+</blockquote></article><article><h2>原题编号 1319.md</h2><p>1
+在ucore OS的管理下，如果CPU在ring3特权级执行访存指令，读属于ring0特权级的数据段中的内存单元，将出现的情况是（） s1
+- ( ) A.产生外设中断
+- (x) B.产生访存异常
+- ( ) C.CPU继续正常执行
+- ( ) D.系统重启</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>B 将产生General Protection Fault异常</p>
+</blockquote></article><article><h2>原题编号 1320.md</h2><p>1
+段描述符中与特权级相关的一个组成部分的名称是（） s1
+- (x) A.DPL
+- ( ) B.AVL
+- ( ) C.Base
+- ( ) D.Limit</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>A 是DPL</p>
+</blockquote></article><article><h2>原题编号 1321.md</h2><p>1
+CS段寄存器中的最低两位保存的是（） s1
+- ( ) A.DPL
+- (x) B.CPL
+- ( ) C.RPL
+- ( ) D.NPL</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>C 是CPL</p>
+</blockquote></article><article><h2>原题编号 1322.md</h2><p>1
+DS段寄存器中的最低两位保存的是（） s1
+- ( ) A.DPL
+- ( ) B.CPL
+- (x) C.RPL
+- ( ) D.NPL</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>C 是RPL</p>
+</blockquote></article><article><h2>原题编号 1323.md</h2><p>1
+CPU执行一条指令访问数据段时，硬件要做的特权级检查是（） s1
+- (x) A.MAX(CPL, RPL) &lt;= DPL[数据段]
+- ( ) B.MIN(CPL, RPL) &lt;= DPL[数据段]
+- ( ) C.MAX(CPL, DPL) &lt;= RPL[数据段]
+- ( ) D.MIN(CPL, DPL) &lt;= RPL[数据段]</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>A 是MAX(CPL, RPL) &lt;= DPL[数据段]</p>
+</blockquote></article><article><h2>原题编号 1324.md</h2><p>2
+对于Task State Segment（TSS）而言，uCore OS可以利用它做（） s2
+- [x] A.保存ring 0的SS
+- [x] B.保存ring 0的ESP
+- [ ] C.保存中断描述符表的基址
+- [ ] D.保存全局描述符表的基址</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>AB 是保存ring 0的SS和ESP</p>
+</blockquote></article><article><h2>原题编号 1325.md</h2><p>1
+页目录表的基址是保存在寄存器（） s3
+- ( ) A.CR0
+- ( ) B.CR1
+- ( ) C.CR2
+- (x) D.CR3</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>D CR3</p>
+</blockquote></article><article><h2>原题编号 1326.md</h2><p>1
+在启动页机制后，不可能进行的操作包括（） s3
+- (x) A.取消段机制，只保留页机制
+- ( ) B.取消页机制，只保留段机制
+- ( ) C.取消页机制，也取消段机制
+- ( ) D.保留页机制，也保留段机制</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>A 不可能取消段机制，只保留页机制</p>
+</blockquote></article><article><h2>原题编号 1327.md</h2><p>2
+给定一个虚页地址和物理页地址，在建立二级页表并建立正确虚实映射关系的过程中，需要完成的事务包括() s4
+- [x] A.给页目录表动态分配空间，给页表分配空间
+- [x] B.让页基址寄存器的高20位内容为页目录表的高20位物理地址
+- [x] C.在虚地址高10位的值为index的页目录项中的高20位填写页表的高20位物理地址，设置有效位
+- [x] D.在虚地址中10位的值为index的页表项中中的高20位填写物理页地址的高20位物理地址，设置有效位</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD 都对，还要设置更多的一些属性。</p>
+</blockquote></article><article><h2>原题编号 1328.md</h2><p>2
+x86保护模式中权限管理无处不在，下面哪些时候要检查访问权限() (w4l1)
+- [x] A.内存寻址过程中
+- [x] B.代码跳转过程中
+- [x] C.中断处理过程中
+- [ ] D.ALU计算过程中</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABC 前三个需要。这里假定ALU完成计算所需数据都已经在CPU内部了。</p>
+</blockquote></article><article><h2>原题编号 1329.md</h2><p>4
+请描述ucore OS建立页机制的准备工作包括哪些步骤？ (w4l1)
+- [x]</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<ul>
+<li>采分点：说明了ucore OS在让页机制正常工作的主要准备工作</li>
+<li>答案没有涉及如下3点；（0分）</li>
+<li>描述了对GDT的初始化,完成了段机制（1分）</li>
+<li>除第二点外进一步描述了对物理内存的探测和空闲物理内存的管理。（2分）</li>
+<li>除上述两点外，进一步描述了页表建立初始过程和设置CR0控寄存器某位来使能页（3分）</li>
+</ul>
+</blockquote></article><article><h2>原题编号 1330.md</h2><p>4
+spoc）请用lab1实验的基准代码（即没有修改的需要填空的源代码）来做如下实验： 执行make qemu，会得到一个输出结果，请给出合理的解释：为何qemu退出了？【提示】需要对qemu增加一些用于基于执行过的参数，重点是分析其执行的指令和产生的中断或异常。
+- [x]</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1331.md</h2><p>4
+(spoc)假定你已经完成了lab1的实验,接下来是对lab1的中断处理的回顾：请把你的学号对37(十进制)取模，得到一个数x（x的范围是-1&lt;x&lt;37），然后在你的答案的基础上，修init.c中的kern_init函数，在大约36行处，即</p>
+<pre><code>    intr_enable();              // enable irq interrupt
+</code></pre>
+<p>语句之后，加入如下语句(把x替换为你学号 mod 37得的值)：</p>
+<pre><code>    asm volatile (&quot;int $x&quot;);
+</code></pre>
+<p>然后，请回答加入这条语句后，执行make qemu的输出结果与你没有加入这条语句后执行make qemu的输出结果的差异，并解释为什么有差异或没差异？ 
+- [x]</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1332.md</h2><p>4
+对于lab2的输出信息，请说明数字的含义</p>
+<pre><code>e820map:
+  memory: 0009fc00, [00000000, 0009fbff], type = 1.
+  memory: 00000400, [0009fc00, 0009ffff], type = 2.
+  memory: 00010000, [000f0000, 000fffff], type = 2.
+  memory: 07ee0000, [00100000, 07fdffff], type = 1.
+  memory: 00020000, [07fe0000, 07ffffff], type = 2.
+  memory: 00040000, [fffc0000, ffffffff], type = 2.
+</code></pre>
+<p>修改lab2，让其显示type="some string" 让人能够读懂，而不是不好理解的数字1,2 (easy) 
+- [x]</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1333.md</h2><p>4
+(spoc)有一台只有页机制的简化80386的32bit计算机，有地址范围位0~256MB的物理内存空间（physical memory），可表示大小为256MB，范围为0xC0000000~0xD0000000的虚拟地址空间（virtual address space）,页大小（page size）为4KB，采用二级页表，一个页目录项（page directory entry ，PDE）大小为4B,一个页表项（page-table entries PTEs）大小为4B，1个页目录表大小为4KB，1个页表大小为4KB。</p>
+<pre><code>PTE格式（32 bit） :
+  PFN19 ... PFN0|NOUSE9 ... NOUSE0|WRITABLE|VALID
+PDE格式（32 bit） :
+  PT19 ... PT0|NOUSE9 ... NOUSE0|WRITABLE|VALID
+</code></pre>
+<p>其中：</p>
+<pre><code>NOUSE9 ... NOUSE0为保留位，要求固定为0
+WRITABLE：1表示可写，0表示只读
+VLAID：1表示有效，0表示无效
+</code></pre>
+<p>假设ucore OS已经为此机器设置好了针对如下虚拟地址&lt;--&gt;物理地址映射的二级页表，设置了页目录基址寄存器（page directory base register，PDBR）保存了页目录表的物理地址（按页对齐），其值为0。已经建立好了从物理地址0x1000~0x41000的二级页表，且页目录表的index为0x300~0x363的页目录项的(PT19 ... PT0)的值=(index-0x300+1)。 请写出一个translation程序（可基于python, ruby, C, C++，LISP等），输入是一个虚拟地址和一个物理地址，能够自动计算出对应的页目录项的index值,页目录项内容的值，页表项的index值，页表项内容的值。即(pde_idx, pde_ctx, pte_idx, pte_cxt)</p>
+<p>请用如下值来验证你写的程序的正确性：</p>
+<pre><code>va 0xc2265b1f, pa 0x0d8f1b1f
+va 0xcc386bbc, pa 0x0414cbbc
+va 0xc7ed4d57, pa 0x07311d57
+va 0xca6cecc0, pa 0x0c9e9cc0
+va 0xc18072e8, pa 0x007412e8
+va 0xcd5f4b3a, pa 0x06ec9b3a
+va 0xcc324c99, pa 0x0008ac99
+va 0xc7204e52, pa 0x0b8b6e52
+va 0xc3a90293, pa 0x0f1fd293
+va 0xce6c3f32, pa 0x007d4f32
+</code></pre>
+<p>参考的输出格式为：</p>
+<pre><code>va 0xcd82c07c, pa 0x0c20907c, pde_idx 0x00000336, pde_ctx  0x00037003, pte_idx 0x0000002c, pte_ctx  0x0000c20b
+</code></pre>
+<ul>
+<li>[x]</li>
+</ul>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1334.md</h2><p>4
+请简要分析Intel的x64 64bit体系结构下的分页机制是如何实现的
+- [x]</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<ul>
+<li>采分点：说明Intel x64架构的分页机制的大致特点和页表执行过程</li>
+<li>答案没有涉及如下3点；（0分）</li>
+<li>正确描述了x64支持的物理内存大小限制（1分）</li>
+<li>正确描述了x64下的多级页表的级数和多级页表的结构（2分）</li>
+<li>除上述两点外，进一步描述了在多级页表下的虚拟地址--&gt;物理地址的映射过程（3分）</li>
+</ul>
+</blockquote></article><article><h2>原题编号 1335.md</h2><p>4
+Intel8086不支持页机制，但有hacker设计过包含未做任何改动的8086CPU的分页系统。猜想一下，hacker是如何做到这一点的？提示：想想MMU的逻辑位置
+- [x]</p>
+<p>知识点:物理内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1336.md</h2><p>4
+(w4l2)下面是一个体现内存访问局部性好的简单应用程序例子，请参考，在linux中写一个简单应用程序，体现内存局部性差，并给出其执行时间。</p>
+<pre><code>#include &lt;stdio.h&gt;
+#define NUM 1024
+#define COUNT 10
+int A[NUM][NUM];
+void main (void) {
+  int i,j,k;
+  for (k = 0; k&lt;COUNT; k++)
+  for (i = 0; i &lt; NUM; i++)
+  for (j = 0; j     &lt; NUM; j++)
+      A[i][j] = i+j;
+  printf(&quot;%d count computing over!\n&quot;,i*j*k);
+}
+</code></pre>
+<p>可以用下的命令来编译和运行此程序：</p>
+<pre><code>gcc -O0 -o goodlocality goodlocality.c
+time ./goodlocality
+</code></pre>
+<p>可以看到其执行时间。
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1337.md</h2><p>4
+缺页异常可用于虚拟内存管理中。如果在中断服务例程中进行缺页异常的处理时，再次出现缺页异常，这时计算机系统（软件或硬件）会如何处理？请给出你的合理设计和解释。
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1338.md</h2><p>4
+如果80386机器的一条机器指令(指字长4个字节)，其功能是把一个32位字的数据装入寄存器，指令本身包含了要装入的字所在的32位地址。这个过程最多会引起几次缺页中断？
+提示：内存中的指令和数据的地址需要考虑地址对齐和不对齐两种情况。需要考虑页目录表项invalid、页表项invalid、TLB缺失等是否会产生中断？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1339.md</h2><p>4
+(spoc) 有一台假想的计算机，页大小（page size）为32 Bytes，支持8KB的虚拟地址空间（virtual address space）,有4KB的物理内存空间（physical memory），采用二级页表，一个页目录项（page directory entry ，PDE）大小为1 Byte,一个页表项（page-table entries PTEs）大小为1 Byte，1个页目录表大小为32 Bytes，1个页表大小为32 Bytes。页目录基址寄存器（page directory base register，PDBR）保存了页目录表的物理地址（按页对齐）。</p>
+<p>PTE格式（8 bit） :</p>
+<pre><code>  VALID | PFN6 ... PFN0
+</code></pre>
+<p>PDE格式（8 bit） :</p>
+<pre><code>  VALID | PT6 ... PT0
+</code></pre>
+<p>其</p>
+<pre><code>VALID==1表示，表示映射存在；VALID==0表示，表示内存映射不存在（有两种情况：a.对应的物理页帧swap out在硬盘上；b.既没有在内存中，页没有在硬盘上，这时页帧号为0x7F）。
+PFN6..0:页帧号或外存中的后备页号
+PT6..0:页表的物理基址&gt;&gt;5
+</code></pre>
+<p>已经建立好了1个页目录表和8个页表，且页目录表的index为0~7的页目录项分别对应了这8个页表。</p>
+<p>在物理内存模拟数据文件中，给出了4KB物理内存空间和4KBdisk空间的值，PDBR的值。</p>
+<p>请回答下列虚地址是否有合法对应的物理内存，请给出对应的pde index, pde contents, pte index, pte contents，the value of addr in phy page OR disk sector。</p>
+<pre><code>Virtual Address 6653:
+Virtual Address 1c13:
+Virtual Address 6890:
+Virtual Address 0af6:
+Virtual Address 1e6f:
+</code></pre>
+<p>提示:
+页大小（page size）为32 Bytes(2^5)
+页表项1B</p>
+<p>8KB的虚拟地址空间(2^13)
+一级页表：2^5
+PDBR content: 0xd80（1101_100 0_0000, page 0x6c）</p>
+<p>page 6c: e1(1110 0001) b5(1011 0101) a1(1010 0001) c1(1100 0001)
+         b3(1011 0011) e4(1110 0100) a6(1010 0110) bd(1011 1101)
+二级页表：2^5
+页内偏移：2^5</p>
+<p>4KB的物理内存空间（physical memory）(2^12)
+物理帧号：2^7</p>
+<pre><code>Virtual Address 0330(0 00000 11001 1_0000):
+  --&gt; pde index:0x0(00000)  pde contents:(0xe1, 11100001, valid 1, pfn 0x61(page 0x61))
+  page 6c: e1 b5 a1 c1 b3 e4 a6 bd 7f 7f 7f 7f 7f 7f 7f 7f
+           7f 7f 7f 7f 7f 7f 7f 7f 7f 7f 7f 7f 7f 7f 7f 7f
+  page 61: 7c 7f 7f 4e 4a 7f 3b 5a 2a be 7f 6d 7f 66 7f a7
+           69 96 7f c8 3a 7f a5 83 07 e3 7f 37 62 30 7f 3f 
+    --&gt; pte index:0x19(11001)  pte contents:(0xe3, 1 110_0011, valid 1, pfn 0x63)
+  page 63: 16 00 0d 15 00 1c 1d 16 02 02 0b 00 0a 00 1e 19
+           02 1b 06 06 14 1d 03 00 0b 00 12 1a 05 03 0a 1d
+      --&gt; To Physical Address 0xc70(110001110000, 0xc70) --&gt; Value: 02
+
+Virtual Address 1e6f(0 001_11 10_011 0_1111):
+  --&gt; pde index:0x7(00111)  pde contents:(0xbd, 10111101, valid 1, pfn 0x3d)
+  page 6c: e1 b5 a1 c1 b3 e4 a6 bd 7f 7f 7f 7f 7f 7f 7f 7f
+           7f 7f 7f 7f 7f 7f 7f 7f 7f 7f 7f 7f 7f 7f 7f 7f
+  page 3d: f6 7f 5d 4d 7f 04 29 7f 1e 7f ef 51 0c 1c 7f 7f
+           7f 76 d1 16 7f 17 ab 55 9a 65 ba 7f 7f 0b 7f 7f 
+   --&gt; pte index:0x13  pte contents:(0x16, valid 0, pfn 0x16)
+  disk 16: 00 0a 15 1a 03 00 09 13 1c 0a 18 03 13 07 17 1c 
+           0d 15 0a 1a 0c 12 1e 11 0e 02 1d 10 15 14 07 13
+      --&gt; To Disk Sector Address 0x2cf(0001011001111) --&gt; Value: 1c
+</code></pre>
+<ul>
+<li>[x]</li>
+</ul>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1340.md</h2><p>4
+请分析原理课的缺页异常的处理流程与lab3中的缺页异常的处理流程（分析粒度到函数级别）的异同之处。
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1341.md</h2><p>4
+在X86-32虚拟页式存储系统中，假定第一级页表的起始地址是0xE8A3 B000，进程地址空间只有第一级页表的4KB在内存。请问这4KB的虚拟地址是多少？它对应的第一级页表项和第二级页表项的物理地址是多少？页表项的内容是什么？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1342.md</h2><p>1
+物理页帧数量为3，虚拟页访问序列为 0,1,2,0,1,3,0,3,1,0,3，请问采用最优置换算法的缺页次数为（） s2
+- ( ) A.1
+- ( ) B.2
+- ( ) C.3
+- (x) D.4</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>D</p>
+</blockquote></article><article><h2>原题编号 1343.md</h2><p>1
+物理页帧数量为3，虚拟页访问序列为 0,1,2,0,1,3,0,3,1,0,3，请问采用LRU置换算法的缺页次数为（） s2
+- ( ) A.1
+- ( ) B.2
+- ( ) C.3
+- (x) D.4</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>D</p>
+</blockquote></article><article><h2>原题编号 1344.md</h2><p>1
+物理页帧数量为3，虚拟页访问序列为 0,1,2,0,1,3,0,3,1,0,3，请问采用FIFO置换算法的缺页次数为（） s2
+- ( ) A.1
+- ( ) B.2
+- ( ) C.4
+- (x) D.6</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>D</p>
+</blockquote></article><article><h2>原题编号 1345.md</h2><p>1
+物理页帧数量为4，虚拟页访问序列为 0,3,2,0,1,3,4,3,1,0,3,2,1,3,4 ，请问采用CLOCK置换算法（用1个bit表示存在时间）的缺页次数为（） s3
+- ( ) A.8
+- (x) B.9
+- ( ) C.10
+- ( ) D.11</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>B</p>
+</blockquote></article><article><h2>原题编号 1346.md</h2><p>1
+物理页帧数量为4，虚拟页访问序列为 0,3,2,0,1,3,4,3,1,0,3,2,1,3,4 ，请问采用CLOCK置换算法（用2个bit表示存在时间）的缺页次数为（） s3
+- ( ) A.8
+- ( ) B.9
+- (x) C.10
+- ( ) D.11</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>C</p>
+</blockquote></article><article><h2>原题编号 1347.md</h2><p>1
+虚拟页访问序列为 1,2,3,4,1,2,5,1,2,3,4,5，物理页帧数量为3和4，采用FIFO置换算法，请问是否会出现bealdy现象() s4
+- (x) A.会
+- ( ) B.不会</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>D 3页时9次缺页，4页时10次缺页</p>
+</blockquote></article><article><h2>原题编号 1348.md</h2><p>2
+下面哪些页面淘汰算法不会产生Belady异常现象 s4
+- [ ] A.先进先出页面置换算法（FIFO)
+- [ ] B.时钟页面置换算法（CLOCK)
+- [x] C.最佳页面置换算法（OPT）
+- [x] D.最近最少使用页面置换算法（LRU）</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>CD LRU和OPT属于一种栈算法</p>
+</blockquote></article><article><h2>原题编号 1349.md</h2><p>1
+物理页帧数量为5，虚拟页访问序列为 4,3,0,2,2,3,1,2,4,2,4,0,3，请问采用工作集置换算法（工作集窗口T=4）的缺页次数为（） s5
+- ( ) A.2
+- ( ) B.3
+- ( ) C.4
+- (x) D.5</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>D</p>
+</blockquote></article><article><h2>原题编号 1350.md</h2><p>1
+物理页帧数量为5，虚拟页访问序列为 4,3,0,2,2,3,1,2,4,2,4,0,3，请问采用缺页率置换算法（窗口T=2）的缺页次数为（） s6
+- ( ) A.2
+- ( ) B.3
+- ( ) C.4
+- (x) D.5</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>D</p>
+</blockquote></article><article><h2>原题编号 1351.md</h2><p>4
+置换算法的功能？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1352.md</h2><p>4
+全局和局部置换算法的不同？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1353.md</h2><p>4
+最优算法、先进先出算法和LRU算法的思路？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1354.md</h2><p>4
+时钟置换算法的思路？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1355.md</h2><p>4
+LFU算法的思路？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1356.md</h2><p>4
+什么是Belady现象？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1357.md</h2><p>4
+几种局部置换算法的相关性：什么地方是相似的？什么地方是不同的？为什么有这种相似或不同？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1358.md</h2><p>4
+什么是工作集？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1359.md</h2><p>4
+什么是常驻集？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1360.md</h2><p>4
+工作集算法的思路？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1361.md</h2><p>4
+缺页率算法的思路？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1362.md</h2><p>4
+什么是虚拟内存管理的抖动现象？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1363.md</h2><p>4
+操作系统负载控制的最佳状态是什么状态？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1364.md</h2><p>4
+（spoc）请证明为何LRU算法不会出现belady现象
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1365.md</h2><p>4
+（spoc）根据你的学号 mod 4的结果值，确定选择四种替换算法（0：LRU置换算法，1:改进的clock 页置换算法，2：工作集页置换算法，3：缺页率置换算法）中的一种来设计一个应用程序（可基于python, ruby, C, C++，LISP等）模拟实现，并给出测试。请参考如python代码或独自实现。
+<a href="https://github.com/chyyuu/ucore_lab/blob/master/related_info/lab3/page-replacement-policy.py">页置换算法实现的参考实例</a>
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1366.md</h2><p>4
+解LIRS页置换算法的设计思路，尝试用高级语言实现其基本思路。此算法是江松博士（导师：张晓东博士）设计完成的，非常不错！</p>
+<p>参考信息：</p>
+<pre><code>    [LIRS conf paper](http://www.ece.eng.wayne.edu/~sjiang/pubs/papers/jiang02_LIRS.pdf)
+    [LIRS journal paper](http://www.ece.eng.wayne.edu/~sjiang/pubs/papers/jiang05_LIRS.pdf)
+    [LIRS-replacement ppt1](http://dragonstar.ict.ac.cn/course_09/XD_Zhang/LIRS-replacement.pdf)
+    [LIRS-replacement ppt2](http://www.ece.eng.wayne.edu/~sjiang/Projects/LIRS/sig02.ppt)
+</code></pre>
+<ul>
+<li>[x]</li>
+</ul>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1367.md</h2><p>2
+lab3中虚存管理需要直接借助的机制包括() s1
+- [x] A.页映射机制
+- [ ] B.段映射机制
+- [x] C.中断异常处理机制
+- [x] D.IDE硬盘读写机制</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ACD 段映射机制不直接需要</p>
+</blockquote></article><article><h2>原题编号 1368.md</h2><p>2
+lab3中实现虚存管理的过程包括() s2
+- [x] A.实现对硬盘swap分区的读写
+- [x] B.建立处理页访问错误的异常/中断服务例程
+- [x] C.实现页替换算法
+- [x] D.定义不在物理内存中的“合法”虚拟页</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>ABCD</p>
+</blockquote></article><article><h2>原题编号 1369.md</h2><p>1
+lab3中用于描述“合法”虚拟页的数据结构是（）s3
+- (x) A.vma_struct
+- ( ) B.trapframe
+- ( ) C.gatedesc
+- ( ) D.segdesc</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>A</p>
+</blockquote></article><article><h2>原题编号 1370.md</h2><p>1
+lab3中访问“合法”虚拟页产生缺页异常的原因是（）s4
+- (x) A.页表项的P bit为0
+- ( ) B.页目录项的I/D bit为0
+- ( ) C.页表项的U/S bit为0
+- ( ) D.页目录项的W/R bit位0</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>A 页表项的P bit为0，表示此页不存在</p>
+</blockquote></article><article><h2>原题编号 1371.md</h2><p>1
+lab3中把扇区索引信息放在（）s5
+- (x) A.页表项中
+- ( ) B.页目录项中
+- ( ) C.内存中的Page结构中
+- ( ) D.内存中的vma_struct结构中</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>A 页表项中的高24位</p>
+</blockquote></article><article><h2>原题编号 1372.md</h2><p>4
+缺页异常的处理流程？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1373.md</h2><p>4
+从外存的页面的存储和访问代码？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1374.md</h2><p>4
+缺页和页访问非法的返回地址有什么不同？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1375.md</h2><p>4
+虚拟内存管理中是否用到了段机制
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1376.md</h2><p>4
+ucore如何知道页访问异常的地址？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1377.md</h2><p>4
+中断处理例程的段表在GDT还是LDT？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1378.md</h2><p>4
+物理内存管理的数据结构在哪？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1379.md</h2><p>4
+页表项的结构？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1380.md</h2><p>4
+页表项的修改代码？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1381.md</h2><p>4
+如何设置一个虚拟地址到物理地址的映射关系？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1382.md</h2><p>4
+为了建立虚拟内存管理，需要在哪个数据结构中表示“合法”虚拟内存
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1383.md</h2><p>4
+swap_init()做了些什么？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1384.md</h2><p>4
+vmm_init()做了些什么？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1385.md</h2><p>4
+vma_struct数据结构的功能？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1386.md</h2><p>4
+mmap_list是什么列表？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1387.md</h2><p>4
+外存中的页面后备如何找到？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1388.md</h2><p>4
+vma_struct和mm_struct的关系是什么？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote>
+<p>合法的连续虚拟地址区域、整个进程的地址空间</p>
+</blockquote></article><article><h2>原题编号 1389.md</h2><p>4
+画数据结构图，描述进程的虚拟地址空间、页表项、物理页面和后备页面的关系；
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1390.md</h2><p>4
+页面不在内存和页面访问非法的处理中有什么区别？对应的代码区别在哪？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1391.md</h2><p>4
+find_vma()做了些什么？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1392.md</h2><p>4
+swapfs_read()做了些什么？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1393.md</h2><p>4
+缺页时的页面创建代码在哪？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1394.md</h2><p>4
+struct rb_tree数据结构的原理是什么？在虚拟管理中如何用它的？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1395.md</h2><p>4
+页目录项和页表项的dirty bit是何时，由谁置1的？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1396.md</h2><p>4
+页目录项和页表项的access bit是何时，由谁置1的？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1397.md</h2><p>4
+虚拟页与磁盘后备页面的对应有关系？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1398.md</h2><p>4
+如果在开始加载可执行文件时，如何改？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1399.md</h2><p>4
+check_swap()做了些什么检查？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><article><h2>原题编号 1400.md</h2><p>4
+swap_entry_t数据结构做什么用的？放在什么地方？
+- [x]</p>
+<p>知识点:虚拟内存管理
+出处:网络
+难度:1</p>
+<blockquote></blockquote></article><script>document.querySelector("#q").oninput=function(){document.querySelectorAll("article").forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(this.value.toLowerCase()))}</script></html>
