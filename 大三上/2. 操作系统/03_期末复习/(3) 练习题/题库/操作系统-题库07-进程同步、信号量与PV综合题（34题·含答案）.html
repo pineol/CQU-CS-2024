@@ -1,0 +1,1198 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>操作系统练习题库-分组07</title><style>body{max-width:1000px;margin:32px auto;padding:20px;font:17px/1.8 system-ui}article{border-top:1px solid #bbb;padding:20px 0}img{max-width:100%}pre{white-space:pre-wrap}blockquote{background:#eef4f8;padding:12px}input{padding:12px;width:80%}</style><h1>操作系统练习题库-分组07</h1><p>来源：chyyuu/os_course_exercise_library。原文离线整理，保留原有答案标记和出处；未逐题校对，不作为重庆大学试卷。保留 34 道题。首行数字为原题型标记。原题权利归出题单位或个人，仓库说明其他题目答案采用 CC-BY-SA。图片已嵌入文件。</p><p><a href="https://github.com/chyyuu/os_course_exercise_library/tree/72158a56c18979688c22301a155ab923b3a16c12/data/md/7">原始来源</a></p><input id="q" placeholder="搜索题目或知识点"><article><h2>原题编号 604.md</h2><p>1
+计算机操作系统是一个（ ）
+- ( ) A.应用软件
+- ( ) B.硬件的扩展
+- ( ) C.用户软件
+- (x) D.系统软件</p>
+<p>知识点:操作系统概述
+出处:网络
+难度:1</p>
+<blockquote>
+<p>D</p>
+</blockquote></article><article><h2>原题编号 605.md</h2><p>1
+（ ）不是分时系统的基本特征
+- ( ) A.同时性
+- ( ) B.独立性
+- (x) C.多路性
+- ( ) D.交互性</p>
+<p>知识点:操作系统概述
+出处:网络
+难度:1</p>
+<blockquote>
+<p>C</p>
+</blockquote></article><article><h2>原题编号 624.md</h2><p>5
+操作系统是计算机系统的一种系统软件，它以尽量合理、有效的方式组织和管理计算机 的<strong><em>_</em></strong>_，并控制程序的运行，使整个计算机系统能高效地运行。
+- [x]</p>
+<p>知识点:操作系统概述
+出处:网络
+难度:1</p>
+<blockquote>
+<p>软硬件资源</p>
+</blockquote></article><article><h2>原题编号 625.md</h2><p>5
+进程主要由<strong><em>_</em></strong> 、<strong><em>_</em></strong>_ 、<strong><em>_</em>_三部分内容组成，其中</strong>__是进程存在的
+唯一标志。而<strong><em>_</em></strong>部分也可以为其他进程共享。
+- [x]</p>
+<p>知识点:进程状态与控制
+出处:网络
+难度:1</p>
+<blockquote>
+<p>程序段；数据段；PCB；PCB；程序段</p>
+</blockquote></article><article><h2>原题编号 626.md</h2><p>5
+死锁是指在系统中的多个<strong><em>_</em></strong>__无限期地等待永远不会发生的条件。
+- [x]</p>
+<p>知识点:死锁
+出处:网络
+难度:1</p>
+<blockquote>
+<p>进程</p>
+</blockquote></article><article><h2>原题编号 627.md</h2><p>5
+进程调度负责<strong><em>_</em></strong>___的分配工作。
+- [x]</p>
+<p>知识点:处理机调度
+出处:网络
+难度:1</p>
+<blockquote>
+<p>处理机</p>
+</blockquote></article><article><h2>原题编号 628.md</h2><p>5
+把<strong><em>_</em></strong>地址转换为<strong><em>_</em></strong>和地址的工作称为地址映射。
+- [x]</p>
+<p>知识点:操作系统概述
+出处:网络
+难度:1</p>
+<blockquote>
+<p>逻辑；物理</p>
+</blockquote></article><article><h2>原题编号 629.md</h2><p>5
+重定位的方式有<strong><em>_</em></strong>和______两种。
+- [x]</p>
+<p>知识点:操作系统概述
+出处:网络
+难度:1</p>
+<blockquote>
+<p>静态重定位；动态重定位</p>
+</blockquote></article><article><h2>原题编号 630.md</h2><p>4
+什么是操作系统？它有什么功能都有哪些？
+- [x]</p>
+<p>知识点:操作系统概述
+出处:网络
+难度:1</p>
+<blockquote>
+<p>操作系统是计算机系统中的一个系统软件，是一些程序模块的集合。它们能以尽量有效、
+合理的方式组织和管理计算机的软硬件资源。合理的组织计算机的工作流程，控制程序的 执行并向用户提供各种服务功能。
+使得用户能够灵活、方便、有效的使用计算机，使整 个计算机系统能高效地运行 。
+它的基本功能有：处理机管理、存储器管理、设备管理和软件资源的管理</p>
+</blockquote></article><article><h2>原题编号 631.md</h2><p>4
+进程与程序是两个完全不同的概念，但又有密切的联系，试写出两者的区别。
+- [x]</p>
+<p>知识点:进程状态与控制
+出处:网络
+难度:1</p>
+<blockquote>
+<ol>
+<li>动态性和静态性：进程是一个动态概念，程序是一个静态概念。程序可以作为一种软 件资源长期保存进程是把程序作为它的运行实体，没有程序，也就没有进程。</li>
+<li>进程控制块：进程由：程序+数据+PCB构成</li>
+<li>一对多的关系：一个程序可对应多个进程，一个进程为多个程序服务</li>
+<li>并发性：多个进程实体，能在一段时间内同时执行；而程序无法描述并发执行</li>
+<li>进程具有创建其他进程的功能，而程序没有</li>
+<li>操作系统中的每一个程序都是在一个进程现场中运行的</li>
+</ol>
+</blockquote></article><article><h2>原题编号 632.md</h2><p>4
+设有A、B、C三组进程，它们互斥地使用某一独占型资源R，使用前申请，使用后释放。资源 分配原则如下：
+   当只有一组申请进程时，该组申请进程依次获得R；
+   当有两组申请进程时，各组申请进程交替获得R，组内申请进程交替获得R；
+   当有三组申请进程时，各组申请进程轮流获得R，组内申请进程交替获得R。
+试用信号灯和PV操作分别给出各组进程的申请活动程序段和释放活动程序段。
+- [x]</p>
+<p>知识点:信号量
+出处:网络
+难度:1</p>
+<blockquote>
+<p><code>Int Free=1;                  // 设备状态标志
+     semaphore mutex=1;
+     semaphore qa=qb=qc=0;         // 各组等待队列
+     Int counta=countb=countc= 0; // 等待队列长度</code>
+A组申请： P(mutex); if Free==1 then begin Free=0; V(mutex); end else begin
+counta++; V(mutex); P(qa); end
+A组释放： if countb&gt;0 then begin countb--; V(qb); end else begin if countc&gt;0 then
+begin countc--; V(qc); end else begin if counta &gt; 0 then begin counta--;
+V(qa); end else begin Free=1; end end end
+A组进程活动可以给出B组和C组进程活动。</p>
+</blockquote></article><article><h2>原题编号 633.md</h2><p>4
+进程A1、A2、...、An1通过m个缓冲区向进程B1、B2、...、Bn2不断发送消息。发送和接收 工作遵循下列规则：
+   每个发送进程一次发送一个消息，写入一个缓冲区，缓冲区大小等于消息长度；
+   对每个消息，B1，B2，Bn2都须各接收一次，读入各自的数据区内；
+   m个缓冲区都满时，发送进程等待，没有可读消息时，接收进程等待。
+试用P、V操作组织正确的发送和接收工作。
+- [x]</p>
+<p>知识点:信号量
+出处:网络
+难度:1</p>
+<blockquote>
+<p>每个缓冲区只要写一次但要读n2次，因此，可以看成n2组缓冲区，每个发送者要同时写n2 个缓冲区，而每个接收者只要读它自己的缓冲区。
+    <code>Sin[n2]=m Sout[n2]=0;
+         cobegin
+             procedure Aj:
+                 while (1) begin
+                     for(i=1;i&lt;=n2;i++)
+                         P(Sin[i]);
+                     P(mutex);
+                     // 将数据放入缓冲区
+                     V(mutex);
+                     for(i=1;i&lt;=n2;i++)
+                         V(Sout[2]);
+                 end
+             procedure Bi:
+                 while (1) begin
+                     P(Sout[i]);
+                     P(mutex);
+                     // 从缓冲区取数据
+                     V(mutex);
+                     V(Sin[i]);
+                 end
+         coend</code></p>
+</blockquote></article><article><h2>原题编号 634.md</h2><p>4
+设有8个程序prog1，prog2，...，prog8。它们在并发系统中执行时有如下所示的制约关系， 使用P、V操作实现这些程序间的同步。
+    <code>-----------     ----------&gt; ----------
+           Prog1   \   /   Prog3      Prog6   \
+                    \ /                        \
+                     +--------------------------&gt; ----------&gt;
+                    / \          Prog4         /     Prog8
+                   /   \                      /
+        -----------     ----------&gt; ----------
+           Prog2           Prog5      Prog7</code></p>
+<ul>
+<li>[x]</li>
+</ul>
+<p>知识点:信号量
+出处:网络
+难度:1</p>
+<blockquote>
+<p>本题目是用来检查考生对使用P、V操作实现进程间同步的掌握情况。一般地，若要求进程
+B在进程A之后方可执行时，只需在进程P操作，而在进程A执行完成时对同一信号量进行V
+操作即可。本题要求列出8个进程（程序）的控制关系，使题目显得较为复杂。但当对进
+程间的同步理解透彻后，应不难写出对应的程序。解这一类问题还应注意的一点是，要看 清图示的制约关系，不要漏掉或多处制约条件。
+    <code>BEGIN
+     var s13, s14, s15, s23, s24, s25,s36, s48, s57, s68, s78: semaphore;
+     s13 :=0; s14 :=0; s15 :=0; s23 :=0; s24 :=0; s25 :=0; s36 :=0;
+     s48 :=0; s57 :=0; s68 :=0; s78 :=0;
+     COBEGIN
+       prog1:         prog2:        prog3:        prog4:
+         BEGIN          BEGIN         BEGIN         BEGIN
+           do work;       do work;      V(S13);       P(S14);
+           V(s13);        V(s23);       V(S23);       P(S24);
+           V(s14);        V(s24);       do work;      do work;
+           V(s15);        V(s25);       V(s36);       V(s48);
+         END            END           END           END
+       prog5:         prog6         prog7         prog8
+         BEGIN          BEGIN         BEGIN         BEGIN
+           P(s15);        P(s36);       P(s57);       P(s48);
+           P(s25);        do work;      do work;      P(s68);
+           do work;       V(s68);       V(S78);       P(s78);
+           V(57);       END           END             do work;
+         END                                        END
+     COEND
+     END</code></p>
+</blockquote></article><article><h2>原题编号 635.md</h2><p>4
+把学生和监考老师都看做进程，学生有N个人，教师1人，考场门口每次只能进出一个人，进
+考场原则是先来先进，当N个学生都进入考场后，教师才能发试卷。学生交卷后可以离开考
+场，教师要等收上来全部试卷并封装试卷后才能离开考场。问共需设置几个进程？使用P，V 操作解决上述问题中的同步和互斥关系。
+- [x]</p>
+<p>知识点:信号量
+出处:网络
+难度:1</p>
+<blockquote>
+<p><code>var mutex,Beginready,Testready,Endready:semaphore;
+         //mutex用以标示教室门这个临界资源
+         //beginready等待考生来全，标示考试开始
+         mutex:=1;
+         Beginready:=-(N-1);
+         Testready:=0;
+         Endready:=-(N-1);
+         cobegin
+             Procedure Student       Procedure Teacher
+                 P(mutex);               P(mutex);
+                     // Enter;               // Enter;
+                 V(mutex);               V(mutex);
+                     // Waiting;
+                 P(Beginready);
+     --------------------------------------------------
+                                         P(Beginready);
+                                         // Hand Out;
+                                         V(Beginready);
+     --------------------------------------------------
+                 P(Testready);
+                 V(Testready);
+                 // 答题
+                 // 交卷
+                 // 离开
+                 V(Endready);
+     --------------------------------------------------
+                                         P(Endready);
+                                         // 封卷离开</code></p>
+</blockquote></article><article><h2>原题编号 636.md</h2><p>4
+我们将只读数据的进程称为“读者”进程，而写或者修改数据的进程称为“写者”进程，允许多
+个“读者”同时读数据，但不运行写者与其它读者或者写者进程同时访问数据。另外，要保证：
+一旦有写者等待，新到达的读者必须等待，直到该写者完成数据访问为止，用P,V 操作实现 读者，写者同步。
+- [x]</p>
+<p>知识点:信号量
+出处:网络
+难度:1</p>
+<blockquote>
+<p>互斥资源：读写者问题，隐含一个互斥资源-读写的问件
+互斥锁：读文件时不能写，写文件时不能读文件
+读进程：允许多个文件读，读进程时&gt; 0时，锁定文件，读文件进程&lt; 1时，解锁；读进程 数&gt; 0时，说明读进程拥有锁
+写进程:拥有锁时写文件
+    <code>增加一个信号量w：=1，用以在写进程到达时封锁后续进程
+       cobegin
+       procedure Reader            procedure Writer
+         begin                       begin
+                                     P(w);
+           P(rmutex);                P(wmutex);
+           if rcount==0 then         // 写数据；
+             P(wmutex);              V(wmutex);
+             V(rmutex);              V(w)
+             V(w);                 end
+             // 读数据；
+             P(rmutex);
+             rcount:=rcount-1;
+             if rcount==0 then
+              V(rmutex);
+               V(rmutex);
+               end
+       coend</code></p>
+</blockquote></article><article><h2>原题编号 637.md</h2><p>4
+三个吸烟者在一间房间内，还有一个香烟供应者。为了制造并抽掉香烟，每个吸烟者需要三
+样东西：烟草、纸和火柴。供应者有丰富的货物提供。三个吸烟者中，第一个有自己的烟草，
+第二个有自己的纸，第三个有自己的火柴。供应者将两样东西放在桌子上，允许一个吸烟者
+进行对健康不利的吸烟。当吸烟者完成吸烟后唤醒供应者，供应者再放两样东西（随机地） 在桌面上，然后唤醒另一个吸烟者。试为吸烟者和供应者编写程序解决问题。
+- [x]</p>
+<p>知识点:信号量
+出处:网络
+难度:1</p>
+<blockquote>
+<p>每个吸烟者需要一个进程，分别和经销商进行同步
+互斥资源：桌子
+A,B,C,D四个进程，A表示烟草拥有者，B是纸拥有者，C火柴拥有者，D经销商
+S实现互斥，表示桌子上是否放有东西
+Sad,Sbd,Scd分别表示进程AD,BD,CD之间的同步
+    <code>cobegin
+     经销商              烟草拥有者          纸拥有者              火柴拥有者
+       begin               begin               begin                 begin
+         P(s);               P(Sad);             P(Sbd);               P(Scd);
+         // 放原料；         // 取纸和火柴；     // 取烟草和火柴；     // 取纸和烟草；
+         if(纸和火柴)        V(s);               V(s);                 V(s);
+           V(Sad);           // 吸烟；           // 吸烟；             // 吸烟；
+         else              end                 end                    end
+           if(烟草和火柴)
+             V(Sbd);
+          else
+            V(Scd);
+         end
+     coend</code></p>
+</blockquote></article><article><h2>原题编号 638.md</h2><p>4
+有n+1个进程A1，A2，... ,An和B：
+   A1,A2,... ,An通过同一个缓冲池各自不断地向B发送消息，B不断地取消息，它必须取走 发来的每个消息，刚开始时缓冲区为空，使用P,V操作实现之。
+   若缓冲区个数增至M个，试用P,V实现正确通讯。
+- [x]</p>
+<p>知识点:信号量
+出处:网络
+难度:1</p>
+<blockquote>
+<p><code>var full,empty,mutex:semaphore;
+         full=0;
+         empty=1;
+         mutex=1;
+       cobegin
+         procedure A_i(i=1,...,n)           procedure  B:
+           begin                              begin
+             P(empty);                          P(full);
+             P(mutex);                          P(mutex);
+             // put message to the buffer;      // Get the message;
+             V(mutex);                          V(mutex);
+             V(full);                           V(empty);
+         end                                end
+       coend</code></p>
+</blockquote></article><article><h2>原题编号 639.md</h2><p>4
+阅览室问题
+有一个阅览室，共有100个座位，读者进入时必须先在一张登记表上登记，该表为每一个座位列一表目，包括座号和读者姓名等，读者离开时要消掉登记的信息，试问；
+(1)为描述读者的动作，应编写几个程序，设置几个进程？
+(2)试用PV操作描述各个进程之间的同步互斥关系。
+- [x]</p>
+<p>知识点:信号量
+出处:网络
+难度:1</p>
+<blockquote>
+<p>读者动作有两个，一个时填表进入阅览室，这时要考虑阅览室里是否有空位；一是读者阅读完毕，离开阅览室，这时的操作要考虑阅览室里是否有读者。读者在阅览室读书时，由
+于没有引起资源的变动，不算动作变化。 算法的信号量有三个：seats-表示阅览室时否有座位(初值为100)；readers-
+表示阅览室里的读者数，初值为0；用于互斥的mutex，初值为1。
+    <code>var seats, raaders, mutex:semaphore;
+        seats:=100;
+        readers:=0;
+        mutex:=1;
+    cobegin
+       procedure Enter
+       begin
+           while TRUE
+           begin
+               p(seats);   //没有座位则离开
+               p(mutex);   //进入临界区
+               填写登记表;
+               进入阅览室阅读;
+               v(mutex);   //离开临界区 v(readers);
+           end
+       end
+       procedure Leave
+       begin
+           while TRUE
+           begin
+               p(readers);
+               p(mutex);
+               消掉登记;
+               离开阅览室;
+               v(mutex);
+               v(seats);
+           end
+       end
+    coend。</code></p>
+</blockquote></article><article><h2>原题编号 640.md</h2><p>4
+P,V改错(2001)
+设有两个优先级相同的进程P1，P2如下。令信号S1，S2的初值为0，已知z=2，试问P1，P2并发运行结束后x=？y=？z=？
+进程P1 | 进程P2
+---|---
+y:=1; | x:=1;
+y:=y+2; | x:=x+1;
+V(S1); | P(S1);
+z:=y+1; | x:=x+y;
+P(S2); | V(S2);
+y:=z+y; | z:=x+z;
+- [x]</p>
+<p>知识点:信号量
+出处:网络
+难度:1</p>
+<blockquote>
+<p>受信号量S1和S2的控制，进程P1和P2中P,V操作的顺序应明确。但当进程P2执行V(S2)调用后，可能会产生这种情形，即P2中的语句“z:=x+z”可以在
+P1中的语句“y:=z+y”前面或后面执行，因而P1和P2并发运行结束后，有两种可能的结果。即： x=5、y=12、z=9或x=5、y=7、z=9。</p>
+</blockquote></article><article><h2>原题编号 643.md</h2><p>4
+打印机问题
+设系统中有5台类型相同的打印机，依次编号为1～5。又设系统中有n个使用打印机的进程，使用前申请，使用后释放。每个进程有一个进程标识，用于区别不同的进程。每个
+进程还有一个优先数，不同进程的优先数各异。当有多个进程同时申请时，按照进程优先数由高到低的次序实施分配。试用信号灯和PV操作实现对于打印机资源的管理，即要求
+编写如下函数和过程:
+(1)函数require(pid，pri): 申请一台打印机。参数pid为进程标识，其值为1到n的整数; pri为进程优先数，其值为正整数;
+函数返回值为所申请到打印机的编号，其值为1到5的整数;
+(2)过程return(prnt): 释放一台打印机。参数prnt为所释放打印机的编号，其值为1到5的整数。
+- [x]</p>
+<p>知识点:信号量
+出处:网络
+难度:1</p>
+<blockquote>
+<p><code>#define N 5
+    Int flag[N+1]; //flag[0]表示可用打印机数,
+    //flag表示第i号打印机的状态（1&lt;=i&lt;=N），0表示占用，1表示空闲
+    PCB queue=NULL;//进程阻塞队列
+    semaphore mutex_flag=1;//用于对flag数组的互斥操作
+    semaphore mutex_queue=1;//用于对阻塞队列的互斥操作
+    int require(int pid,int priority)
+    {
+       P(mutex_flag);
+       if(flag[0]&gt;0)
+       {
+           flag[0]--;
+           for(int  i=1;i&lt;N+1;i++)
+               if(flag=  =1)
+               {
+                   flag=0;
+                   break;
+               }
+           V(mutex_flag);
+           return i;
+       }
+       else
+       {
+           V(mutex_flag);
+           p(mutex_queue);
+           将进程pid按其优先数插入到等待队列queue中;
+           V(mutex_queue);
+       }
+    }
+    return(int print)
+    {
+       P(mutex_flag);
+       if(queue==NULL)
+       {
+           flag[0]++;
+           flag[print]=1;
+           V(mutex_flag);
+       }
+       else
+       {
+           V(mutex_flag);
+           p(mutex_queue);
+           将print分配给queue队首进程;
+           queue下移;
+           V(mutex_queue);
+       }
+    }</code></p>
+</blockquote></article><article><h2>原题编号 644.md</h2><p>4
+批处理系统问题
+设某个批处理系统中，有三个进程：卡片输入进程、作业调度进程、作业控制进程。他们之间的合作关系是：
+只要卡片输入机上有作业信息输入，进程把作业逐个输入至输出井并为每个作业建立一个JCB块并把它插入至后备作业队列(JCB链表)中。
+当内存中无作业运行时，作业调度进程从JCB中选一个作业，把该作业装入内存。
+作业控制进程负责处理已调入内存的作业。
+(1)P,V写出输入和调度进程的同步。
+(2)用消息缓冲痛惜，写出调度进程与作业控制进程间的同步算法。
+- [x]</p>
+<p>知识点:信号量
+出处:网络
+难度:1</p>
+<blockquote>
+<p><code>procedure 输入：
+    begin
+       L1:
+       如果有卡片 then L2
+       等待卡片;
+       L2:
+       把作业输入至输出井并建立JCB块;
+       p(s);
+       把JCB插入链中;
+       v(mutex);
+       v(s);
+       Goto L1;
+    end
+    procedure 调度：
+    begin
+       M:
+       P(s);
+       p(mutex);
+       查JCB;
+       v(s);
+       send();//向控制进程发信息
+       receive();//接受信息
+       Goto M;
+    end
+    procedure 作业控制：
+    begin
+       N:
+       receive();
+       处理; send();//向调度发信息
+       Goto N;
+    end</code></p>
+</blockquote></article><article><h2>原题编号 646.md</h2><p>4
+保管员问题
+有一材料保管员，他保管纸和笔若干。有A 、B 两组学生，A 组学生每人都备有 纸，B 组学生每人都备有笔．任一学生只要能得到其他一种材料就可以写信。有一个可
+以放一张纸或一支笔的小盒，当小盒中无物品时，保管员就可任意放一张纸或一支笔 供学生取用，每次允许一个学生从中取出自己所需的材料，当学生从盒中取走材料后
+允许保管员再存放一件材料，请用信号量与P 、v 操作
+- [x]</p>
+<p>知识点:信号量
+出处:网络
+难度:1</p>
+<blockquote>
+<p><code>var
+    s, Sa.Sb, mutexa, mutexb: semaphore;
+    s: = mutexa ：=mutexb: = 1;
+    sa: = sb: = 0;
+    box: (PaPer, Pen);
+    cobegin
+      process 保管员
+          begin
+              repeat
+              P(S);
+              take a material intobox ;
+              if (box)=Paper then V(Sa);
+              else V(Sb);
+              untile false ;
+          end
+    Process A组学生
+      begin
+          repeat
+          P(Sa);
+          P(mutexa);
+          take the pen from box ;
+          V(mutexa);
+          V(S);
+          write a letter;
+          untile false ;
+      end
+    Process B组学生
+      begin
+          repeat
+          P(Sb);
+          P(mutexb);
+          take the paper from box ;
+          V(mutexb);
+          V(S);
+          wnte a letter ;
+          untile false ;
+      end
+    Coend.</code></p>
+</blockquote></article><article><h2>原题编号 647.md</h2><p>4
+招聘问题
+现有100名毕业生去甲、乙两公司求职，两公司合用一间接待室，其中甲公司招 收10 人，乙公司准备招收10人，招完为止。两公司各有一位人事主管在接待毕业生，
+每位人事主管每次只可接待一人，其他毕业生在接待室外排成一个队伍等待。试用信 号量和P 、v 操作实现人员招聘过程。
+- [x]</p>
+<p>知识点:信号量
+出处:网络
+难度:1</p>
+<blockquote>
+<p>由于毕业生仅排成一队，故用如图的一个队列数据结构表示。在队列中不含甲、乙公司.
+A| B| A| A| B| Sm
+A| B| Sn
+B| A| ...|  |  |
+---|---|---|---|---|---|---|---|---|---|---|---|---
+都接待过的毕业生和己被录用的毕业生。只含标识为A （被甲接待过）或只含标识为B （被乙接待过）及无标识的毕业生队列。此外，sm 和Sn
+分别为队列中甲、乙正在面试的毕业生i ( i = 1 , 2 ，…，100 ）标识、即此刻另一方不得面试该毕业生i 。K1和K2
+为甲、乙所录取的毕业生数，C1 、C2 为互斥信号量。注意，如果甲录取了一人，且该生没有被乙面试的话，则乙面试的毕业生将减1
+。办法是：如果甲录取了一人，且该生没有被乙面试可把乙的面试计数器C2加1 （相当于乙己面试了他），从而，保证乙面试的人数值为100 。反之对甲亦然。
+    <code>var Sa,Sb,mutex:semaphore;
+    Sa:=Sb:=mnutex:=1;
+    C1,C2,K1,K2：integer;
+    C1:=C2:=K1:=K2:=0;
+    cobegin
+      process 甲公司
+          begin
+          L1: P(mutex);
+          P(Sa);
+          C1:==C1+1 ;
+          V(Sa);
+          If C1≤100 then
+          ｛
+              从标识为B 且不为Sn 或
+              无标识的毕业生队列中选
+              第i 个学生，将学生i 标
+              识为A 和Sm
+          ｝
+          V(mutex) ;
+          面试；
+          P(mutex);
+          if 合格then
+          {
+              K1:=K1+1;
+              if 学生i 的标识不含B then
+              {
+                  P (Sb);
+                  C2:=C2+1;
+                  V(Sb);
+                  将学生i 从队列摘除；
+              }
+              else 将学生i 从队列摘除；
+          }
+          else if 学生i 的标识含B then
+                  将学生i 从队列摘除;
+              else
+                  取消学生i 的Sm 标识；
+          V(mutex);
+          If(K1&lt;10)&amp;(C2&lt;100) then
+              goto L1;
+    end
+    process 乙公司
+    begin
+      L2:P(mutex);
+      P(Sb);
+      C2:=C2+1;
+      V(Sb);
+      if C2≤100 then
+          从标识为A 且不为sm 或无标识的
+          毕业生队列中选第i个学生将学生i
+          标识为B和Sn
+      V(mutex);
+      面试；
+      P(mutex);
+      if 合格then
+      {
+          K2:=K2+1;
+          if 学生i 的标识不含A then
+          {
+          P(Sa)
+          C1:=C1+1;
+          V(Sa);
+          将学生i 从队列摘除；
+          }
+          else 将学生i 从队列摘除；
+      }
+      else if 学生i 的标识含A then
+              将学生i 从队列摘除；
+          else
+              取消学生i 的Sn 标识；
+      V(mutex);
+      if(K2&lt;10)&amp;(c1&lt;100）then
+          goto L2;
+    end
+    coend</code></p>
+</blockquote></article><article><h2>原题编号 648.md</h2><p>4
+博物馆-公园问题
+Jurassic公园有一个恐龙博物馆和一个花园，有m 个旅客租卫辆车，每辆车仅能乘
+一个一旅客。旅客在博物馆逛了一会，然后，排队乘坐旅行车，挡一辆车可用喊飞它载 入一个旅客，再绕花园行驶任意长的时间。若n 辆车都己被旅客乘坐游玩，则想坐车的
+旅客需要等待。如果一辆车己经空闲，但没有游玩的旅客了，那么，车辆要等待。试用 信号量和P 、V 操作同步m 个旅客和n 辆车子。
+- [x]</p>
+<p>知识点:信号量
+出处:网络
+难度:1</p>
+<blockquote>
+<p>这是一个汇合机制，有两类进程：顾客进程和车辆进程，需要进行汇合、即顾客要坐进车辆后才能游玩，开始时让车辆进程进入等待状态
+解答:
+    <code>var sc1 , sck , sc ，Kx,xc ，mutex : semaphore ;
+    sck:=kx:=sc:=xc:=0；
+    sc1:=n ；mutex : = 1 ;
+    sharearea ：一个登记车辆被服务乘客信息的共享区；
+    cobegin
+      process 顾客i ( i = 1 , 2 ，… ）
+      begin
+          P (sc1) ; /车辆最大数量信号量
+          P (mutex) ; /封锁共享区，互斥操作
+          在共享区sharearea登记被服务的顾客的信息：
+          起始和到达地点，行驶时间
+          V (sck) ; / 释放一辆车 ,即顾客找到一辆空车
+          P(Kx); / 待游玩结束之后，顾客等待下车
+          V(sc1) ; /空车辆数加1
+      End
+      Process 车辆j(j=1,2,3…)
+      Begin
+          L:P(sck); /车辆等待有顾客来使用
+          在共享区sharearea登记一辆车被使用，并与顾客进程汇合；
+          V(mutex); /这时可开放共享区，让另一顾客雇车
+          V(kx); /允许顾客用此车辆
+          车辆载着顾客开行到目的地；
+          V(xc); /允许顾客下车
+          Goto L;
+      End
+    coend</code></p>
+</blockquote></article><article><h2>原题编号 649.md</h2><p>4
+ 生产流水线问题
+设自行车生产线上有一只箱子，其中有N 个位置( N ≥3)，每个位置可存放一个车架或一个车轮; 又设有三个工人，其活动分别为:
+工人1活动:  do{ 加工一个车架; 车架放入箱中; }while(1) |  工人2活动： do{ 加工一个车轮; 车轮放入箱中; }while(1)
+|  工人1活动： do{ 箱中取一个车架; 箱中取两个车轮; 组装为一台车; }while(1)
+---|---|---
+试分别用信号灯与PV 操作实现三个工人的合作，要求解中不含死锁。
+- [x]</p>
+<p>知识点:信号量
+出处:网络
+难度:1</p>
+<blockquote>
+<p>问题分析：</p>
+<p>用信号灯与PV 操作实现三个工人的合作首先不考虑死锁问题，工人1与工人3、工 人2与工人3构成生产者与消费者关系，这两对生产/消费关系通过共同的缓冲区相联
+系。从资源的角度来看，箱字中的空位置相当于工人1和工人2的资源，而车架和车轮相 当于工人3的资源。定义三个信号灯如下：
+---------------The P,V code Using Pascal--------------------
+semaphore empty=N; semaphore wheel=0; semaphore frame=0; 三位工人的活动分别为: procedure
+工人1:  do{ 加工一个车架; P(empty);  车架放入箱中; V(frame); }while(1) |  工人2活动： do{ 加工一个车轮;
+P(empty);  车轮放入箱中; V(wheel); }while(1) |  工人1活动： do{ P(frame); 箱中取一个车架;
+V(empty); P(wheel); P(wheel); 箱中取两个车轮; V(empty); V(empty); 组装为一台车; }while(1)
+---|---|---
+分析上述解法易见，当工人1推进速度较快时，箱中空位置可能完全被车架占满或只留 有一个存放车轮的位置，而当此时工人3同时取2个车轮时将无法得到，而工人2又无法
+将新加工的车轮放入箱中；当工人2推进速度较快时，箱中空位置可能完全被车轮占满，
+而当此时工人3同取车架时将无法得到，而工人1又无法将新加工的车架放入箱中。上述
+两种情况都意味着死锁。为防止死锁的发生，箱中车架的数量不可超过N-2，车轮的数
+量不可超过N-1，这些限制可以用两个信号灯来表达。如此，可以给出不含死锁的完整 解法如下：
+---------------The P,V code Using Pascal--------------------
+semaphore s1=N-2; semaphore s2=N-1; procedure 工人1:  do{ 加工一个车架; P(s1);
+P(empty);  车架放入箱中; V(frame); }while(1) |  工人2活动： do{ 加工一个车轮; P(s2);  P(empty);
+车轮放入箱中; V(wheel); }while(1) |  工人1活动： do{ P(frame); 箱中取一个车架; V(empty); V(s1);
+P(wheel); P(wheel); 箱中取两个车轮; V(empty); V(empty); V(s2); V(s2); 组装为一台车;
+}while(1)
+---|---|---
+详细描述还应考虑对箱子单元的描述以及访问互斥问题。建议车架放在箱子的一端，车 轮放在箱子的另一端，车架与车轮都采用后进先出的管理方式。
+---------------The P,V code Using Pascal--------------------
+Semaphore s1=N-2，s2=N-1，mutex=1; int in1=0，in2=N-1; int buf[N]; procedure 工人1:
+do{ 加工一个车架; P(s1);  P(empty); P(mutex);  Buf[in1] = 车架; in1 = in1 + 1;
+V(mutex); V(frame); }while(1) |  工人2活动： do{ 加工一个车轮; P(s2);  P(empty);
+P(mutex); Buf[in2] = 车轮; in2 = in2 - 1; V(mutex); V(wheel); }while(1) |
+工人1活动： do{ P(frame); P(mutex); Temp1 = Buf[in1-1]; in1 = in1 - 1; V(mutex);
+V(empty); V(s1); P(wheel); P(wheel); P(mutex); Temp2 = Buf[in2+1]; in2 = in2 +
+1; Temp3 = Buf[in2 + 1]; in2 = in2 + 1; V(mutex); V(empty); V(empty); V(s2);
+V(s2); 组装为一台车; }while(1)
+---|---|---</p>
+</blockquote></article><article><h2>原题编号 650.md</h2><p>4
+知错能改
+进程p0,p1共享变量flag,turn;他们进入临界区的算法如下:
+    <code>var flag:array[0..1] of boolean;//初值为false
+        turn:01
+        process i (0或1)
+            while true
+            do begin
+                flag[i] =true;
+                while turn!=i
+                do begin
+                    while flag[j]==false
+                    do skip;//skip为空语句
+                    turn = i
+                end
+                临界区;
+                flag[i] = false;
+                出临界区;
+            end</code>
+该算法能否正确地实现互斥?若不能,应该如何修改(假设flag,turn单元内容的修改和访问 是互斥的).
+- [x]</p>
+<p>知识点:信号量
+出处:网络
+难度:1</p>
+<blockquote>
+<p>不能正确实现互斥.考虑如下情况:process0先执行到flag[0]
+=true,process1开始执行,进入内循环时,将turn设置为1;此时进程调度转到process0,
+process0可以进入内循环,由于flag[1]的值为true,所以process0再次将turn的值设置为0,重复上述操作,两个进程谁也不能进入临界区.
+    <code>var flag:array[0..1] of boolean;//初值为false
+      turn:0 1
+    cobegin
+      process 0
+          while true
+          do begin
+          flag[0] =true;
+          turn = 1
+          while flag[1]==true and turn = 1
+          do skip;//skip为空语句
+          临界区;
+          flag[0] = false;
+          出临界区;
+          end
+      process 1
+          while true
+          do begin
+          flag[1] =true;
+          turn = 0
+          while flag[0]==true and turn = 0
+          第四章 福尔摩斯探案之网络搜捕 73
+          do skip;//skip为空语句
+          临界区;
+          flag[1] = false;
+          出临界区;
+          end
+    coend</code>
+容易证明这种方法保证了互斥,对于进程0,一旦它设置flag[0]为true,进程1就不能进入其临界段.若进程1已经在其临界段中，那么flag [1]=tru
+e并且进程0被阻塞进入临界段.另一方面,防止了相互阻塞,假设进程0阻塞于while循环,这意味着flag[1]为true,而且turn=1,当flag[1]
+为false或turn为0时,进程0就可进入自己的临界段了.</p>
+</blockquote></article><article><h2>原题编号 651.md</h2><p>4
+在虚拟存储系统中，当由虚拟地址找不到对应的物理地址时，会产生缺页故障。请完成如下任务。 1）描述缺页故障（page_fault）的处理流程；
+2）补全下面缺页处理中所缺代码。
+    <code>kern/trap/trap.c
+        ---------------------------------
+        ...
+        static int
+        pgfault_handler(struct trapframe tf) {
+            extern struct mm_struct check_mm_struct;
+            if(check_mm_struct !=NULL) { //used for test check_swap
+                    print_pgfault(tf);
+                }
+            struct mm_struct mm;
+            if (check_mm_struct != NULL) {
+                assert(current == idleproc);
+                mm = check_mm_struct;
+            }
+            else {
+                if (current == NULL) {
+                    print_trapframe(tf);
+                    print_pgfault(tf);
+                    panic("unhandled page fault.
+    ");
+                }
+                mm = current-&gt;mm;
+            }
+            return do_pgfault(mm, tf-&gt;tf_err, rcr2());
+                 ____(1)____
+        }
+        ...
+        static void
+        trap_dispatch(struct trapframe tf) {
+            char c;
+            int ret=0;
+            switch (tf-&gt;tf_trapno) {
+            case T_DEBUG:
+            case T_BRKPT:
+                debug_monitor(tf);
+                break;
+            case T_PGFLT:
+                if ((ret = pgfault_handler(tf)) != 0) {
+                 ___(2)___
+                    print_trapframe(tf);
+                    if (current == NULL) {
+                        panic("handle pgfault failed. ret=%d
+    ", ret);
+                    }
+                    else {
+                        if (trap_in_kernel(tf)) {
+                            panic("handle pgfault failed in kernel mode. ret=%d
+    ", ret);
+                        }
+                        cprintf("killed by kernel.
+    ");
+                        panic("handle user mode pgfault failed. ret=%d
+    ", ret);
+                        do_exit(-E_KILLED);
+                    }
+                }
+                break;
+            case T_SYSCALL:
+                syscall();
+                break;
+            case IRQ_OFFSET + IRQ_TIMER:
+        //    LAB3 : If some page replacement algorithm need tick to change the priority of pages,
+        //    then you can add code here.
+                ticks ++;
+                assert(current != NULL);
+                run_timer_list();
+                break;
+            case IRQ_OFFSET + IRQ_COM1:
+            case IRQ_OFFSET + IRQ_KBD:
+                if ((c = cons_getc()) == 13) {
+                    debug_monitor(tf);
+                }
+                else {
+                    cprintf("%s [%03d] %c
+    ",
+                            (tf-&gt;tf_trapno != IRQ_OFFSET + IRQ_KBD) ? "serial" : "kbd", c, c);
+                }
+                break;
+            case IRQ_OFFSET + IRQ_IDE1:
+            case IRQ_OFFSET + IRQ_IDE2:
+                / do nothing /
+                break;
+            default:
+                print_trapframe(tf);
+                if (current != NULL) {
+                    cprintf("unhandled trap.
+    ");
+                    do_exit(-E_KILLED);
+                }
+                // in kernel, it must be a mistake
+                panic("unexpected trap in kernel.
+    ");
+            }
+        }
+        kern/mm/vmm.c
+        ---------------------------------
+        // do_pgfault - interrupt handler to process the page fault execption
+        int
+        do_pgfault(struct mm_struct mm, uint32_t error_code, uintptr_t addr) {
+            int ret = -E_INVAL;
+            struct vma_struct vma = find_vma(mm, addr);
+            pgfault_num++;
+            if (vma == NULL ) {
+                cprintf("not valid addr %x, and  can not find it vma %x
+    ", addr, vma);
+                goto failed;
+            }
+            else if (vma-&gt;vm_start &gt; addr) {
+                cprintf("not valid addr %x, and  can not find it vma range[%x, %x]
+    ", addr, vma-&gt;vm_start, vma-&gt;vm_end);
+                goto failed;
+            }
+            cprintf("valid addr %x, and find it in vma range[%x, %x]
+    ", addr, vma-&gt;vm_start, vma-&gt;vm_end);
+            switch (error_code &amp; 3) {
+            default:
+                    / default is 3: write, present /
+            case 2: / write, not present /
+                if (!(vma-&gt;vm_flags &amp; VM_WRITE)) {
+                    cprintf("write, not present in do_pgfault failed
+    ");
+                    goto failed;
+                }
+                break;
+            case 1: / read, present /
+                cprintf("read, present in do_pgfault failed
+    ");
+                goto failed;
+            case 0: / read, not present /
+                if (!(vma-&gt;vm_flags &amp; (VM_READ | VM_EXEC))) {
+                    cprintf("read, not present in do_pgfault failed
+    ");
+                    goto failed;
+                }
+            }
+            uint32_t perm = PTE_U;
+            if (vma-&gt;vm_flags &amp; VM_WRITE) {
+                perm |= PTE_W;
+            }
+            addr = ROUNDDOWN(addr, PGSIZE);
+            ret = -E_NO_MEM;
+            pte_t ptep;
+            // try to find a pte, if pte's PT(Page Table) isn't existed, then create a PT.
+            // (notice the 3th parameter '1')
+            if ((ptep = get_pte(mm-&gt;pgdir, addr, 1)) == NULL) {
+                cprintf("get_pte in do_pgfault failed
+    ");
+                goto failed;
+            }
+            if (ptep == 0) { // if the phy addr isn't exist, then alloc a page &amp; map the phy addr with logical addr
+                if (pgdir_alloc_page(mm-&gt;pgdir, addr, perm) == NULL) {
+                 ___(3)___
+                    cprintf("pgdir_alloc_page in do_pgfault failed
+    ");
+                    goto failed;
+                }
+            }
+            else {
+                struct Page page=NULL;
+                cprintf("do pgfault: ptep %x, pte %x
+    ",ptep, ptep);
+                if (ptep &amp; PTE_P) {
+                    page = pte2page(ptep);
+                 ___(4)___
+                } else{
+                   // if this pte is a swap entry, then load data from disk to a page with phy addr
+                   // and call page_insert to map the phy addr with logical addr
+                   if(swap_init_ok) {
+                       if ((ret = swap_in(mm, addr, &amp;page;)) != 0) {
+                 ___(5)___
+                           cprintf("swap_in in do_pgfault failed
+    ");
+                           goto failed;
+                       }
+                   }
+                   else {
+                    cprintf("no swap_init_ok but ptep is %x, failed
+    ",ptep);
+                    goto failed;
+                   }
+               }
+               page_insert(mm-&gt;pgdir, page, addr, perm);
+               swap_map_swappable(mm, addr, page, 1);
+           }
+           ret = 0;
+        failed:
+            return ret;
+        }
+        kern/mm/swap.c
+        ---------------------------------
+        ...
+        int
+        swap_out(struct mm_struct mm, int n, int in_tick)
+        {
+             int i;
+             for (i = 0; i != n; ++ i)
+             {
+                  uintptr_t v;
+                  //struct Page ptr_page=NULL;
+                  struct Page page;
+                  // cprintf("i %d, SWAP: call swap_out_victim
+    ",i);
+                  int r = sm-&gt;swap_out_victim(mm, &amp;page;, in_tick);
+                  if (r != 0) {
+                          cprintf("i %d, swap_out: call swap_out_victim failed
+    ",i);
+                          break;
+                  }
+                  //assert(!PageReserved(page));
+                  //cprintf("SWAP: choose victim page 0x%08x
+    ", page);
+                  v=page-&gt;pra_vaddr;
+                  pte_t ptep = get_pte(mm-&gt;pgdir, v, 0);
+                  assert((ptep &amp; PTE_P) != 0);
+                  if (swapfs_write( (page-&gt;pra_vaddr/PGSIZE+1)&lt;&lt;8, page) != 0) {
+                 ___(6)___
+                            cprintf("SWAP: failed to save
+    ");
+                            sm-&gt;map_swappable(mm, v, page, 0);
+                            continue;
+                  }
+                  else {
+                            cprintf("swap_out: i %d, store page in vaddr 0x%x to disk swap entry %d
+    ", i, v, page-&gt;pra_vaddr/PGSIZE+1);
+                            ptep = (page-&gt;pra_vaddr/PGSIZE+1)&lt;&lt;8;
+                            free_page(page);
+                  }
+                  tlb_invalidate(mm-&gt;pgdir, v);
+             }
+             return i;
+        }
+        int
+        swap_in(struct mm_struct mm, uintptr_t addr, struct Page ptr_result)
+        {
+             struct Page result = alloc_page();
+             assert(result!=NULL);
+             pte_t ptep = get_pte(mm-&gt;pgdir, addr, 0);
+             // cprintf("SWAP: load ptep %x swap entry %d to vaddr 0x%08x, page %x, No %d
+    ", ptep, (ptep)&gt;&gt;8, addr, result, (result-pages));
+             int r;
+             if ((r = swapfs_read((ptep), result)) != 0)
+                 ___(7)___
+             {
+                assert(r!=0);
+             }
+             cprintf("swap_in: load disk swap entry %d with swap_page in vadr 0x%x free_area.nr_free %d
+    ", (ptep)&gt;&gt;8, addr, free_area.nr_free);
+             ptr_result=result;
+             return 0;
+        }
+        kern/mm/pmm.h
+        ---------------------------------
+        ...
+        #define alloc_page() alloc_pages(1)
+        #define free_page(page) free_pages(page, 1)
+        kern/mm/pmm.c
+        ---------------------------------
+        ...
+        // pgdir_alloc_page - call alloc_page &amp; page_insert functions to
+        //                  - allocate a page size memory &amp; setup an addr map
+        //                  - pa&lt;-&gt;la with linear address la and the PDT pgdir
+        struct Page 
+        pgdir_alloc_page(pde_t pgdir, uintptr_t la, uint32_t perm) {
+            struct Page page = alloc_page();
+            if (page != NULL) {
+                if (page_insert(pgdir, page, la, perm) != 0) {
+                    free_page(page);
+                    return NULL;
+                }
+                if (swap_init_ok){
+                    if(check_mm_struct!=NULL) {
+                        swap_map_swappable(check_mm_struct, la, page, 0);
+                        page-&gt;pra_vaddr=la;
+                        assert(page_ref(page) == 1);
+                        //cprintf("get No. %d  page: pra_vaddr %x, pra_link.prev %x, pra_link_next %x in pgdir_alloc_page
+    ", (page-pages), page-&gt;pra_vaddr,page-&gt;pra_page_link.prev, page-&gt;pra_page_link.next);
+                    }
+                    else  {  //now current is existed, should fix it in the future
+                        //swap_map_swappable(current-&gt;mm, la, page, 0);
+                        //page-&gt;pra_vaddr=la;
+                        //assert(page_ref(page) == 1);
+                        //panic("pgdir_alloc_page: no pages. now current is existed, should fix it in the future
+    ");
+                    }
+                }
+            }
+            return page;
+        }
+        kern/fs/swapfs.c
+        ---------------------------------
+        ...
+        int
+        swapfs_read(swap_entry_t entry, struct Page page) {
+            return ide_read_secs(SWAP_DEV_NO, swap_offset(entry)  PAGE_NSECT, page2kva(page), PAGE_NSECT);
+        }
+        int
+        swapfs_write(swap_entry_t entry, struct Page page) {
+            return ide_write_secs(SWAP_DEV_NO, swap_offset(entry)  PAGE_NSECT, page2kva(page), PAGE_NSECT);
+        }
+        kern/mm/swap_fifo.c
+        ---------------------------------
+        ...
+        struct swap_manager swap_manager_fifo =
+        {
+             .name            = "fifo swap manager",
+             .init            = &amp;_fifo_init,
+             .init_mm         = &amp;_fifo_init_mm,
+             .tick_event      = &amp;_fifo_tick_event,
+             .map_swappable   = &amp;_fifo_map_swappable,
+             .set_unswappable = &amp;_fifo_set_unswappable,
+             .swap_out_victim = &amp;_fifo_swap_out_victim,
+             .check_swap      = &amp;_fifo_check_swap,
+        };</code></p>
+<ul>
+<li>[x]</li>
+</ul>
+<p>知识点:缺页中断
+出处:网络
+难度:1</p>
+<blockquote>
+<p>1）缺页故障的处理流程：每点2分，共8分； 中断、权限检查、分配空闲页面并加载、没有空闲页面时的转换 2）7个填空，每个1分，变量不对扣0.5分，共7分；</p>
+</blockquote></article><article><h2>原题编号 656.md</h2><p>4
+某计算机系统中有M个同类型共享资源，有N个进程竞争使用，每个进程最多需要K个共享资源。该系统不会发生死锁的K的最大值是多少？要求给出计算过程，并说明理由。
+- [x]</p>
+<p>知识点:死锁
+出处:网络
+难度:1</p>
+<blockquote>
+<p>K&lt;=M/N+1的取整； 说明：出现死锁时占用最多资源的情况是(K-1)N</p>
+</blockquote></article><article><h2>原题编号 657.md</h2><p>4
+请求分页管理系统中，假设某进程的页表内容如下表所示。
+页号| 页框号| 有效位
+（存在位） | 0| 101H| 1
+---|---|---
+1| --| 0
+2| 254H| 1
+页面大小为4KB，一次内存的访问时间是100ns，一次快表（TLB）的访问时间是10ns，处理一次缺页的平均时间为108ns（已含更新TLB和页表的时间），
+进程的驻留集大小固定为2，采用最近最少使用置换算法（LRU）和局部淘汰策略。假设
+①TLB初始为空；
+②地址转换时先访问TLB，若TLB未命中，再访问页表（忽略访问页表之后的TLB更新时间）；
+③有效位为0表示页面不在内存，产生缺页中断，缺页中断处理后，返回到产生缺页中断的指令处重新执行。设有虚地址访问序列2362H、1565H、25A5H
+请问：
+1) 依次访问上述三个虚地址，各需多少时间？给出计算过程。
+2) 基于上述访问序列，虚地址1565H的物理地址是多少？请说明理由。
+- [x]</p>
+<p>知识点:置换算法
+出处:网络
+难度:1</p>
+<blockquote>
+<p>（1）根据页式管理的工作原理，应先考虑页面大小，以便将页号和页内位移分解出来。页面大小为4KB，即212，则得到页内位移占虚地址的低12位，页号占剩余高位。
+可得三个虚地址的页号P如下（十六进制的一位数字转换成4位二进制，因此，十六进制的低三位正好为页内位移，最高位为页号）： 2362H：P=2，访问快表10ns
+，因初始为空，访问页表100ns得到页框号，合成物理地址后访问主存100ns，共计10ns+100ns+100ns=210ns。 1565H：P=1，访问快
+表10ns，落空，访问页表100ns落空，进行缺页中断处理108ns，合成物理地址后访问主存100ns，共计10ns+100ns+108ns+100ns≈1
+08ns。
+25A5H：P=2，访问快表，因第一次访问已将该页号放入快表，因此花费10ns便可合成物理地址，访问主存100ns，共计10ns+100ns=110ns。
+（2）当访问虚地址1565H时，产生缺页中断，合法驻留集为2，必须从页表中淘汰一个页面，根据题目的置换算法，应淘汰0号页面，因此1565H的对应页框号为10
+1H。由此可得1565H的物理地址为101565H。</p>
+</blockquote></article><article><h2>原题编号 658.md</h2><p>4
+三个进程P1、P2、P3互斥使用一个包含N（N&gt;0）个单元的缓冲区。
+P1每次用produce()生成一个正整数并用put)送入缓冲区某一空单元中；
+P2每次用getodd()从该缓冲区中取出一个奇数并用countodd()统计奇数个数；
+P3每次用geteven()从该缓冲区中取出一个偶数并用counteven()统计偶数个数。
+请用信号量机制实现这三个进程的同步与互斥活动，并说明所定义的信号量的含义。要求用伪代码描述。
+- [x]</p>
+<p>知识点:
+出处:网络
+难度:1</p>
+<blockquote>
+<p>定义信号量S1控制P1与P2之间的同步；S2控制P1与P3之间的同步；empty控制生产者与消费者之间的同步；mutex控制进程间互斥使用缓冲区。程序如下：
+Var s1=0,s2=0,empty=N,mutex=1; Parbegin P1:begin X=produce(); P(empty);
+P(mutex); Put(); If x%2==0 V(s2); else V(s1); V(mutex); end. P2:begin P(s1);
+P(mutex); Getodd(); Countodd():=countodd()+1; V(mutex); V(empty); end.
+P3:begin P(s2) P(mutex); Geteven(); Counteven():=counteven()+1; V(mutex);
+V(empty); end. Parend.</p>
+</blockquote></article><article><h2>原题编号 659.md</h2><p>4
+设某计算机的逻辑地址空间和物理地址空间均为64KB，按字节编址.某进程最多需要6页数据存储空间，页的大小为1KB，操作系统采用固定分配局部置换策略为此进程分
+配4个页框.
+页号| 页框号| 装入时间| 访问位 | 0| 7| 130| 1
+---|---|---|---
+1| 4| 230| 1
+2| 2| 200| 1
+3| 9| 160| 1
+当该进程执行到时刻260时，要访问逻辑地址为17CAH的数据.请回答下列问题:
+(1)该逻辑地址对应的页号时多少?
+(2)若采用先进先出(FIFO)置换算法，该逻辑地址对应的物理地址?要求给出计算过程.
+(3)采用时钟(Clock)置换算法，该逻辑地址对应的物理地址是多少?要求给出计算过程.
+(设搜索下一页的指针按顺时针方向移动，且指向当前2号页框，示意图如下) TODO
+- [x]</p>
+<p>知识点:置换算法
+出处:网络
+难度:1</p>
+<blockquote>
+<p>（1）因为 17CAH =0001 0111 1100 1010 B ，表示的页号的位为左边 6 位，即 00101B，所以页号为 5.
+（2）根据 FIFO 算法，需要替换装入时间最早的页，故需要置换装入时间最早的 0 号页，即将 5 号页装入到 7 号页框中，所以对应的物理地址为 0001
+1111 1100 1010 B = 1FCAH.
+（3）根据 CLOCK 算法，如果当前指针所指页框的使用位为 0 时，则替换该页；否则将使用位清
+0，并将指针指向下一个页框，继续查找。根据题设和示意图，将从 2 号页框开始查找，前 4 次查找页框号的顺序为 2-&gt;4-&gt;7-&gt;9，并将对应页框使用位清
+0.在第 5 次查找中，指针指向 2 号页框，这时 2 号页框的使用位为 0，故置换 2 号页框对应的 2 号页，将 5 号页转入 2
+号页框中，并将对应使用位设置为 1，所以对应的物理地址为 0000 1011 1100 1010 B = 0BCAH。
+【分析】 45、46 题的几个知识点：空闲外存储空间的管理方法（考题中位图表 bitmap），磁盘调度算法（考题中的
+CSCAN），磁盘的结构（考题中的平均旋转延时的计算），逻辑地址到物理地址的映射（考题中的物理地址计算），页面置换算法（考题中的 clock
+算法）。这些知识点都包含到操作系统原理的本科教学大纲中，要求考生必须掌握的。但是在实际考试中，考生这两题的得分少，且得 0
+分考生多。在学习操作系统原理时，考生需要充分理解和掌握操作系统的概念、原理和算法，并且能够灵活应用。</p>
+</blockquote></article><article><h2>原题编号 671.md</h2><p>1
+本地用户通过键盘登陆系统是，首先获得键盘输入信息的程序时
+- ( ) A.命令解释程序
+- ( ) B.中断处理程序
+- ( ) C.系统调用程序
+- (x) D.用户登录程序</p>
+<p>知识点:操作系统概述
+出处:网络
+难度:1</p>
+<blockquote>
+<p>D</p>
+</blockquote></article><article><h2>原题编号 683.md</h2><p>1
+(20150309_操作系统试题_doc)操作系统中采用多道程序设计技术提高CPU和外设的【 】。
+- ( ) A.可靠性
+- ( ) B.兼容性
+- (x) C.利用率
+- ( ) D.稳定性</p>
+<p>知识点:操作系统概述
+出处:网络
+难度:1</p>
+<blockquote>
+<p>C</p>
+</blockquote></article><article><h2>原题编号 684.md</h2><p>1
+(20150309_操作系统试题_doc)若把操作系统看作系统资源的管理者，下列的【 】不属于操作系统所管理的资源。
+- ( ) A.程序
+- ( ) B.CPU
+- (x) C.中断
+- ( ) D.内存</p>
+<p>知识点:操作系统概述
+出处:网络
+难度:1</p>
+<blockquote>
+<p>D 解析：可以从资源管理的角度来描述操作系统。资源管理之一是操作系统的主要作用。资源主要是指计算机系统为了进行数值计算和数据处理所需要的各种物质基础，通常分硬件资源和软件资源。就本题来讲，CPU和内存储器属于硬件资源，程序属于软件资源，所以只有中断不属于硬件资源，也不属于软件资源，当然也不在操作系统管理的资源范围之内。</p>
+</blockquote></article><script>document.querySelector("#q").oninput=function(){document.querySelectorAll("article").forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(this.value.toLowerCase()))}</script></html>

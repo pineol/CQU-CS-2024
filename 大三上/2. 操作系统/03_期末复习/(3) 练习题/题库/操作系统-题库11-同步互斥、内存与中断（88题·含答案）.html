@@ -1,0 +1,3472 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>操作系统练习题库-分组11</title><style>body{max-width:1000px;margin:32px auto;padding:20px;font:17px/1.8 system-ui}article{border-top:1px solid #bbb;padding:20px 0}img{max-width:100%}pre{white-space:pre-wrap}blockquote{background:#eef4f8;padding:12px}input{padding:12px;width:80%}</style><h1>操作系统练习题库-分组11</h1><p>来源：chyyuu/os_course_exercise_library。原文离线整理，保留原有答案标记和出处；未逐题校对，不作为重庆大学试卷。保留 88 道题。首行数字为原题型标记。原题权利归出题单位或个人，仓库说明其他题目答案采用 CC-BY-SA。图片已嵌入文件。</p><p><a href="https://github.com/chyyuu/os_course_exercise_library/tree/72158a56c18979688c22301a155ab923b3a16c12/data/md/11">原始来源</a></p><input id="q" placeholder="搜索题目或知识点"><article><h2>原题编号 1001.md</h2><p>1
+用户要在程序一级获得系统帮助，必须通过 。
+- ( ) A.进程调度
+- ( ) B.作业调度
+- ( ) C.键盘命令
+- (x) D.系统调用</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<p>D</p>
+</blockquote></article><article><h2>原题编号 1002.md</h2><p>1
+批处理系统的主要缺点是 。
+- ( ) A.CPU的利用率不高
+- (x) B.失去了交互性
+- ( ) C.不具备并行性
+- ( ) D.以上都不是</p>
+<p>知识点:操作系统概述
+出处:网络
+难度:1</p>
+<blockquote>
+<p>B</p>
+</blockquote></article><article><h2>原题编号 1003.md</h2><p>1
+DOS操作系统主要的功能是 。
+- (x) A.文件管理程序
+- ( ) B.中断处理程序
+- ( ) C.作业管理程序
+- ( ) D.打印管理程序</p>
+<p>知识点:操作系统概述
+出处:网络
+难度:1</p>
+<blockquote>
+<p>A</p>
+</blockquote></article><article><h2>原题编号 1004.md</h2><p>1
+在Pascal程序中调用的sin（x）是 。
+- ( ) A.系统调用
+- (x) B.标准子程序
+- ( ) C.操作系统命令
+- ( ) D.进程</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<p>B</p>
+</blockquote></article><article><h2>原题编号 1005.md</h2><p>1
+计算机操作系统的功能是 。
+- ( ) A.把源程序代码转换为目标代码
+- ( ) B.实现计算机用户之间的相互交流
+- ( ) C.完成计算机硬件与软件之间的转换
+- (x) D.控制、管理计算机系统的资源和程序的执行</p>
+<p>知识点:操作系统概述
+出处:网络
+难度:1</p>
+<blockquote>
+<p>D</p>
+</blockquote></article><article><h2>原题编号 1006.md</h2><p>1
+在分时系统中，时间片一定时， ，响应时间越长。
+- ( ) A.内存越多
+- (x) B.用户数越多
+- ( ) C.内存越少
+- ( ) D.用户数越少</p>
+<p>知识点:操作系统概述
+出处:网络
+难度:1</p>
+<blockquote>
+<p>B</p>
+</blockquote></article><article><h2>原题编号 1007.md</h2><p>4
+"1）试说明硬中断（hardware interrupt）、异常（exception）和系统调用（system call）的相同点和不同点。
+2）下面代码完成在进入trap()函数前的准备工作。其中pushal完成包括esp在内的CPU寄存器压栈。试说明“pushl %esp”的作用是什么？
+=============trapentry.S (kern\trap)============= #include  # vectors.S sends
+all traps here. .text .globl __alltraps __alltraps: # push registers to build
+a trap frame # therefore make the stack look like a struct trapframe pushl %ds
+pushl %es pushl %fs pushl %gs pushal # load GD_KDATA into %ds and %es to set
+up data segments for kernel movl $GD_KDATA, %eax movw %ax, %ds movw %ax, %es
+pushl %esp call trap # pop the pushed stack pointer popl %esp # return falls
+through to trapret... .globl __trapret __trapret: # restore registers from
+stack popal # restore %ds, %es, %fs and %gs popl %gs popl %fs popl %es popl
+%ds # get rid of the trap number and error code addl $0x8, %esp iret
+=============Trap.c (kern\trap)============= ...... /   trap - handles or
+dispatches an exception/interrupt. if and when trap() returns,  the code in
+kern/trap/trapentry.S restores the old CPU state saved in the  trapframe and
+then uses the iret instruction to return from the exception.  / void
+trap(struct trapframe tf) { // dispatch based on what type of trap occurred
+trap_dispatch(tf); } ......"
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<p>Hardware interrupt  Interruption based on an external hardware event external to the CPU  An interrupt is generally initiated by an I/O device, and causes the CPU to stop what it's doing  Exception  an exceptional condition in the processor (Illed program)  an interrupt that is caused by software (by executing an instruction)  System call  a programmer initiated in user mode and expected transfer of control to the kernel  an interrupt that is caused by software (by executing an instruction) 共同：中断当前执行/保存现场（3分） 不同：产生原因(每个2分) 2)3分 给trap函数传参数，汇编调用C时如何传参。 # push %esp to pass a pointer to the trapframe as an argument to trap() pushl %esp # call trap(tf), where tf=%esp call trap</p>
+</blockquote></article><article><h2>原题编号 1008.md</h2><p>4
+"1）系统调用的参数传递有几种方式？各有什么特点？
+2）sys_exec是一个加载和执行指定可执行文件的系统调用。请说明在下面的ucore实现中，它的三个参数分别是以什么方式传递的。
+=============Proc.c (kern\process)============= ...... // do_execve - call
+exit_mmap(mm)&amp;pug;_pgdir(mm) to reclaim memory space of current process //
+- call load_icode to setup new memory space accroding binary prog. int
+do_execve(const char name, int argc, const char argv) {
+static_assert(EXEC_MAX_ARG_LEN &gt;= FS_MAX_FPATH_LEN); struct mm_struct mm =
+current-&gt;mm; if (!(argc &gt;= 1 &amp;&amp; argc &lt;= EXEC_MAX_ARG_NUM)) { return -E_INVAL;
+} char local_name[PROC_NAME_LEN + 1]; memset(local_name, 0,
+sizeof(local_name)); char kargv[EXEC_MAX_ARG_NUM]; const char path; int ret
+= -E_INVAL; lock_mm(mm); if (name == NULL) { snprintf(local_name,
+sizeof(local_name), " %d", current-&gt;pid); } else { if (!copy_string(mm,
+local_name, name, sizeof(local_name))) { unlock_mm(mm); return ret; } } if
+((ret = copy_kargv(mm, argc, kargv, argv)) != 0) { unlock_mm(mm); return ret;
+} path = argv[0]; unlock_mm(mm); files_closeall(current-&gt;filesp); /
+sysfile_open will check the first argument path, thus we have to use a user-
+space pointer, and argv[0] may be incorrect / int fd; if ((ret = fd =
+sysfile_open(path, O_RDONLY)) &lt; 0) { goto execve_exit; } if (mm != NULL) {
+lcr3(boot_cr3); if (mm_count_dec(mm) == 0) { exit_mmap(mm); put_pgdir(mm);
+mm_destroy(mm); } current-&gt;mm = NULL; } ret= -E_NO_MEM;; if ((ret =
+load_icode(fd, argc, kargv)) != 0) { goto execve_exit; } put_kargv(argc,
+kargv); set_proc_name(current, local_name); return 0; execve_exit:
+put_kargv(argc, kargv); do_exit(ret); panic("already exit: %e.
+", ret); }
+...... =============Syscall.c (kern\syscall)============= ...... static int
+sys_exec(uint32_t arg[]) { const char name = (const char )arg[0]; int argc =
+(int)arg[1]; const char argv = (const char )arg[2]; return do_execve(name,
+argc, argv); } ...... static int (syscalls[])(uint32_t arg[]) = { [SYS_exit]
+sys_exit, [SYS_fork] sys_fork, [SYS_wait] sys_wait, [SYS_exec] sys_exec,
+[SYS_yield] sys_yield, [SYS_kill] sys_kill, [SYS_getpid] sys_getpid,
+[SYS_putc] sys_putc, [SYS_pgdir] sys_pgdir, }; #define NUM_SYSCALLS
+((sizeof(syscalls)) / (sizeof(syscalls[0]))) void syscall(void) { struct
+trapframe tf = current-&gt;tf; uint32_t arg[5]; int num = tf-&gt;tf_regs.reg_eax;
+if (num &gt;= 0 &amp;&amp; num &lt; NUM_SYSCALLS) { if (syscalls[num] != NULL) { arg[0] =
+tf-&gt;tf_regs.reg_edx; arg[1] = tf-&gt;tf_regs.reg_ecx; arg[2] =
+tf-&gt;tf_regs.reg_ebx; arg[3] = tf-&gt;tf_regs.reg_edi; arg[4] =
+tf-&gt;tf_regs.reg_esi; tf-&gt;tf_regs.reg_eax = syscalls<a href="arg">num</a>; return ; } }
+print_trapframe(tf); panic("undefined syscall %d, pid = %d, name = %s.
+",
+num, current-&gt;pid, current-&gt;name); } ...... =============libs-user-
+ucore/syscall.c============= ...... int sys_exec(const char filename, const
+char argv, const char envp) { return syscall(SYS_exec, filename, argv,
+envp); } ...... =============libs-user-ucore/arch/i386/syscall.c=============
+...... uint32_t syscall(int num, ...) { va_list ap; va_start(ap, num);
+uint32_t a[MAX_ARGS]; int i; for (i = 0; i &lt; MAX_ARGS; i++) { a[i] =
+va_arg(ap, uint32_t); } va_end(ap); uint32_t ret; asm volatile ("int %1;":"=a"
+(ret) :"i"(T_SYSCALL), "a"(num), "d"(a[0]), "c"(a[1]), "b"(a[2]), "D"(a[3]),
+"S"(a[4]) :"cc", "memory"); return ret; }"
+- [x]</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<p>1）Three general methods used to pass parameters to the OS Simplest: pass the
+parameters in registers. （2分） In some cases, may be more parameters than
+registers（2分） Parameters stored in a block, or table, in memory（2分）, and
+address of block passed as a parameter in a register（1分） Parameters placed, or
+pushed, onto the stack（2分） by the program and popped off the stack by the
+operating system (ucore methord) Block and stack methods do not limit the
+number or length（1分） of parameters being passed 2）三个参数都是通过堆栈来传递的。（3分）
+从用户态到内核态时参数是在寄存器中的； name可理解为是在内存块中来传递的； 综合而言，言之有理即可。</p>
+</blockquote></article><article><h2>原题编号 1009.md</h2><p>4
+"1）描述伙伴系统（Buddy System）中对物理内存的分配和回收过程。2）假定一个操作系统内核中由伙伴系统管理的物理内存有1MB，试描述按下面顺序进行
+物理内存分配和回收过程中，每次分配完成后的分配区域的首地址和大小，或每次回收完成后的空闲区域队列（要求说明，每个空闲块的首地址和大小）。建议给出分配和回收的
+中间过程。 a) 进程A申请50KB； b) 进程B申请100KB； c) 进程C申请40KB； d) 进程D申请70KB； e) 进程B释放100KB；
+f) 进程E申请127KB； g) 进程D释放70KB； h) 进程A释放50KB； i) 进程E释放127KB； j) 进程C释放40KB；"
+- [x]</p>
+<p>知识点:连续内存分配
+出处:网络
+难度:1</p>
+<blockquote>
+<p>整个空间被分成2U大小；（2分）  分配：找到2U大小的块，  满足2U-1 &lt; s &lt;= 2U（2分）  如果比它大，就划分成两个等大小的块（2分） 释放：相邻且大小相同2U-1的两块中第一块起始地址为2U倍数（2分）时，合并（2分）； a) 进程A申请50KB；Addr:0,Size:64KB b) 进程B申请100KB；Addr:128K,Size:128KB c) 进程C申请40KB；Addr:64K,Size:64KB d) 进程D申请70KB；Addr:256K,Size:128KB e) 进程B释放100KB；Addr:128K,Size:128KB f) 进程E申请127KB；Addr:128K,Size:128KB g) 进程D释放70KB；Addr:256K,Size:512KB h) 进程A释放50KB；Addr:0,Size:64KB i) 进程E释放127KB；Addr:128K,Size:128KB j) 进程C释放40KB；Addr:0,Size:1024KB</p>
+</blockquote></article><article><h2>原题编号 1010.md</h2><p>4
+"1）试用图示描述32位X86系统在采用4KB页面大小时的虚拟地址结构和地址转换过程。2）在采用4KB页面大小的32位X86的ucore虚拟存储系统中，进程
+页面的起始地址由宏VPT确定。 #define VPT 0x0D000000
+请计算：2a)试给出页目录中自映射页表项的虚拟地址；2b)虚拟地址0X87654321对应的页目录项和页表项的虚拟地址。"
+- [x]</p>
+<p>知识点:非连续内存分配
+出处:网络
+难度:1</p>
+<blockquote>
+<p>1）（12分）地址划分：10＋10＋12（6分）
+地址转换过程关键点：两级页面（2分）、缺页处理（2分）（分配物理页面、更新页表项、重新访问）（有一个就给2分） 2a）（4分） 自映射页表项地址4分
+每个地址3分，每个地址中的三段，二进制每段1分；（结果对了，就给全分） 0D00 0000 0000 1101 0000 0000 0000 0000
+0000 0000 0000 1101 0000 0011 0100 0000 1101 0000 0X0D0340D0 2b）
+虚拟地址0X87654321对应的页目录项和页表项的虚拟地址（4分,每个2分，二进制对，就给全分） 87654321 1000 0111 0110 0101
+0100 0011 0010 0001 PDE: 0000 1101 0000 0011 0100 1000 0111 01 00 0X0D034874
+PTE: 0000 1101 00 10 00 01 11 01 10 01 01 01 00 00 0X0D21 D950</p>
+</blockquote></article><article><h2>原题编号 1011.md</h2><p>4
+"试描述FIFO页面替换算法的基本原理，并swap_fifo.c中未完成FIFA页面替换算法实验函数map_swappable()和swap_out_vic
+tim() 。 =============Defs.h (libs)============= /   to_struct - get the
+struct from a ptr  @ptr: a struct pointer of member  @type: the type of the
+struct this is embedded in  @member: the name of the member within the struct
+ / #define to_struct(ptr, type, member) \ ((type )((char )(ptr) -
+offsetof(type, member))) =============Memlayout.h (kern\mm)============= //
+convert list entry to page #define le2page(le, member) \ to_struct((le),
+struct Page, member) =============List.h (libs)============= #ifndef
+<strong>LIBS_LIST_H</strong> #define <strong>LIBS_LIST_H</strong> #ifndef <strong>ASSEMBLER</strong> #include  /<br />
+Simple doubly linked list implementation.   Some of the internal functions
+("<strong>xxx") are useful when manipulating  whole lists rather than single
+entries, as sometimes we already know  the next/prev entries and we can
+generate better code by using them  directly rather than using the generic
+single-entry routines.  / struct list_entry { struct list_entry prev,
+next; }; typedef struct list_entry list_entry_t; static inline void
+list_init(list_entry_t elm) __attribute</strong>((always_inline)); static inline
+void list_add(list_entry_t listelm, list_entry_t elm)
+<strong>attribute</strong>((always_inline)); static inline void
+list_add_before(list_entry_t listelm, list_entry_t elm)
+<strong>attribute</strong>((always_inline)); static inline void list_add_after(list_entry_t
+listelm, list_entry_t elm) <strong>attribute</strong>((always_inline)); static inline
+void list_del(list_entry_t listelm) <strong>attribute</strong>((always_inline)); static
+inline void list_del_init(list_entry_t listelm)
+<strong>attribute</strong>((always_inline)); static inline bool list_empty(list_entry_t
+list) <strong>attribute</strong>((always_inline)); static inline list_entry_t
+list_next(list_entry_t listelm) <strong>attribute</strong>((always_inline)); static
+inline list_entry_t list_prev(list_entry_t listelm)
+<strong>attribute</strong>((always_inline)); static inline void <strong>list_add(list_entry_t
+elm, list_entry_t prev, list_entry_t next) __attribute</strong>((always_inline));
+static inline void <strong>list_del(list_entry_t prev, list_entry_t next)
+__attribute</strong>((always_inline)); /   list_init - initialize a new entry 
+@elm: new entry to be initialized  / static inline void
+list_init(list_entry_t elm) { elm-&gt;prev = elm-&gt;next = elm; } /   list_add
+- add a new entry  @listelm: list head to add after  @elm: new entry to be
+added   Insert the new element @elm after the element @listelm which  is
+already in the list.  / static inline void list_add(list_entry_t listelm,
+list_entry_t elm) { list_add_after(listelm, elm); } /   list_add_before -
+add a new entry  @listelm: list head to add before  @elm: new entry to be
+added   Insert the new element @elm before the element @listelm which  is
+already in the list.  / static inline void list_add_before(list_entry_t
+listelm, list_entry_t elm) { <strong>list_add(elm, listelm-&gt;prev, listelm); } / 
+ list_add_after - add a new entry  @listelm: list head to add after  @elm:
+new entry to be added   Insert the new element @elm after the element
+@listelm which  is already in the list.  / static inline void
+list_add_after(list_entry_t listelm, list_entry_t elm) { __list_add(elm,
+listelm, listelm-&gt;next); } /   list_del - deletes entry from list 
+@listelm: the element to delete from the list   Note: list_empty() on
+@listelm does not return true after this, the entry is  in an undefined
+state.  / static inline void list_del(list_entry_t listelm) {
+__list_del(listelm-&gt;prev, listelm-&gt;next); } /   list_del_init - deletes
+entry from list and reinitialize it.  @listelm: the element to delete from
+the list.   Note: list_empty() on @listelm returns true after this.  /
+static inline void list_del_init(list_entry_t listelm) { list_del(listelm);
+list_init(listelm); } /   list_empty - tests whether a list is empty 
+@list: the list to test.  / static inline bool list_empty(list_entry_t
+list) { return list-&gt;next == list; } /   list_next - get the next entry 
+@listelm: the list head / static inline list_entry_t 
+list_next(list_entry_t listelm) { return listelm-&gt;next; } /   list_prev -
+get the previous entry  @listelm: the list head / static inline
+list_entry_t  list_prev(list_entry_t listelm) { return listelm-&gt;prev; } / 
+ Insert a new entry between two known consecutive entries.   This is only
+for internal list manipulation where we know  the prev/next entries already!
+ / static inline void __list_add(list_entry_t elm, list_entry_t prev,
+list_entry_t next) { prev-&gt;next = next-&gt;prev = elm; elm-&gt;next = next;
+elm-&gt;prev = prev; } /   Delete a list entry by making the prev/next entries
+point to each other.   This is only for internal list manipulation where we
+know  the prev/next entries already!  / static inline void
+__list_del(list_entry_t prev, list_entry_t next) { prev-&gt;next = next;
+next-&gt;prev = prev; } #endif / !__ASSEMBLER</strong> / #endif / !<strong>LIBS_LIST_H</strong> /
+============= Swap_fifo.c (kern\mm)============= #include  #include  #include
+#include  #include  #include  #include  / [wikipedia]The simplest Page
+Replacement Algorithm(PRA) is a FIFO algorithm.  (1) Prepare: In order to
+implement FIFO PRA, we should manage all swappable pages, so we can  link
+these pages into pra_list_head according the time order. At first you should 
+be familiar to the struct list in list.h. struct list is a simple doubly
+linked list  implementation. You should know howto USE: list_init,
+list_add(list_add_after),  list_add_before, list_del, list_next, list_prev.
+Another tricky method is to transform  a general list struct to a special
+struct (such as struct page). You can find some MACRO:  le2page (in
+memlayout.h), (in future labs: le2vma (in vmm.h), le2proc (in proc.h),etc. /
+list_entry_t pra_list_head; /  (2) _fifo_init_mm: init pra_list_head and let
+mm-&gt;sm_priv point to the addr of pra_list_head.  Now, From the memory control
+struct mm_struct, we can access FIFO PRA / static int _fifo_init_mm(struct
+mm_struct mm) { list_init(&amp;pra;_list_head); mm-&gt;sm_priv =
+&amp;pra;_list_head; //cprintf(" mm-&gt;sm_priv %x in
+fifo_init_mm
+",mm-&gt;sm_priv); return 0; } /  (3)_fifo_map_swappable:
+According FIFO PRA, we should link the most recent arrival page at the back of
+pra_list_head qeueue / static int _fifo_map_swappable(struct mm_struct mm,
+uintptr_t addr, struct Page page, int swap_in) { list_entry_t
+head=(list_entry_t) mm-&gt;sm_priv; list_entry_t entry=&amp;(page-&gt;pra_page_link);
+assert(entry != NULL &amp;&amp; head != NULL); //record the page access situlation
+/LAB3 EXERCISE 2: YOUR CODE/ //(1)link the most recent arrival page at the
+back of the pra_list_head qeueue. ===Your code 2=== return 0; } / 
+(4)_fifo_swap_out_victim: According FIFO PRA, we should unlink the earliest
+arrival page in front of pra_list_head qeueue,  then set the addr of addr of
+this page to ptr_page. / static int _fifo_swap_out_victim(struct mm_struct
+mm, struct Page  ptr_page, int in_tick) { list_entry_t
+head=(list_entry_t) mm-&gt;sm_priv; assert(head != NULL); assert(in_tick==0);
+/ Select the victim / /LAB3 EXERCISE 2: YOUR CODE/ //(1) unlink the
+earliest arrival page in front of pra_list_head qeueue //(2) set the addr of
+addr of this page to ptr_page / Select the tail / ===Your code 3=== return
+0; } static int _fifo_check_swap(void) { cprintf("write Virt Page c in
+fifo_check_swap
+"); (unsigned char )0x3000 = 0x0c; assert(pgfault_num==4);
+cprintf("write Virt Page a in fifo_check_swap
+"); (unsigned char )0x1000 =
+0x0a; assert(pgfault_num==4); cprintf("write Virt Page d in
+fifo_check_swap
+"); (unsigned char )0x4000 = 0x0d; assert(pgfault_num==4);
+cprintf("write Virt Page b in fifo_check_swap
+"); (unsigned char )0x2000 =
+0x0b; assert(pgfault_num==4); cprintf("write Virt Page e in
+fifo_check_swap
+"); (unsigned char )0x5000 = 0x0e; assert(pgfault_num==5);
+cprintf("write Virt Page b in fifo_check_swap
+"); (unsigned char )0x2000 =
+0x0b; assert(pgfault_num==5); cprintf("write Virt Page a in
+fifo_check_swap
+"); (unsigned char )0x1000 = 0x0a; assert(pgfault_num==6);
+cprintf("write Virt Page b in fifo_check_swap
+"); (unsigned char )0x2000 =
+0x0b; assert(pgfault_num==7); cprintf("write Virt Page c in
+fifo_check_swap
+"); (unsigned char )0x3000 = 0x0c; assert(pgfault_num==8);
+cprintf("write Virt Page d in fifo_check_swap
+"); (unsigned char )0x4000 =
+0x0d; assert(pgfault_num==9); return 0; } static int _fifo_init(void) { return
+0; } static int _fifo_set_unswappable(struct mm_struct mm, uintptr_t addr) {
+return 0; } static int _fifo_tick_event(struct mm_struct mm) { return 0; }
+struct swap_manager swap_manager_fifo = { .name = "fifo swap manager", .init =
+&amp;_fifo_init, .init_mm = &amp;_fifo_init_mm, .tick_event = &amp;_fifo_tick_event,
+.map_swappable = &amp;_fifo_map_swappable, .set_unswappable =
+&amp;_fifo_set_unswappable, .swap_out_victim = &amp;_fifo_swap_out_victim, .check_swap
+= &amp;_fifo_check_swap, }; "
+- [x]</p>
+<p>知识点:置换算法
+出处:网络
+难度:1</p>
+<blockquote>
+<p>算法：（4分）占用页面按置换时间先后排序；缺页时置换最先进入内存的页面； 实现： map_swappable() //record the page
+access situlation /LAB3 EXERCISE 2: YOUR CODE/ //(1)link the most recent
+arrival page at the back of the pra_list_head qeueue. list_add(head, entry);//
+（3分） swap_out_victim() / Select the victim / /LAB3 EXERCISE 2: YOUR CODE/
+//(1) unlink the earliest arrival page in front of pra_list_head qeueue //(2)
+set the addr of addr of this page to ptr_page / Select the tail /
+list_entry_t le = head-&gt;prev; // 找到链表尾（2分） assert(head!=le); struct Page p =
+le2page(le, pra_page_link); //找到物理页面数据结构，并保存 （2分） list_del(le); //
+从链表中取出页面（2分） assert(p !=NULL); ptr_page = p; //返回被置换的物理页面数据结构指针 （2分） return
+0;</p>
+</blockquote></article><article><h2>原题编号 1012.md</h2><p>4
+"描述int fork(void)系统调用的功能和接口，给出程序fork.c的输出结果，并用图示给出所有进程的父子关系。注：1）getpid()和getpp
+id()是两个系统调用，分别返回本进程标识和父进程标识。2）你可以假定每次新进程创建时生成的进程标识是顺序加1得到的；在进程标识为1000的命令解释程序sh
+ell中启动该程序的执行。 #include  #include  / getpid() and fork() are system calls
+declared in unistd.h. They return / / values of type pid_t. This pid_t is a
+special type for process ids. / / It's equivalent to int. / int main(void)
+{ pid_t childpid; int x = 5; int i; childpid = fork(); for ( i = 0; i &lt; 3;
+i++) { printf("This is process %d; childpid = %d; The parent of this process
+has id %d; i = %d; x = %d
+", getpid(), childpid, getppid(), i, x); sleep(1);
+x++; } return 0; }"
+- [x]</p>
+<p>知识点:进程状态与控制
+出处:网络
+难度:1</p>
+<blockquote>
+<p>功能：复制当前进程，生成一个子进程（2分），并从当前位置继续执行（2分）； 接口：没有输入，父进程返回子进程标识（2分）；子进程返回零（2分）； 输出：
+三次循环（3分）；i的值输出正确（2分）；x的值输出正确（2分）；父子进程标识正确（2分）； xyong@ubuntu:~/work$ ./a.out
+This is process 13724; childpid = 13725; The parent of this process has id
+9917; i = 0; x = 5 This is process 13725; childpid = 0; The parent of this
+process has id 13724; i = 0; x = 5 This is process 13724; childpid = 13725;
+The parent of this process has id 9917; i = 1; x = 6 This is process 13725;
+childpid = 0; The parent of this process has id 13724; i = 1; x = 6 This is
+process 13724; childpid = 13725; The parent of this process has id 9917; i =
+2; x = 7 This is process 13725; childpid = 0; The parent of this process has
+id 13724; i = 2; x = 7 父子关系图：1分</p>
+</blockquote></article><article><h2>原题编号 1013.md</h2><p>1
+操作系统是（）。
+- ( ) A.硬件
+- (x) B.系统软件
+- ( ) C.应用软件
+- ( ) D.虚拟机</p>
+<p>知识点:操作系统概述
+出处:网络
+难度:1</p>
+<blockquote>
+<p>B</p>
+</blockquote></article><article><h2>原题编号 1014.md</h2><p>1
+下面关于SPOOL的叙述错误的是()
+- ( ) A.SPOOL又称“斯普林”，是Simultaneous Peripheral Operation On Line的缩写
+- (x) B.SPOOL处理方式只是方便操作员，不能直接提高系统效率
+- ( ) C.SPOOL是把磁盘作为巨大缓冲器的技术
+- ( ) D.SPOOL处理方式不仅方便操作员，而且还提高系统效率</p>
+<p>知识点:操作系统概述
+出处:网络
+难度:1</p>
+<blockquote>
+<p>B</p>
+</blockquote></article><article><h2>原题编号 1015.md</h2><p>1
+对于下列文件的物理结构，()只能采用顺序存取方式
+- ( ) A.顺序文件
+- (x) B.链接文件
+- ( ) C.索引文件
+- ( ) D.Hash文件</p>
+<p>知识点:连续内存分配
+出处:网络
+难度:1</p>
+<blockquote>
+<p>B</p>
+</blockquote></article><article><h2>原题编号 1016.md</h2><p>1
+设备分配问题中，算法实现时，同样要考虑安全性问题，防止在多个进程进行设备请求时，因相互等待对方释放所占设备所造成的()现象
+- ( ) A.瓶颈
+- ( ) B.碎片
+- ( ) C.系统抖动
+- (x) D.死锁</p>
+<p>知识点:死锁
+出处:网络
+难度:1</p>
+<blockquote>
+<p>D</p>
+</blockquote></article><article><h2>原题编号 1017.md</h2><p>1
+下面有关可变分区管理中采用的主存分配算法说法错误的是（）
+- ( ) A.可变分区管理常采用的主存分配算法包括首次适应、最优适应和循环首次适应等算法
+- ( ) B.首次适应算法实现简单，但碎片过多使主存空间利用率降低
+- (x) C.最优适应算法是最好的算法，但后到的较大作业很难得到满足
+- ( ) D.循环首次适应算法能使内存中的空闲分区分布得更均匀</p>
+<p>知识点:非连续内存分配
+出处:网络
+难度:1</p>
+<blockquote>
+<p>C</p>
+</blockquote></article><article><h2>原题编号 1018.md</h2><p>1
+如下表所示，虚拟段页式存储管理方案的特性为() 地址空间 空间浪费 存储共享 存储保护 动态扩充 动态连接
+- ( ) A.一维 大 不易 易 不可 不可
+- ( ) B.一维 小 易 不易 可以 不可
+- ( ) C.二维 大 不易 易 可以 可以
+- (x) D.二维 小 易 易 可以 可以</p>
+<p>知识点:非连续内存分配
+出处:网络
+难度:1</p>
+<blockquote>
+<p>D</p>
+</blockquote></article><article><h2>原题编号 1019.md</h2><p>1
+执行一次磁盘输入输出操作所花费的时间包括
+- ( ) A.寻道时间、旋转延迟时间、传送时间和等待时间
+- ( ) B.寻道时间、等待时间、传送时间
+- ( ) C.等待时间、寻道时间、旋转延迟时间和读写时间
+- (x) D.寻道时间、旋转延迟时间、传送时间</p>
+<p>知识点:I/O子系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>D</p>
+</blockquote></article><article><h2>原题编号 1020.md</h2><p>1
+在下列操作系统的各个功能组成部分中,哪一个不需要有硬件的支持
+- (x) A.进程调度
+- ( ) B.时钟管理
+- ( ) C.地址映射
+- ( ) D.中断系统</p>
+<p>知识点:操作系统概述
+出处:网络
+难度:1</p>
+<blockquote>
+<p>A</p>
+</blockquote></article><article><h2>原题编号 1021.md</h2><p>1
+一个正在访问临界资源的进程由于申请等待I/O操作而被中断时
+- ( ) A.可以允许其他进程进入与该进程相关的临界区
+- ( ) B.不允许其他进程进入任何临界区
+- (x) C.可以允许其他就绪进程抢占处理器，继续运行
+- ( ) D.不允许任何进程抢占处理器</p>
+<p>知识点:同步互斥
+出处:网络
+难度:1</p>
+<blockquote>
+<p>C</p>
+</blockquote></article><article><h2>原题编号 1022.md</h2><p>1
+批处理操作系统的特点不包括
+- ( ) A.提高了系统资源的利用率
+- (x) B.用户可以直接干预作业的运行，具有交互性
+- ( ) C.提高了单位时间内的处理能力
+- ( ) D.提高了系统的吞吐率</p>
+<p>知识点:操作系统概述
+出处:网络
+难度:1</p>
+<blockquote>
+<p>B</p>
+</blockquote></article><article><h2>原题编号 1023.md</h2><p>1
+下面不属于操作系统提供虚拟设备技术原因的是
+- ( ) A.独占设备可以作为共享设备来使用
+- ( ) B.独占设备使用的静态分配技术既不能充分利用设备，又不利于提高系统效率
+- ( ) C.在一定硬件和软件条件的基础上共享设备可以部分或全部地模拟独占设备的工作，提高独占设备的利用率和系统效率
+- (x) D.计算机系统具有多道处理功能，允许多道作业同时执行</p>
+<p>知识点:I/O子系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>D</p>
+</blockquote></article><article><h2>原题编号 1024.md</h2><p>1
+采用多道程序设计的实质之一是
+- (x) A.以空间换取时间
+- ( ) B.将独享设备改造为共享设备
+- ( ) C.提高内存和I/O设备利用率
+- ( ) D.虚拟设备</p>
+<p>知识点:操作系统概述
+出处:网络
+难度:1</p>
+<blockquote>
+<p>A</p>
+</blockquote></article><article><h2>原题编号 1025.md</h2><p>1
+访管指令的作用是
+- ( ) A.嵌套调用
+- ( ) B.用户使用的命令
+- (x) C.用户态转换为核心态
+- ( ) D.保证运行在不同状态</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<p>C</p>
+</blockquote></article><article><h2>原题编号 1026.md</h2><p>1
+不属于I/O控制方式的是
+- ( ) A.程序查询方式
+- (x) B.复盖方式
+- ( ) C.DMA方式
+- ( ) D.中断驱动方式</p>
+<p>知识点:I/O子系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>B</p>
+</blockquote></article><article><h2>原题编号 1027.md</h2><p>1
+软件共享的必要性是为了
+- ( ) A.节约内存空间
+- ( ) B.缩短运行时间
+- ( ) C.减少内外存对换信息量
+- (x) D.A和C</p>
+<p>知识点:非连续内存分配
+出处:网络
+难度:1</p>
+<blockquote>
+<p>D</p>
+</blockquote></article><article><h2>原题编号 1028.md</h2><p>1
+下面软件系统中完全属于系统软件的一组是
+- (x) A.操作系统、编译系统、windowsNT
+- ( ) B.接口软件、操作系统、软件开发工具
+- ( ) C.专用程序、财务管理软件、编译系统、操作系统
+- ( ) D.操作系统、接口软件、Office 2000</p>
+<p>知识点:操作系统概述
+出处:网络
+难度:1</p>
+<blockquote>
+<p>A</p>
+</blockquote></article><article><h2>原题编号 1029.md</h2><p>1
+主存储器是
+- ( ) A.以“字”为单位进行编址的
+- (x) B.是中央处理机能够直接访问的惟一的存储空间
+- ( ) C.与辅助存储器相比速度快、容量大、价格低的一类存储器
+- ( ) D.只能被CPU访问的存储器</p>
+<p>知识点:连续内存分配
+出处:网络
+难度:1</p>
+<blockquote>
+<p>B</p>
+</blockquote></article><article><h2>原题编号 1030.md</h2><p>1
+特权指令
+- (x) A.是可能影响系统安全的一类指令
+- ( ) B.既允许操作系统程序使用，又允许用户程序使用
+- ( ) C.是管态和目态运行的基本单位
+- ( ) D.是一种存储保护方法</p>
+<p>知识点:操作系统概述
+出处:网络
+难度:1</p>
+<blockquote>
+<p>A</p>
+</blockquote></article><article><h2>原题编号 1031.md</h2><p>1
+下面有关选择进程调度算法的准则错误的是
+- ( ) A.尽量提高处理器利用率
+- ( ) B.尽可能提高系统吞吐量
+- (x) C.适当增长进程在就绪队列中的等待时间
+- ( ) D.尽快响应交互式用户的请求</p>
+<p>知识点:处理机调度
+出处:网络
+难度:1</p>
+<blockquote>
+<p>C</p>
+</blockquote></article><article><h2>原题编号 1032.md</h2><p>1
+下面是关于重定位的有关描述，其中错误的是
+- ( ) A.绝对地址是主存空间的地址编号
+- ( ) B.用户程序中使用的从0地址开始的地址编号是逻辑地址
+- ( ) C.动态重定位中装入主存的作业仍保持原来的逻辑地址
+- (x) D.静态重定位中装人主存的作业仍保持原来的逻辑地址</p>
+<p>知识点:非连续内存分配
+出处:网络
+难度:1</p>
+<blockquote>
+<p>D</p>
+</blockquote></article><article><h2>原题编号 1033.md</h2><p>3
+操作系统的所有程序都必须常驻内存
+- ( ) A.对
+- (x) B.错</p>
+<p>知识点:操作系统概述
+出处:网络
+难度:1</p>
+<blockquote>
+<p>B</p>
+</blockquote></article><article><h2>原题编号 1034.md</h2><p>3
+虚拟存储系统可以在每一台计算机上实现
+- ( ) A.对
+- (x) B.错</p>
+<p>知识点:缺页中断
+出处:网络
+难度:1</p>
+<blockquote>
+<p>B</p>
+</blockquote></article><article><h2>原题编号 1035.md</h2><p>3
+执行系统调用时可以被中断
+- (x) A.对
+- ( ) B.错</p>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<p>A</p>
+</blockquote></article><article><h2>原题编号 1036.md</h2><p>3
+选择通道主要用于连接低速设备
+- ( ) A.对
+- (x) B.错</p>
+<p>知识点:操作系统概述
+出处:网络
+难度:1</p>
+<blockquote>
+<p>B</p>
+</blockquote></article><article><h2>原题编号 1037.md</h2><p>3
+在请求分页存储管理中，从主存中刚刚移走某一页面后，根据请求马上又调进该页，这种反复调进调出的现象，称为系统颠簸，也叫系统抖动
+- (x) A.对
+- ( ) B.错</p>
+<p>知识点:置换算法
+出处:网络
+难度:1</p>
+<blockquote>
+<p>A</p>
+</blockquote></article><article><h2>原题编号 1038.md</h2><p>3
+通道程序解决了I／O操作的独立性和各部件工作的并行性，采用通道技术后，能实现CPU与通道的并行操作
+- (x) A.对
+- ( ) B.错</p>
+<p>知识点:I/O子系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>A</p>
+</blockquote></article><article><h2>原题编号 1039.md</h2><p>3
+程序的顺序执行具有顺序性，封闭性和不可再现性
+- ( ) A.对
+- (x) B.错</p>
+<p>知识点:操作系统概述
+出处:网络
+难度:1</p>
+<blockquote>
+<p>B</p>
+</blockquote></article><article><h2>原题编号 1040.md</h2><p>3
+快表是高速缓存，是内存的一部分区域
+- ( ) A.对
+- (x) B.错</p>
+<p>知识点:非连续内存分配
+出处:网络
+难度:1</p>
+<blockquote>
+<p>B</p>
+</blockquote></article><article><h2>原题编号 1041.md</h2><p>3
+磁盘上物理结构为链接结构的文件只能顺序存取
+- (x) A.对
+- ( ) B.错</p>
+<p>知识点:I/O子系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>A</p>
+</blockquote></article><article><h2>原题编号 1042.md</h2><p>3
+一旦出现死锁, 所有进程都不能运行
+- ( ) A.对
+- (x) B.错</p>
+<p>知识点:死锁
+出处:网络
+难度:1</p>
+<blockquote>
+<p>B</p>
+</blockquote></article><article><h2>原题编号 1043.md</h2><p>4
+"什么叫进程同步和互斥?举例说明"
+- [x]</p>
+<p>知识点:同步互斥
+出处:网络
+难度:1</p>
+<blockquote>
+<p>进程同步是在几个进程合作完成一项任务时，体现各进程相互联系相互协调的关系。例如：A、B两个进程合作通过缓存区输出数据。把两个以上进程不能同时访问临界区的工作
+规则称为进程互斥。例如：两个进程同时使用打印机</p>
+</blockquote></article><article><h2>原题编号 1044.md</h2><p>4
+"什么是动态链接"
+- [x]</p>
+<p>知识点:非连续内存分配
+出处:网络
+难度:1</p>
+<blockquote>
+<p>指用户程序中的各程序段，不是在程序开始运行前就链接好，而是在程序装入或运行过程中，当发现要调用的程序段未链接时，才进行链接。</p>
+</blockquote></article><article><h2>原题编号 1045.md</h2><p>4
+"在下面的条件下，若用一个位图来实现空闲表，那么存储空闲表需要多少位? （a） 共有500000个块，有200000个空闲块 （b）
+共有500000个块，有0个空闲块"
+- [x]</p>
+<p>知识点:置换算法
+出处:网络
+难度:1</p>
+<blockquote>
+<p>在任何一种情况下，每个地址所用的位数和空闲块数目无关。在500000个块中，需要500000位。</p>
+</blockquote></article><article><h2>原题编号 1046.md</h2><p>4
+"某系统使用请求分页存储管理，若页在内存中，满足一个内存请求需要150ns。若缺页率是10%，为使有效访问时间达到0.5ms,求不在内存的页面的平均访问时间
+。"
+- [x]</p>
+<p>知识点:置换算法
+出处:网络
+难度:1</p>
+<blockquote>
+<p>4.99865ms</p>
+</blockquote></article><article><h2>原题编号 1047.md</h2><p>4
+"设P,Q,R共享一个缓冲区,P,Q构成一对生产者-消费者,R既为生产者又为消费?者。使用P,V 实现其同步。"
+- [x]</p>
+<p>知识点:信号量
+出处:网络
+难度:1</p>
+<blockquote>
+<p>Semaphore 方法 设置三个信号量：full(itemCounter)、empty(vacancyCounter)和mutex。
+full表示有数据的缓冲块数目，初值是0；empty表示空的缓冲块数初值是n；mutex用于访问缓冲区时的互斥，初值是1。
+三种进程，consumer,producer,both，both表示既是producer又是consumer。 producer 伪码 while true
+p(empty); P(mutex); produce one; v(mutex); v(full); end while consumer 伪码
+while true p(full); P(mutex); consume one; v(mutex); v(empty); end while both
+伪码 if empty&gt;=1 then begin p(empty); p(mutex); product one; v(mutex); v(full);
+end if full&gt;=1 then begin p(full); p(mutex); consume one; v(mutex); v(empty);
+end Monitor 方法
+设置一个monitor，内有两个条件变量：notFull和notEmpty。其中，notFull表示缓存满，notEmpty表示缓存空 producer
+伪码 lock.Acquire(); while (count == n) notFull.Wait(&amp;lock;); produce one;
+count++; notEmpty.Signal(); end while lock.Release(); consumer 伪码
+lock.Acquire(); while (count == 0); notEmpty.Wait(&amp;lock;); consume one;
+count--; notFull.Signal(); end while lock.Release(); both 伪码 lock.Acquire();
+notEmpty.Wait(&amp;lock;); consume one; count--; notFull.Signal();
+notFull.Wait(&amp;lock;); produce one; count++; notEmpty.Signal();
+lock.Release();</p>
+</blockquote></article><article><h2>原题编号 1048.md</h2><p>4
+"此问题是对读者-写者问题的一个扩展，既如果读者写者均是平等的即二者都不优先情况下。
+此问题的一个更高的版本是说，每个资源可以同时读取的人的个数也是有限的（限制数RN）。"
+- [x]</p>
+<p>知识点:信号量
+出处:网络
+难度:1</p>
+<blockquote>
+<p>"为了达到公平的目的，即在读者进行读取的时候，如果有写者在排队，后面的读者不能够加入到读取的队列中来，应该等待写者执行完写操作之后再进行读取。
+针对上面一种情况引入一个排队信号量q,每次有操作必须等待这个信号量释放再进行操作（如果有写操作在排队，q没有释放，下一个读操作没有办法进入并进行读操作）
+算法流程 q,s, mutex &lt;=1, ReadCount &lt;= 0 Reader: while True: wait(q) wait(mutex) if
+ReadCount ==0 wait(s) ReadCount++ signal(mutex) signal(q) READING..........
+signal(mutex) ReadCount-- if ReadCount==0 signal(s) signal(mutex) end while
+Writer: While True: wait(q) wait(s) WRITING......... singal(s) singal(w)
+问题二使用一个计数器计算当前还有几个剩下的读者名额，当写者掌控时，直接进行0/RN级别的替换。 代码无需修改。"</p>
+</blockquote></article><article><h2>原题编号 1049.md</h2><p>4
+"有一个许多进程共享的数据区，有一些只读这个数据区的进程(reader)和一些只往数据区中写数据的进程(writer)；此外还需满足如下条件：
+1.任意多的读进程可以同时读这个文件。 2.一次只有一个写进程可以往文件中写。 3.如果一个写进程正在往文件中写时，则禁止任何读进程和其他写进程。
+实现基于先来先服务策略的读者－写者的问题，具体要求描述如下： 1.存在m个读者和n个写者，共享同一个缓冲区。
+2.当没有读者在读，写者在写时，读者写者均可进入读或写。 3.当有读者在读时： (1) 写者来了，则写者等待。 (2)
+读者来了，则分两种情况处理：无写者等待，则读者可以直接进入读操作，如果有写者等待，则读者必须依次等待。 4.当有写者在写时，写者或读者来了，均需等待。
+5.当写者写完后，如果等待队列中第一个是写者，则唤醒该写者；如果等待队列中第一个是读者，则唤醒该队列中从读者开始连续的所有读者。
+6.当最后一个读者读后，如果有写者在等待，则唤醒第一个等待的写者。"
+- [x]</p>
+<p>知识点:信号量
+出处:网络
+难度:1</p>
+<blockquote>
+<p>前面的实现方法中可能出现多个写和读同时等待同一个锁打开，一旦锁打开，会随机挑选一个操作执行，但我们知道在写操作之后加入的读操作是不能在写操作之前执行的，所以
+上述的方法会 有错误产生。 可以考虑建立一个读写操作队列，给队列设置两个队列锁（read锁锁定read操作，write锁锁定write操作），每次挑选队列中
+最早加入的操作执行，由于数组删除很复杂，所以采用循环数组。以信号量实现为例，管程的实现方法也是对前一位同学的代码做出相应类似的修改即可。贴出主要代码(读写队
+列操作部分，monitor不再赘述，跟很多人是一样的)： 变量定义 #define OP_NUM 200; //操作队列上限 int op_num = 0;
+//队列当前等待数目 int op_list[OP_NUM]; //等待队列，奇数为读，偶数为写 int start=0;//队首位置 int
+end=-1;//队尾位置 semaphore_t op_sem;//队首和队尾位置,等待数目锁 semaphore_t
+list_read_sem;//队列读互斥锁 semaphore_t list_write_sem;//队列写互斥锁 读操作 int read_op(int
+id){ down(&amp;list;_write_sem);//只锁写操作 cprintf("No.%d Reader is
+reading
+",i); do_sleep(50); cprintf("No.%d Reader finished reading
+",i);
+up(&amp;list;_write_sem); cprintf("No.%d Reader Sem Proc Quit
+",i); return 0;
+} 写操作 int write_op(int id){ down(&amp;list;_write_sem);
+down(&amp;list;_read_sem);//同时锁定读写操作 cprintf("No.%d Writer is writing
+",i);
+do_sleep(50); cprintf("No.%d Writer finished writing
+",i);
+up(&amp;list;_write_sem); up(&amp;list;_read_sem);//同时解锁 cprintf("No.%d Writer
+Sem Proc Quit
+",i); return 0; } 加入操作 int add_op(int id){
+down(&amp;op;_sem);//锁定队列信息 if(op_num&gt;OP_NUM) return -1;//队列已满
+end=(end+1)%OP_NUM; op_list[end]=id; op_num_sem++; up(&amp;op;_sem); return 0;
+} 队列执行操作 int run_op(){ if(op_num==0) return -1;//队列为空
+if(op_list[start]%2==1){//读操作 read_op(op_list[start]); } else{
+write_op(op_list[start]); } down(&amp;op;_sem);//锁住队列信息
+start=(start+1)%OP_NUM; op_num--; up(&amp;op;_sem); return 0; }</p>
+</blockquote></article><article><h2>原题编号 1050.md</h2><p>4
+"在一间酒吧里有三个音乐爱好者队列，第一队的音乐爱好者只有随身听，第二队的只有音乐磁带，第三队只有电池。而要听音乐就必须随身听，音乐磁带和电池这三种物品俱全
+。酒吧老板依次出售这三种物品中的任意两种。当一名音乐爱好者得到这三种物品并听完一首乐曲后，酒吧老板才能再一次出售这三种物品中的任意两种。于是第二名音乐爱好者
+得到这三种物品，并开始听乐曲。全部买卖就这样进行下去。试用P，V操作正确解决这一买卖。"
+- [x]</p>
+<p>知识点:信号量
+出处:网络
+难度:1</p>
+<blockquote>
+<h1>include  #include  #include  #include  #include  #define ROUND 10 const char</h1>
+<p>GOODS[3][20] = { "Walkman", "Tape", "Battery" }; const char WANT[3][20] = {
+"Tape&amp;Battery;", "Walkman&amp;Battery;", "Walkman&amp;Tape;" }; int
+sema_flag; int condvar_flag; semaphore_t listener[3]; semaphore_t seller;
+struct proc_struct listener_sema_proc[3]; struct proc_struct
+seller_sema_proc; void listener_sema(void arg){ int i = (int) arg;
+while(sema_flag){ down(&amp;listener;[i]); if (sema_flag){ cprintf("No %d
+listener has %s, and bought %s. sema
+",i,GOODS[i],WANT[i]);
+up(&amp;seller;); } } cprintf("No %d listener quit! sema
+",i); } void
+seller_sema(void arg){ int i; int pos; for(i=0;i&lt;ROUND;i ++){ pos = rand() %
+3; cprintf("Iter %d : Seller is selling: %s. sema
+",i,WANT[pos]);
+up(&amp;listener;[pos]); down(&amp;seller;); } sema_flag = 0; for(i = 0;i &lt;
+3;i ++) up(&amp;listener;[i]); cprintf("Seller quit! sema
+"); } monitor_t
+lmt, mtp2= &amp;lmt; struct proc_struct listener_condvar_proc[3]; struct
+proc_struct seller_condvar_proc; void seller_condvar(void arg){ int i; int
+pos; for(i = 0;i &lt; ROUND;i ++){ down(&amp;mtp2-;&gt;mutex); pos = rand() % 3;
+cprintf("Iter %d : Seller is selling: %s. condvar
+",i,WANT[pos]);
+cond_signal(&amp;mtp2-;&gt;cv[pos + 1]); cond_wait(&amp;mtp2-;&gt;cv[0]); if
+(mtp2-&gt;next_count &gt; 0) up(&amp;mtp2-;&gt;next); else up(&amp;mtp2-;&gt;mutex); }
+condvar_flag = 0; down(&amp;mtp2-;&gt;mutex); for(i = 0;i &lt; 3;i ++)
+cond_signal(&amp;mtp2-;&gt;cv[i + 1]); cprintf("Seller_condvar quit!
+"); if
+(mtp2-&gt;next_count &gt; 0) up(&amp;mtp2-;&gt;next); else up(&amp;mtp2-;&gt;mutex); }
+void listener_condvar(void arg){ int num = (int)arg; down(&amp;mtp2-;&gt;mutex);
+cprintf("No %d listener is waiting
+", num); cond_wait(&amp;mtp2-;&gt;cv[num+1]);
+if (mtp2-&gt;next_count &gt; 0) up(&amp;mtp2-;&gt;next); else up(&amp;mtp2-;&gt;mutex);
+while(condvar_flag){ down(&amp;mtp2-;&gt;mutex); if(condvar_flag){ cprintf("No %d
+listener has %s, and bought %s and is listening music now.condvar
+",num,GOODS[num],WANT[num]); cond_signal(&amp;mtp2-;&gt;cv[0]);
+cond_wait(&amp;mtp2-;&gt;cv[num + 1]); } if (mtp2-&gt;next_count &gt; 0)
+up(&amp;mtp2-;&gt;next); else up(&amp;mtp2-;&gt;mutex); } cprintf("No %d listener
+quit! condvar
+",num); } void check_sync(void) {/ 吸烟者问题拓展一（北大1999) / int i,
+pid; //check semaphore sem_init(&amp;seller;, 0); pid =
+kernel_thread(seller_sema, NULL, 0); if (pid &lt;= 0) { panic("create seller_sema
+failed.
+"); } seller_sema_proc = find_proc(pid);
+set_proc_name(seller_sema_proc, "seller_sema_proc"); sema_flag = 1; for(i = 0;
+i &lt; 3; ++i){ sem_init(&amp;listener;[i], 0); pid =
+kernel_thread(listener_sema, (void )i, 0); if (pid &lt;= 0) { panic("create
+No.%d listener_sema failed.
+", i); } listener_sema_proc[i] = find_proc(pid);
+set_proc_name(listener_sema_proc[i], "listener_sema_proc"); } //check
+condition variable monitor_init(&amp;lmt;, 4); pid =
+kernel_thread(seller_condvar, NULL, 0); if (pid &lt;= 0) { panic("create
+seller_condvar failed.
+"); } seller_condvar_proc = find_proc(pid);
+set_proc_name(seller_condvar_proc, "seller_condvar_proc"); condvar_flag = 1;
+for(i = 0; i &lt; 3; ++i){ pid = kernel_thread(listener_condvar, (void )i, 0);
+if (pid &lt;= 0) { panic("create No.%d listener_condvar failed.
+"); }
+listener_condvar_proc[i] = find_proc(pid);
+set_proc_name(listener_condvar_proc[i], "listener_condvar_proc"); } }</p>
+</blockquote></article><article><h2>原题编号 1051.md</h2><p>4
+"假设一个录像厅有0,1，2三种不同的录像片可由观众选择放映，录像厅的放映规则为:
+任一时刻最多只能放映一种录像片，正在放映的录像片是自动循环放映的，最后一个观众主动离开时结束当前录像片的放映；
+选择当前正在放映的录像片的观众可立即进入，允许同时有多位选择同一种录像片的观众同时观看，同时观看的观众数量不受限制；
+等待观看其他录像片的观众按到达顺序排队，当一种新的录像片开始放映时，所有等待观看该录像片的观众可依次序进入录像厅同时观看。用一个进程代表一个观众。
+要求:用信号量方法PV实现，并给出信号量定义和初始值。（最好也能写出录像厅的进程）"
+- [x]</p>
+<p>知识点:信号量
+出处:网络
+难度:1</p>
+<blockquote>
+<h1>include  #include  #include  #include  #include  int cinema=-1; int people=0;</h1>
+<p>semaphore_t mov[num]; / 每个电影一个信号量 / int wait[3]; void semaphore_test(i) /
+i：影片编号 / { if(cinema==-1 || (cinema==i &amp;&amp; people&gt;0)) { cinema=i;
+up(&amp;mov;[i]); } } void semaphore_movie_play(int i) { down(&amp;mutex;);
+semaphore_test(i); int ifwait=0; if (i!=cinema) ifwait=1; wait[i]+=ifwait;
+//cprintf("testing %d %d %d
+",cinema,i,mov[i].value); up(&amp;mutex;);
+down(&amp;mov;[i]); down(&amp;mutex;); wait[i]-=ifwait; people++; cinema=i;
+cprintf("No.%d movie_sema is playing,remain people num:%d
+",i,people);
+/电影放映/ //cprintf("testING %d %d %d %d
+",cinema,i,mov[i].value,wait[i]); if
+(wait[i]!=0) up(&amp;mov;[i]); up(&amp;mutex;); //if (bf==people)
+down(&amp;mov;[i]); } void semaphore_cinema_end(int i) / i：影片编号从0到N-1 / {
+down(&amp;mutex;); / 进入临界区 / people--; cprintf("No.%d movie_sema quit,remain
+people num: %d
+",i,people); if(people==0) cinema=-1; semaphore_test(left);
+semaphore_test(right); / 看一下其他影片可否播放 / up(&amp;mutex;); / 离开临界区 / } int
+semaphore_movie(void  arg) / i：电影编号，从0到N-1 / { int i, iter=0; i=(int)arg;
+cprintf("I am No.%d movie_sema
+",i); cprintf("Iter %d, No.%d movie_sema is
+ready
+",iter,i); do_sleep(SLEEP_TIME); semaphore_movie_play(i); / 开始电影放映 /
+do_sleep(SLEEP_TIME); semaphore_cinema_end(i); / 结束放映 / cprintf("No.%d
+movie_sema quit
+",i); return 0; }</p>
+</blockquote></article><article><h2>原题编号 1052.md</h2><p>4
+"银行有n个柜员,每个顾客进入银行后先取一个号,并且等着叫号,当一 个柜员空闲后,就叫下一个号."
+- [x]</p>
+<p>知识点:信号量
+出处:网络
+难度:1</p>
+<blockquote>
+<p>将顾客号码排成一个队列,顾客进入银行领取号码后,将号码由队尾插入;柜员空闲 时,从队首取得顾客号码,并且为这个顾客服务,由于队列为若干进程共享, 所以需要互
+斥.柜员空闲时,若有顾客,就叫下一个顾客为之服务.因此,需要设置一个信号量来记录等 待服务的顾客数. begin var
+mutex=1,customer_count=0:semaphore; cobegin process customer begin repeat 取号码；
+p(mutex); 进入队列； v(mutex); v(customer_count); end process serversi(i=1,...,n)
+begin repeat p(customer_count); p(mutex); 从队列中取下一个号码； v(mutex); 为该号码持有者服务； end</p>
+</blockquote></article><article><h2>原题编号 1053.md</h2><p>4
+"假设缓冲区buf1和缓冲区buf2无限大，进程p1向buf1写数据，进程p2向buf2写数据，
+要求buf1数据个数和buf2数据个数的差保持在(m,n)之间(m&lt;n,m,n都是正数)."
+- [x]</p>
+<p>知识点:信号量
+出处:网络
+难度:1</p>
+<blockquote>
+<p>题中没有给出两个进程执行顺序之间的制约关系，只给出了一个数量上的制约 关系，即m≤|buf1数据个数－buf2数据个数≤n．不需要考虑缓冲区的大小，只需要考
+虑两个进程的同步和互斥．p2向buf2写数据比p1向buf1写数据的次数最少不超过m次，
+最多不能超过n次，反之也成立．所以是一个生产者和消费者问题。将等式展开得： (1)m≤(buf1数据个数－buf2数据个数)≤n;
+(2)m≤(buf2数据个数－buf1数据个数)≤n;由 于m,n都是正数，等式只有一个成立，不妨设(1)成立．在进程p1和p2都没有运行时，
+两个缓冲区数据个数之差为0,因此，p1必须先运行，向buf1至少写m+1个数据后再唤
+醒p2运行．信号量s1表示p1一次写入的最大量,初值为n，s2表示p2一次写入的最大量,初 值为-m. begin var
+mutex1=1,mutex2=1,s1=n,s2=-m:semaphore; cobegin process p1 begin repeat get
+data; p(s1); p(mutex1); 写数据到buf1; v(mutex1); v(s2); end process p2 begin
+repeat; get data; p(s2); p(mutex2); 写数据到buf2; v(mutex2); v(s1); end</p>
+</blockquote></article><article><h2>原题编号 1057.md</h2><p>4
+在一个盒子里，混装了数量相等的黑白围棋子·现在用自动分拣系统把黑子、白子分开，设分拣系统有二个进程P1 和P2 ，其中P1 拣白子；P2
+拣黑子。规定每个进程每次拣一子；当一个进程在拣时，不允许另一个进程去拣；当一个进程拣了一子时，必须让另一个进程去拣．试写出两进程P1 和P2
+能并发正确执行的程序。
+- [x]</p>
+<p>知识点:同步互斥
+出处:网络
+难度:1</p>
+<blockquote>
+<p>大家熟悉了生产-消费问题(PC)，这个问题很简单。题目较为新颖，但是本质非常简单即：生产-消费问题的简化或者说是两个进程的简单同步问题。答案如下：
+    <code>设信号量s1 和s2 分别表示可拣白子和黑子;
+    不失一般性，若令先拣白子。
+    var S1 , S2 : semaphore;
+    S1 : = l; S2 ：=0;
+    cobegin
+      process P1            process P2
+      begin                 begin
+        repeat                repeat
+          P(S1);                p(S2);
+          pick The white;       pick the black;
+          V(S2);                v(s1);
+        until false;          until false;
+      end                   end
+    coend</code></p>
+</blockquote></article><article><h2>原题编号 1059.md</h2><p>4
+某寺庙，有小和尚、老和尚若干．庙内有一水缸，由小和尚提水入缸，供老和尚饮用。水缸可容纳10桶水，每次入水、取水仅为1桶，不可同时进行。水取自同一井中，水井径
+窄，每次只能容纳一个水桶取水。设水桶个数为3个，试用信号灯和PV操作给出老和尚和小和尚的活动。
+- [x]</p>
+<p>知识点:同步互斥
+出处:网络
+难度:1</p>
+<blockquote>
+<p>从井中取水并放入水缸是一个连续的动作可以视为一个进程，从缸中取水为另一个进程。
+设水井和水缸为临界资源，引入mutex1,mutex2；三个水桶无论从井中取水还是放入水缸中都一次一个，应该给他们一个信号量count，抢不到水桶的进程只好
+为等待，水缸满了时，不可以再放水了。设empty控制入水量，水缸空了时，不可取水设full。
+    <code>var mutex1,mutex2,empty,full,count:semaphore;
+    mutex1:=mutex2:=1;
+    empty:=10;
+    full:=0;
+    count:=3;
+    cobegin
+      Procedure Fetch_Water     Procedure Drink_Water
+        begin                     begin
+        while true                  while true
+          p(empty);                   p(full);
+          P(count);                   p(count);
+          P(mutex1);                  p(mutex2);
+            Get Water;                  Get water and
+          v(mutex1);                    Drink water;
+          P(mutex2);                  p(mutex2);
+          pure water into the jar;    v(empty);
+          v(mutex2);                  v(count);
+          v(count);                 end
+          v(full);
+        end
+    coend
+    coend</code></p>
+</blockquote></article><article><h2>原题编号 1060.md</h2><p>4
+一座小桥(最多只能承重两个人)横跨南北两岸，任意时刻同一方向只允许一人过桥，南侧桥段和北侧桥段较窄只能通过一人，桥中央一处宽敞，允许两个人通过或歇息。试用信
+号灯和PV操作写出南、北两岸过桥的同步算法。
+- [x]</p>
+<p>知识点:同步互斥
+出处:网络
+难度:1</p>
+<blockquote>
+<p>桥上可能没有人，也可能有一人，也可能有两人。
+ 两人同时过桥
+ 两人都到中间
+ 南(北)来者到北(南)段
+共需要三个信号量，load用来控制桥上人数，初值为2，表示桥上最多有2人；north用来控制北段桥的使用，初值为1，用于对北段桥互斥；south用来控制南段
+桥的使用，初值为1，用于对南段桥互斥。
+    <code>var load,north,south:semaphore;
+    load=2;
+    north=1;
+    south=1;
+        GO_South()
+          P(load);
+          P(north);
+            过北段桥;
+            到桥中间;
+          V(north);
+          P(south);
+            过南段桥;
+            到达南岸;
+          V(south);
+          V(load);
+        GO_North()
+          P(load);
+          P(south);
+            过南段桥;
+            到桥中间
+          V(south);
+          P(north);
+            过北段桥;
+            到达北岸
+          V(north);
+          V(load);</code></p>
+</blockquote></article><article><h2>原题编号 1061.md</h2><p>4
+两人公用一个账号，每次限存或取10元；
+- [x]</p>
+<p>知识点:同步互斥
+出处:网络
+难度:1</p>
+<blockquote>
+<p><code>begin
+    var mutex=1:semaphore;
+    amount =0:integer;
+    cobegin
+      process save
+        m1: integer;
+        begin
+        repeat
+        p(mutex);
+        m1= amount ;
+        m1 = m1 +10;
+        amout = m1;
+        v(mutex);
+        end
+      process take
+        m2: integer;
+        begin
+        repeat;
+        p(mutex);
+        m2= amount ;
+        m2 = m2 -10;
+        amout = m2;
+        v(mutex);
+        end
+    coend</code></p>
+</blockquote></article><article><h2>原题编号 1062.md</h2><p>4
+某高校计算机系开设网络课并安排上机实习，假设机房共有2m台机器，有2n名学生选课（m，n均大于等于1），规定：
+ 每两个学生组成一组，各占一台及其协同完成上机实习；
+ 只有一组两个学生到齐，并且此时机房有空闲机器时，该组学生才能进入机房；
+ 上机实习由一名教师检查，检查完毕，一组学生同时离开机房
+试用P、V实现其过程。
+注意：
+本题目隐含一个进程(Guard )。
+- [x]</p>
+<p>知识点:同步互斥
+出处:网络
+难度:1</p>
+<blockquote>
+<p><code>var stu,computer,enter,finish,test:semaphore;
+    ste:=2N;
+    computer:=2M;
+    enter:=0;
+    finish:=0;
+    test:=0;
+    cobegin
+    Procedure Student   Procedure Teacher   Procedure Guard
+      begin               begin               begin
+      p(computer);        p(finish);            p(stu);
+      p(stu);              Test the work;       p(stu);
+        Start computer;   v(test);               Enter;
+      v(finish);          v(test);              v(enter);
+      v(test);            end                   v(enter);
+      v(computer);                            end
+      end
+    coend</code></p>
+</blockquote></article><article><h2>原题编号 1063.md</h2><p>4
+(18分)调度器是操作系统内核中依据调度算法进行进程切换选择的模块。
+1）试描述步进调度算法(Stride Scheduling)的基本原理。
+2）请补全下面 ucore代码中调度器和步进调度算法实现中所缺代码，以实现调度器和调度算法的功能。提示：每处需要补全的代码最少只需要一行，一共有9个空要填。
+当然，你可以在需要补全代码的地方写多行来表达需要实现的功能，也允许修改已给出的代码。
+3）试描述斜堆(skew heap)在这个步进调度算法中的作用。
+    ```
+        kern/process/proc.h
+        ==================== kern/process/proc.h ========================
+        #ifndef <strong>KERN_PROCESS_PROC_H</strong>
+        #define <strong>KERN_PROCESS_PROC_H</strong>
+        #include
+        #include
+        #include
+        #include
+        #include
+        // process's state in his life cycle
+        enum proc_state {
+            PROC_UNINIT = 0,  // uninitialized
+            PROC_SLEEPING,    // sleeping
+            PROC_RUNNABLE,    // runnable(maybe running)
+            PROC_ZOMBIE,      // almost dead, and wait parent proc to reclaim his resource
+        };
+        // Saved registers for kernel context switches.
+        // Don't need to save all the %fs etc. segment registers,
+        // because they are constant across kernel contexts.
+        // Save all the regular registers so we don't need to care
+        // which are caller save, but not the return register %eax.
+        // (Not saving %eax just simplifies the switching code.)
+        // The layout of context must match code in switch.S.
+        struct context {
+            uint32_t eip;
+            uint32_t esp;
+            uint32_t ebx;
+            uint32_t ecx;
+            uint32_t edx;
+            uint32_t esi;
+            uint32_t edi;
+            uint32_t ebp;
+        };
+        #define PROC_NAME_LEN               15
+        #define MAX_PROCESS                 4096
+        #define MAX_PID                     (MAX_PROCESS  2)
+        extern list_entry_t proc_list;
+        struct proc_struct {
+            enum proc_state state;                      // Process state
+            int pid;                                    // Process ID
+            int runs;                                   // the running times of Proces
+            uintptr_t kstack;                           // Process kernel stack
+            volatile bool need_resched;                 // bool value: need to be rescheduled to release CPU?
+            struct proc_struct parent;                 // the parent process
+            struct mm_struct mm;                       // Process's memory management field
+            struct context context;                     // Switch here to run process
+            struct trapframe tf;                       // Trap frame for current interrupt
+            uintptr_t cr3;                              // CR3 register: the base addr of Page Directroy Table(PDT)
+            uint32_t flags;                             // Process flag
+            char name[PROC_NAME_LEN + 1];               // Process name
+            list_entry_t list_link;                     // Process link list
+            list_entry_t hash_link;                     // Process hash list
+            int exit_code;                              // exit code (be sent to parent proc)
+            uint32_t wait_state;                        // waiting state
+            struct proc_struct cptr, yptr, optr;     // relations between processes
+            struct run_queue rq;                       // running queue contains Process
+            list_entry_t run_link;                      // the entry linked in run queue
+            int time_slice;                             // time slice for occupying the CPU
+            skew_heap_entry_t lab6_run_pool;            // FOR LAB6 ONLY: the entry in the run pool
+            uint32_t lab6_stride;                       // FOR LAB6 ONLY: the current stride of the process
+            uint32_t lab6_priority;                     // FOR LAB6 ONLY: the priority of process, set by lab6_set_priority(uint32_t)
+        };
+        #define PF_EXITING                  0x00000001      // getting shutdown
+        #define WT_CHILD                    (0x00000001 | WT_INTERRUPTED)
+        #define WT_INTERRUPTED               0x80000000                    // the wait state could be interrupted
+        #define le2proc(le, member)         \
+            to_struct((le), struct proc_struct, member)
+        extern struct proc_struct idleproc, initproc, current;
+        void proc_init(void);
+        void proc_run(struct proc_struct proc);
+        int kernel_thread(int (fn)(void ), void arg, uint32_t clone_flags);
+        char set_proc_name(struct proc_struct proc, const char name);
+        char get_proc_name(struct proc_struct proc);
+        void cpu_idle(void) <strong>attribute</strong>((noreturn));
+        struct proc_struct find_proc(int pid);
+        int do_fork(uint32_t clone_flags, uintptr_t stack, struct trapframe tf);
+        int do_exit(int error_code);
+        int do_yield(void);
+        int do_execve(const char name, size_t len, unsigned char binary, size_t size);
+        int do_wait(int pid, int code_store);
+        int do_kill(int pid);
+        void lab6_set_priority(uint32_t priority);
+        #endif / !<strong>KERN_PROCESS_PROC_H</strong> /
+        =============================================================
+        kern/schedule/default_sched.c
+        =============kern/schedule/default_sched.c========================
+        #include
+        #include
+        #include
+        #include
+        #include
+        #define USE_SKEW_HEAP 1
+        / You should define the BigStride constant here/
+        / LAB6: YOUR CODE /
+        #define BIG_STRIDE    0x7FFFFFFF / ??? /
+        / The compare function for two skew_heap_node_t's and the
+          corresponding procs/
+        static int
+        proc_stride_comp_f(void a, void b)
+        {
+             struct proc_struct p = le2proc(a, lab6_run_pool);
+             struct proc_struct q = le2proc(b, lab6_run_pool);
+             int32_t c = p-&gt;lab6_stride - q-&gt;lab6_stride;
+             if (c &gt; 0) return 1;
+             else if (c == 0) return 0;
+             else return -1;
+        }
+        /
+          stride_init initializes the run-queue rq with correct assignment for
+          member variables, including:</p>
+<pre><code>        - run_list: should be a empty list after initialization.
+        - lab6_run_pool: NULL
+        - proc_num: 0
+        - max_time_slice: no need here, the variable would be assigned by the caller.
+
+      hint: see proj13.1/libs/list.h for routines of the list structures.
+     /
+    static void
+    stride_init(struct run_queue rq) {
+         / LAB6: YOUR CODE /
+         list_init(&amp;(rq-&gt;run_list));
+         rq-&gt;lab6_run_pool = NULL;
+         rq-&gt;proc_num = 0;
+    }
+    /
+      stride_enqueue inserts the process ``proc'' into the run-queue
+      ``rq''. The procedure should verify/initialize the relevant members
+      of ``proc'', and then put the ``lab6_run_pool'' node into the
+      queue(since we use priority queue here). The procedure should also
+      update the meta date in ``rq'' structure.
+
+      proc-&gt;time_slice denotes the time slices allocation for the
+      process, which should set to rq-&gt;max_time_slice.
+
+      hint: see proj13.1/libs/skew_heap.h for routines of the priority
+      queue structures.
+     /
+    static void
+    stride_enqueue(struct run_queue rq, struct proc_struct proc) {
+         / LAB6: YOUR CODE /
+    #if USE_SKEW_HEAP
+         rq-&gt;lab6_run_pool = ……(1)……;
+    #else
+         assert(list_empty(&amp;(proc-&gt;run_link)));
+         list_add_before(&amp;(rq-&gt;run_list), &amp;(proc-&gt;run_link));
+    #endif
+         if (proc-&gt;time_slice == 0 || proc-&gt;time_slice &gt; rq-&gt;max_time_slice) {
+              proc-&gt;time_slice = rq-&gt;max_time_slice;
+         }
+         proc-&gt;rq = rq;
+         rq-&gt;proc_num ++;
+    }
+    /
+      stride_dequeue removes the process ``proc'' from the run-queue
+      ``rq'', the operation would be finished by the skew_heap_remove
+      operations. Remember to update the ``rq'' structure.
+
+      hint: see proj13.1/libs/skew_heap.h for routines of the priority
+      queue structures.
+     /
+    static void
+    stride_dequeue(struct run_queue rq, struct proc_struct proc) {
+         / LAB6: YOUR CODE /
+    #if USE_SKEW_HEAP
+         rq-&gt;lab6_run_pool =  ……(2)……;
+    #else
+         assert(!list_empty(&amp;(proc-&gt;run_link)) &amp;&amp; proc-&gt;rq == rq);
+         list_del_init(&amp;(proc-&gt;run_link));
+    #endif
+         rq-&gt;proc_num --;
+    }
+    /
+      stride_pick_next pick the element from the ``run-queue'', with the
+      minimum value of stride, and returns the corresponding process
+      pointer. The process pointer would be calculated by macro le2proc,
+      see proj13.1/kern/process/proc.h for definition. Return NULL if
+      there is no process in the queue.
+
+      When one proc structure is selected, remember to update the stride
+      property of the proc. (stride += BIG_STRIDE / priority)
+
+      hint: see proj13.1/libs/skew_heap.h for routines of the priority
+      queue structures.
+     /
+    static struct proc_struct 
+    stride_pick_next(struct run_queue rq) {
+         / LAB6: YOUR CODE /
+    #if USE_SKEW_HEAP
+         if (rq-&gt;lab6_run_pool == NULL) return NULL;
+         struct proc_struct p = le2proc(rq-&gt;lab6_run_pool, lab6_run_pool);
+    #else
+         list_entry_t le = list_next(&amp;(rq-&gt;run_list));
+         if (le == &amp;rq-;&gt;run_list)
+              return NULL;
+         struct proc_struct p = le2proc(le, run_link);
+         le = list_next(le);
+         while (le != &amp;rq-;&gt;run_list)
+         {
+              struct proc_struct q = le2proc(le, run_link);
+              if ((int32_t)(p-&gt;lab6_stride - q-&gt;lab6_stride) &gt; 0)
+                   p = q;
+              le = list_next(le);
+         }
+    #endif
+         if (p-&gt;lab6_priority == 0)
+              p-&gt;lab6_stride += BIG_STRIDE;
+         else p-&gt;lab6_stride = ……(3)……;
+         return p;
+    }
+    /
+      stride_proc_tick works with the tick event of current process. You
+      should check whether the time slices for current process is
+      exhausted and update the proc struct ``proc''. proc-&gt;time_slice
+      denotes the time slices left for current
+      process. proc-&gt;need_resched is the flag variable for process
+      switching.
+     /
+    static void
+    stride_proc_tick(struct run_queue rq, struct proc_struct proc) {
+         / LAB6: YOUR CODE /
+         if (proc-&gt;time_slice &gt; 0) {
+              ……(4)……;
+         }
+         if (proc-&gt;time_slice == 0) {
+              ……(5)……;
+         }
+    }
+    struct sched_class default_sched_class = {
+         .name = "stride_scheduler",
+         .init = stride_init,
+         .enqueue = ……(6)……,
+         .dequeue = ……(7)……,
+         .pick_next = ……(8)……,
+         .proc_tick = ……(9)……,
+    };
+    =============================================================
+    libs/skew_heap.h
+    ====================libs/skew_heap.h============================
+    #ifndef __LIBS_SKEW_HEAP_H__
+    #define __LIBS_SKEW_HEAP_H__
+    struct skew_heap_entry {
+         struct skew_heap_entry parent, left, right;
+    };
+    typedef struct skew_heap_entry skew_heap_entry_t;
+    typedef int(compare_f)(void a, void b);
+    static inline void skew_heap_init(skew_heap_entry_t a) __attribute__((always_inline));
+    static inline skew_heap_entry_t skew_heap_merge(
+         skew_heap_entry_t a, skew_heap_entry_t b,
+         compare_f comp);
+    static inline skew_heap_entry_t skew_heap_insert(
+         skew_heap_entry_t a, skew_heap_entry_t b,
+         compare_f comp) __attribute__((always_inline));
+    static inline skew_heap_entry_t skew_heap_remove(
+         skew_heap_entry_t a, skew_heap_entry_t b,
+         compare_f comp) __attribute__((always_inline));
+    static inline void
+    skew_heap_init(skew_heap_entry_t a)
+    {
+         a-&gt;left = a-&gt;right = a-&gt;parent = NULL;
+    }
+    static inline skew_heap_entry_t 
+    skew_heap_merge(skew_heap_entry_t a, skew_heap_entry_t b,
+                    compare_f comp)
+    {
+         if (a == NULL) return b;
+         else if (b == NULL) return a;
+         skew_heap_entry_t l, r;
+         if (comp(a, b) == -1)
+         {
+              r = a-&gt;left;
+              l = skew_heap_merge(a-&gt;right, b, comp);
+              a-&gt;left = l;
+              a-&gt;right = r;
+              if (l) l-&gt;parent = a;
+              return a;
+         }
+         else
+         {
+              r = b-&gt;left;
+              l = skew_heap_merge(a, b-&gt;right, comp);
+              b-&gt;left = l;
+              b-&gt;right = r;
+              if (l) l-&gt;parent = b;
+              return b;
+         }
+    }
+    static inline skew_heap_entry_t 
+    skew_heap_insert(skew_heap_entry_t a, skew_heap_entry_t b,
+                     compare_f comp)
+    {
+         skew_heap_init(b);
+         return skew_heap_merge(a, b, comp);
+    }
+    static inline skew_heap_entry_t 
+    skew_heap_remove(skew_heap_entry_t a, skew_heap_entry_t b,
+                     compare_f comp)
+    {
+         skew_heap_entry_t p   = b-&gt;parent;
+         skew_heap_entry_t rep = skew_heap_merge(b-&gt;left, b-&gt;right, comp);
+         if (rep) rep-&gt;parent = p;
+         if (p)
+         {
+              if (p-&gt;left == b)
+                   p-&gt;left = rep;
+              else p-&gt;right = rep;
+              return a;
+         }
+         else return rep;
+    }
+    #endif  / !__LIBS_SKEW_HEAP_H__ /
+    =============================================================
+    ```
+</code></pre>
+<ul>
+<li>[x]</li>
+</ul>
+<p>知识点:处理机调度
+出处:网络
+难度:1</p>
+<blockquote>
+<p>基本原理7分；填空9分；斜堆2分；
+<em>基本原理</em>
+1）
+Tickets: Abstract, relative, and uniform resource rights（2分）
+Strides (stride = stride1 / tickets): Intervals between selections（2分）
+Passes (pass += stride)（2分）
+? Virtual time index for next selection
+? Clients with smallest pass gets selected（1分）
+2）
+rq-&gt;lab6_run_pool = ……(1)……;
+rq-&gt;lab6_run_pool =
+skew_heap_insert(rq-&gt;lab6_run_pool, &amp;(proc-&gt;lab6_run_pool),
+proc_stride_comp_f);
+rq-&gt;lab6_run_pool = ……(2)……;
+rq-&gt;lab6_run_pool =
+skew_heap_remove(rq-&gt;lab6_run_pool, &amp;(proc-&gt;lab6_run_pool),
+proc_stride_comp_f);
+else p-&gt;lab6_stride = ……(3)……;
+else p-&gt;lab6_stride += BIG_STRIDE / p-&gt;lab6_priority;
+if (proc-&gt;time_slice &gt; 0) {
+……(4)……;
+}
+if (proc-&gt;time_slice == 0) {
+……(5)……;
+}
+if (proc-&gt;time_slice &gt; 0) {
+proc-&gt;time_slice --;
+}
+if (proc-&gt;time_slice == 0) {
+proc-&gt;need_resched = 1;
+}
+struct sched_class default_sched_class = {
+.name = "stride_scheduler",
+.init = stride_init,
+.enqueue = ……(6)……,
+.dequeue = ……(7)……,
+.pick_next = ……(8)……,
+.proc_tick = ……(9)……,
+};
+.enqueue = stride_enqueue,
+.dequeue = stride_dequeue,
+.pick_next = stride_pick_next,
+.proc_tick = stride_proc_tick,
+3）就绪线程形成一个树状结构，根优先级（pass）最小（1分）；按斜堆的规则进行就绪线程的插入和删除（1分）；</p>
+</blockquote></article><article><h2>原题编号 1064.md</h2><p>4
+(15分)公平的读者-写者（Reader-Writer
+Problem）问题是指，多个读者进程（Reader）与多个写者进程（Writer）共享一个数据区；读者进程和写者进程对共享数据区的访问满足下列条件。
+1）多个读者进程可以同时对共享数据区进行访问；
+2）多个写者进程只能对共享数据区进行互斥访问；
+3）读者进程与写者进程只能对共享数据区进行互斥访问；
+4）当有写者进程等待时，其后到达的读者进程不能先于该写者进程对共享数据区进行访问；
+5）当有读者进程等待时，其后到达的写者进程不能先于该读者进程对共享数据区进行访问；
+试用信号量机制实现读者进程Reader（）和写者进程
+Writer（）。要求：用信号量方法（不允许使用信号量集），并给出信号量定义和初始值；在代码中要有适当的注释，以说明信号量定义的作用和代码的含义；用类 C
+语言描述共享变量和函数。
+- [x]</p>
+<p>知识点:同步互斥
+出处:网络
+难度:1</p>
+<blockquote>
+<p>三个信号量，共13分（初值1分，共3分；两对mutex，每对2分；两对
+rcount_mutex，每对1分；两对waiter_mutex，每对2分）；计数变量2分（条件1分，加一和减一1分）；
+只会配对使用PV原语，给4分；
+    <code>var
+    waiter_mutex, mutex, rcount_mutex:semaphore;
+    reader_counter:integer;
+    waiter_mutex,mutex,rcount_mutex:=1;
+    reader_counter:=0;
+    cobegin
+    Procedure Reader
+    begin
+    while TRUE
+    {
+    p(waiter_mutex);
+    p(rcount_mutex); (没有这一句会导致reader_counter读和写冲突)
+    if reader_counter ==0 then
+    p(mutex);
+    reader_counter:=reader_counter+1;
+    v(rcount_mutex);
+    v(waiter_mutex);
+    Reading;
+    p(rcount_mutex);
+    reader_counter:=reader_counter-1;
+    if reader_counter==0 then
+    v(mutex);
+    v(rcount_mutex);
+    };
+    end
+    Procedure Writer
+    begin
+    while TRUE
+    {
+    p(waiter_mutex);
+    p(mutex);
+    Writing;
+    v(mutex);
+    v(waiter_mutex);（这一句放在Writing的前面好像也行。我不确信。）
+    }
+    coend</code></p>
+</blockquote></article><article><h2>原题编号 1065.md</h2><p>4
+(8分)某计算机系统中有18个同类型共享资源，有K个进程竞争使用，每个进程最多需要3个共享资源。该系统不会发生死锁的K的最大值是多少？要求给出计算过程，并说
+明理由。
+- [x]</p>
+<p>知识点:同步互斥
+出处:网络
+难度:1</p>
+<blockquote>
+<p>结果3分，计算过程3分，理由2分；
+不死锁需要2K+1&lt;18（3分）；
+理由是，不会出现所有进程都只占用2个资源的死锁情况（2分）；
+所以 K=8（3分）</p>
+</blockquote></article><article><h2>原题编号 1066.md</h2><p>4
+(8分)给出下面程序fork-example.cpp的输出结果；
+    <code>=====================fork-example.cpp===========================
+        #include
+        #include
+        #include
+        #include
+        #include
+        using namespace std;
+        int globalVariable = 2;
+        main()
+        {
+           string sIdentifier;
+           int    iStackVariable = 20;
+           pid_t pID = fork();
+           if (pID == 0)
+           {
+              sIdentifier = "Child Process: ";
+              globalVariable++;
+              iStackVariable++;
+            }
+            else if (pID &lt; 0)
+            {
+                cerr &lt;&lt; "Failed to fork" &lt;&lt; endl;
+                exit(1);
+            }
+            else
+            {
+              sIdentifier = "Parent Process:";
+            }
+            cout &lt;&lt; sIdentifier;
+            cout &lt;&lt; " Global variable: " &lt;&lt; globalVariable;
+            cout &lt;&lt; " Stack variable: "  &lt;&lt; iStackVariable &lt;&lt; endl;
+        }
+        =============================================================</code></p>
+<ul>
+<li>[x]</li>
+</ul>
+<p>知识点:进程状态与控制
+出处:网络
+难度:1</p>
+<blockquote>
+<p>8分，六个点（4个数每个1.5分），父和子每个1分；
+Parent Process: Global variable: 2 Stack variable: 20
+Child Process: Global variable: 3 Stack variable: 21
+    <code>fork-example.cpp
+    =====================fork-example.cpp===========================
+    #include
+    #include
+    // Required by for routine
+    #include
+    #include
+    #include    // Declaration for exit()
+    using namespace std;
+    int globalVariable = 2;
+    main()
+    {
+        string sIdentifier;
+        int    iStackVariable = 20;
+        pid_t pID = fork();
+        if (pID == 0)                // child
+        {
+            // Code only executed by child process
+            sIdentifier = "Child Process: ";
+            globalVariable++;
+            iStackVariable++;
+        }
+        else if (pID &lt; 0)            // failed to fork
+        {
+            cerr &lt;&lt; "Failed to fork" &lt;&lt; endl;
+            exit(1);
+            // Throw exception
+        }
+        else                                   // parent
+        {
+            // Code only executed by parent process
+            sIdentifier = "Parent Process:";
+        }
+        // Code executed by both parent and child.
+        cout &lt;&lt; sIdentifier;
+        cout &lt;&lt; " Global variable: " &lt;&lt; globalVariable;
+        cout &lt;&lt; " Stack variable: "  &lt;&lt; iStackVariable &lt;&lt; endl;
+    }
+    =============================================================</code></p>
+</blockquote></article><article><h2>原题编号 1067.md</h2><p>4
+(16分)下面是ucore内核中与yield()系统调用实现相关源代码，可实现用户线程主动放弃CPU使用权的功能。
+1）试描述ucore中用户进程利用yield()进行主动让出CPU的工作过程；
+2）请补全其中所缺的代码，以正确完成从用户态函数yield()的功能。提示：每处需要补全的代码最少只需要一行，一共有11个空要填。当然，你可以在需要补全代码
+的地方写多行来表达需要实现的功能，也允许修改已给出的代码。
+    <code>libs-user-ucore/syscall.h
+        ================= libs-user-ucore/syscall.h ========================
+        #ifndef __USER_LIBS_SYSCALL_H__
+        #define __USER_LIBS_SYSCALL_H__
+        #include
+        ......
+        int sys_yield(void);
+        ......
+        #endif / !__USER_LIBS_SYSCALL_H__ /
+        =============================================================
+        libs-user-ucore/arch/i386/syscall.c
+        =============libs-user-ucore/arch/i386/syscall.c====================
+        #include
+        #include
+        #include
+        #include
+        #include
+        #include
+        #include
+        #define MAX_ARGS            5
+        uint32_t
+        syscall(int num, ...) {
+            va_list ap;
+            va_start(ap, num);
+            uint32_t a[MAX_ARGS];
+            int i;
+            for (i = 0; i &lt; MAX_ARGS; i ++) {
+                a[i] = va_arg(ap, uint32_t);
+            }
+            va_end(ap);
+            uint32_t ret;
+            asm volatile (
+                "int %1;"
+                : "=a" (ret)
+                : "i" (T_SYSCALL),
+                  "a" (num),
+                  "d" (a[0]),
+                  "c" (a[1]),
+                  "b" (a[2]),
+                  "D" (a[3]),
+                  "S" (a[4])
+                : "cc", "memory");
+            return ret;
+        }
+        =============================================================
+        libs-user-ucore/syscall.c
+        ==================libs-user-ucore/syscall.c========================
+        #include
+        #include
+        #include
+        #include
+        #include
+        #include
+        #include
+        extern uintptr_t syscall (int num, ...);
+        ......
+        int
+        sys_yield(void) {
+            return ……(1)……;
+        }
+        ......
+        =============================================================
+        kern-ucore/glue-ucore/libs/unistd.h
+        =============kern-ucore/glue-ucore/libs/unistd.h===================
+        #ifndef __LIBS_UNISTD_H__
+        #define __LIBS_UNISTD_H__
+        #define T_SYSCALL           0x80
+        / syscall number /
+        ......
+        #define SYS_yield           10
+        ......
+        #endif / !__LIBS_UNISTD_H__ /
+        =============================================================
+        kern-ucore/arch/i386/glue-ucore/trap.c
+        ============= kern-ucore/arch/i386/glue-ucore/trap.c ===============
+        ......
+        static void
+        trap_dispatch(struct trapframe tf) {
+            char c;
+            int ret;
+            switch (tf-&gt;tf_trapno) {
+            case T_DEBUG:
+            case T_BRKPT:
+                debug_monitor(tf);
+                break;
+            case T_PGFLT:
+                if ((ret = pgfault_handler(tf)) != 0) {
+                    print_trapframe(tf);
+                    if (pls_read(current) == NULL) {
+                        panic("handle pgfault failed. %e
+    ", ret);
+                    }
+                    else {
+                        if (trap_in_kernel(tf)) {
+                            panic("handle pgfault failed in kernel mode. %e
+    ", ret);
+                        }
+                        kprintf("killed by kernel.
+    ");
+                        do_exit(-E_KILLED);
+                    }
+                }
+                break;
+            case ……(2)……:
+                syscall();
+                break;
+            case IRQ_OFFSET + IRQ_TIMER:
+                ticks ++;
+                assert(pls_read(current) != NULL);
+                run_timer_list();
+                break;
+            case IRQ_OFFSET + IRQ_COM1:
+            case IRQ_OFFSET + IRQ_KBD:
+                if ((c = cons_getc()) == 13) {
+                    debug_monitor(tf);
+                }
+                else {
+                    extern void dev_stdin_write(char c);
+                    dev_stdin_write(c);
+                }
+                break;
+            case IRQ_OFFSET + IRQ_IDE1:
+            case IRQ_OFFSET + IRQ_IDE2:
+                / do nothing /
+                break;
+            default:
+                print_trapframe(tf);
+                if (pls_read(current) != NULL) {
+                    kprintf("unhandled trap.
+    ");
+                    do_exit(-E_KILLED);
+                }
+                panic("unexpected trap in kernel.
+    ");
+            }
+        }
+        void
+        trap(struct trapframe tf) {
+            // used for previous projects
+            if (pls_read(current) == NULL) {
+                trap_dispatch(tf);
+            }
+            else {
+                // keep a trapframe chain in stack
+                struct trapframe otf = pls_read(current)-&gt;tf;
+                pls_read(current)-&gt;tf = tf;
+                bool in_kernel = trap_in_kernel(tf);
+                trap_dispatch(tf);
+                pls_read(current)-&gt;tf = otf;
+                if (!in_kernel) {
+                    may_killed();
+                    if (pls_read(current)-&gt;need_resched) {
+                        ……(3)……;
+                    }
+                }
+            }
+        }
+        =============================================================
+        kern-ucore/schedule/sched.c
+        =============kern-ucore/schedule/sched.c=========================
+        #include
+        #include
+        #include
+        #include
+        #include
+        #include
+        #include
+        #include
+        #include
+        #define current (pls_read(current))
+        #define idleproc (pls_read(idleproc))
+        ......
+        #include
+        #define MT_SUPPORT
+        void
+        schedule(void) {
+            bool intr_flag;
+            struct proc_struct next;
+        #ifndef MT_SUPPORT
+            list_entry_t head;
+            int lapic_id = pls_read(lapic_id);
+        #endif
+            local_intr_save(intr_flag);
+            int lcpu_count = pls_read(lcpu_count);
+            {
+                current-&gt;need_resched = ……(4)……;
+        #ifndef MT_SUPPORT
+                if (current-&gt;mm)
+                {
+                    assert(current-&gt;mm-&gt;lapic == lapic_id);
+                    current-&gt;mm-&gt;lapic = -1;
+                }
+        #endif
+                if (current-&gt;state == PROC_RUNNABLE &amp;&amp; current-&gt;pid &gt;= lcpu_count) {
+                    sched_class_enqueue(current);
+                }
+        #ifndef MT_SUPPORT
+                list_init(&amp;head;);
+                while (1)
+                {
+                    next = ……(5)……;
+                    if (next != NULL) sched_class_dequeue(next);
+                    if (next &amp;&amp; next-&gt;mm &amp;&amp; next-&gt;mm-&gt;lapic != -1)
+                    {
+                        list_add(&amp;head;, &amp;(next-&gt;run_link));
+                    }
+                    else
+                    {
+                        list_entry_t cur;
+                        while ((cur = list_next(&amp;head;)) != &amp;head;)
+                        {
+                            list_del_init(cur);
+                            sched_class_enqueue(le2proc(cur, run_link));
+                        }
+                        break;
+                    }
+                }
+        #else
+                next = ……(6)……;
+                if (next != NULL)
+                    sched_class_dequeue(next);
+        #endif  / !MT_SUPPORT /
+                if (next == NULL) {
+                    next = ……(7)……;
+                }
+                next-&gt;runs ++;
+                / Collect information here/
+                if (sched_collect_info) {
+                    int lcpu_count = pls_read(lcpu_count);
+                    int lcpu_idx = pls_read(lcpu_idx);
+                    int loc = sched_info_head[lcpu_idx];
+                    int prev = sched_info_pid[loclcpu_count + lcpu_idx];
+                    if (next-&gt;pid == prev)
+                        sched_info_times[loclcpu_count + lcpu_idx] ++;
+                    else {
+                        sched_info_head[lcpu_idx] ++;
+                        if (sched_info_head[lcpu_idx] &gt;= PGSIZE / sizeof(uint16_t) / lcpu_count)
+                            sched_info_head[lcpu_idx] = 0;
+                        loc = sched_info_head[lcpu_idx];
+                        uint16_t prev_pid = sched_info_pid[loclcpu_count + lcpu_idx];
+                        uint16_t prev_times = sched_info_times[loclcpu_count + lcpu_idx];
+                        if (prev_times &gt; 0 &amp;&amp; prev_pid &gt;= lcpu_count + 2)
+                            sched_slices[lcpu_idx][prev_pid % SLICEPOOL_SIZE] += prev_times;
+                        sched_info_pid[loclcpu_count + lcpu_idx] = next-&gt;pid;
+                        sched_info_times[loclcpu_count + lcpu_idx] = 1;
+                    }
+                }
+        #ifndef MT_SUPPORT
+                assert(!next-&gt;mm || next-&gt;mm-&gt;lapic == -1);
+                if (next-&gt;mm)
+                    next-&gt;mm-&gt;lapic = lapic_id;
+        #endif
+                if (next != current) {
+                    ……(8)……;
+                }
+            }
+            local_intr_restore(intr_flag);
+        }
+        void
+        add_timer(timer_t timer) {
+            bool intr_flag;
+            local_intr_save(intr_flag);
+            {
+                assert(timer-&gt;expires &gt; 0 &amp;&amp; timer-&gt;proc != NULL);
+                assert(list_empty(&amp;(timer-&gt;timer_link)));
+                list_entry_t le = list_next(&amp;timer;_list);
+                while (le != &amp;timer;_list) {
+                    timer_t next = le2timer(le, timer_link);
+                    if (timer-&gt;expires &lt; next-&gt;expires) {
+                        next-&gt;expires -= timer-&gt;expires;
+                        break;
+                    }
+                    timer-&gt;expires -= next-&gt;expires;
+                    le = list_next(le);
+                }
+                list_add_before(le, &amp;(timer-&gt;timer_link));
+            }
+            local_intr_restore(intr_flag);
+        }
+        ......
+        =============================================================
+        kern-ucore/process/proc.c
+        ================kern-ucore/process/proc.c========================
+        ......
+        // proc_run - make process "proc" running on cpu
+        // NOTE: before call switch_to, should load  base addr of "proc"'s new PDT
+        void
+        proc_run(struct proc_struct proc) {
+            if (proc != current) {
+                bool intr_flag;
+                struct proc_struct prev = current, next = proc;
+                // kprintf("(%d) =&gt; %d
+    ", lapic_id, next-&gt;pid);
+                local_intr_save(intr_flag);
+                {
+                    pls_write(current, proc);
+                    load_rsp0(next-&gt;kstack + KSTACKSIZE);
+                    mp_set_mm_pagetable(next-&gt;mm);
+                    ……(9)……;
+                }
+                local_intr_restore(intr_flag);
+            }
+        }
+        ......
+        // do_yield - ask the scheduler to reschedule
+        int
+        do_yield(void) {
+            current-&gt;need_resched = ……(10)……;
+            return 0;
+        }
+        ......
+        =============================================================
+        kern-ucore/arch/i386/syscall/syscall.c
+        =============kern-ucore/arch/i386/syscall/syscall.c=================
+        ......
+        static uint32_t
+        sys_yield(uint32_t arg[]) {
+            return ……(11)……;
+        }
+        ......
+        static uint32_t (syscalls[])(uint32_t arg[]) = {
+        ......
+            [SYS_yield]             sys_yield,
+        ......
+        };
+        #define NUM_SYSCALLS        ((sizeof(syscalls)) / (sizeof(syscalls[0])))
+        void
+        syscall(void) {
+            struct trapframe tf = pls_read(current)-&gt;tf;
+            uint32_t arg[5];
+            int num = tf-&gt;tf_regs.reg_eax;
+            if (num &gt;= 0 &amp;&amp; num &lt; NUM_SYSCALLS) {
+                if (syscalls[num] != NULL) {
+                    arg[0] = tf-&gt;tf_regs.reg_edx;
+                    arg[1] = tf-&gt;tf_regs.reg_ecx;
+                    arg[2] = tf-&gt;tf_regs.reg_ebx;
+                    arg[3] = tf-&gt;tf_regs.reg_edi;
+                    arg[4] = tf-&gt;tf_regs.reg_esi;
+                    tf-&gt;tf_regs.reg_eax = syscalls[num](arg);
+                    return ;
+                }
+            }
+            print_trapframe(tf);
+            panic("undefined syscall %d, pid = %d, name = %s.
+    ",
+                    num, pls_read(current)-&gt;pid, pls_read(current)-&gt;name);
+        }
+        =============================================================</code></p>
+<ul>
+<li>[x]</li>
+</ul>
+<p>知识点:进程状态与控制
+出处:网络
+难度:1</p>
+<blockquote>
+<p>第一问5分；第二问11分；
+1）yield()的工作过程：（1）设置调度标志need_sched（2分）；（2）在系统调用返回时检查调度标志，并进行线程切换（2分）；（3）再次调度yi
+eld()所在线程继续执行时返回用户态（1分）；
+2）
+    <code>return ……(1)……;
+    return syscall(SYS_yield);
+    case ……(2)……:
+        case T_SYSCALL:
+    if (pls_read(current)-&gt;need_resched) {
+                    ……(3)……;
+                }
+            if (pls_read(current)-&gt;need_resched) {
+                    schedule();
+                }
+    current-&gt;need_resched = ……(4)……;
+    current-&gt;need_resched = 0;
+    next = ……(5)……;
+    next = sched_class_pick_next();
+    next = ……(6)……;
+    next = sched_class_pick_next();
+    if (next == NULL) {
+                next = ……(7)……;
+            }
+    if (next == NULL) {
+                next = idleproc;
+            }
+    if (next != current) {
+                ……(8)……;
+            }
+    if (next != current) {
+                proc_run(next);
+            }
+    mp_set_mm_pagetable(next-&gt;mm);
+                ……(9)……;
+                mp_set_mm_pagetable(next-&gt;mm);
+                switch_to(&amp;(prev-&gt;context), &amp;(next-&gt;context));
+    current-&gt;need_resched = ……(10)……;
+    current-&gt;need_resched = 1;
+    return ……(11)……;
+    return do_yield();</code></p>
+</blockquote></article><article><h2>原题编号 1068.md</h2><p>4
+(18分)文件系统是操作系统内核中用于持久保存数据的功能模块。
+1）试描述SFS文件系统中的文件存储组织，即文件内部数据块存储位置和顺序的组织方法；
+2）试描述ucore文件系统在一个SFS文件的最后附加一个新数据块实现方法；
+3）试解释下面 ucore代码中文件系统实现中与append_block()函数相关的指定代码行的作用。注意：需要解释的代码共有12处。
+    <code>kern/fs/sfs/sfs.h
+        ========================kern/fs/sfs/sfs.h========================
+        #ifndef __KERN_FS_SFS_SFS_H__
+        #define __KERN_FS_SFS_SFS_H__
+        #include
+        #include
+        #include
+        #include
+        #include
+        #define SFS_MAGIC            0x2f8dbe2a              / magic number for sfs /
+        #define SFS_BLKSIZE          PGSIZE                  / size of block /
+        #define SFS_NDIRECT          12                      / # of direct blocks in inode /
+        #define SFS_MAX_INFO_LEN     31                      / max length of infomation /
+        #define SFS_MAX_FNAME_LEN    FS_MAX_FNAME_LEN        / max length of filename /
+        #define SFS_MAX_FILE_SIZE    (1024UL  1024  128)   / max file size (128M) /
+        #define SFS_BLKN_SUPER       0                   / block the superblock lives in /
+        #define SFS_BLKN_ROOT        1                   / location of the root dir inode /
+        #define SFS_BLKN_FREEMAP     2                   / 1st block of the freemap /
+        / # of bits in a block /
+        #define SFS_BLKBITS                                 (SFS_BLKSIZE  CHAR_BIT)
+        / # of entries in a block /
+        #define SFS_BLK_NENTRY                              (SFS_BLKSIZE / sizeof(uint32_t))
+        / file types /
+        #define SFS_TYPE_INVAL                              0       / Should not appear on disk /
+        #define SFS_TYPE_FILE                               1
+        #define SFS_TYPE_DIR                                2
+        #define SFS_TYPE_LINK                               3
+        /
+          On-disk superblock
+         /
+        struct sfs_super {
+            uint32_t magic;                                 / magic number, should be SFS_MAGIC /
+            uint32_t blocks;                                / # of blocks in fs /
+            uint32_t unused_blocks;                         / # of unused blocks in fs /
+            char info[SFS_MAX_INFO_LEN + 1];                / infomation for sfs  /
+        };
+        / inode (on disk) /
+        struct sfs_disk_inode {
+            uint32_t size;                                  / size of the file (in bytes) /
+            uint16_t type;                                  / one of SYS_TYPE_ above /
+            uint16_t nlinks;                                / # of hard links to this file /
+            uint32_t blocks;                                / ……(1)…… /
+            uint32_t direct[SFS_NDIRECT];                   / ……(2)…… /
+            uint32_t indirect;                              / ……(3)…… /
+        //    uint32_t db_indirect;                           / double indirect blocks /
+        //   unused
+        };
+        / file entry (on disk) /
+        struct sfs_disk_entry {
+            uint32_t ino;                                   / inode number /
+            char name[SFS_MAX_FNAME_LEN + 1];               / file name /
+        };
+        #define sfs_dentry_size                             \
+            sizeof(((struct sfs_disk_entry )0)-&gt;name)
+        / inode for sfs /
+        struct sfs_inode {
+            struct sfs_disk_inode din;                     / on-disk inode /
+            uint32_t ino;                                   / inode number /
+            bool dirty;                                     / true if inode modified /
+            int reclaim_count;                              / kill inode if it hits zero /
+            semaphore_t sem;                                / semaphore for din /
+            list_entry_t inode_link;         / entry for linked-list in sfs_fs /
+            list_entry_t hash_link;          / entry for hash linked-list in sfs_fs /
+        };
+        #define le2sin(le, member)                          \
+            to_struct((le), struct sfs_inode, member)
+        / filesystem for sfs /
+        struct sfs_fs {
+            struct sfs_super super;                         / on-disk superblock /
+            struct device dev;                             / device mounted on /
+            struct bitmap freemap;                         / blocks in use are mared 0 /
+            bool super_dirty;                               / true if super/freemap modified /
+            void sfs_buffer;                  / buffer for non-block aligned io /
+            semaphore_t fs_sem;                             / semaphore for fs /
+            semaphore_t io_sem;                             / semaphore for io /
+            semaphore_t mutex_sem;              / semaphore for link/unlink and rename /
+            list_entry_t inode_list;                        / inode linked-list /
+            list_entry_t hash_list;                        / inode hash linked-list /
+        };
+        / hash for sfs /
+        #define SFS_HLIST_SHIFT                             10
+        #define SFS_HLIST_SIZE                              (1 &lt;&lt; SFS_HLIST_SHIFT)
+        #define sin_hashfn(x)                               (hash32(x, SFS_HLIST_SHIFT))
+        / size of freemap (in bits) /
+        #define sfs_freemap_bits(super)           ROUNDUP((super)-&gt;blocks, SFS_BLKBITS)
+        / size of freemap (in blocks) /
+        #define sfs_freemap_blocks(super)         ROUNDUP_DIV((super)-&gt;blocks, SFS_BLKBITS)
+        struct fs;
+        struct inode;
+        void sfs_init(void);
+        int sfs_mount(const char devname);
+        void lock_sfs_fs(struct sfs_fs sfs);
+        void lock_sfs_io(struct sfs_fs sfs);
+        void lock_sfs_mutex(struct sfs_fs sfs);
+        void unlock_sfs_fs(struct sfs_fs sfs);
+        void unlock_sfs_io(struct sfs_fs sfs);
+        void unlock_sfs_mutex(struct sfs_fs sfs);
+        int sfs_rblock(struct sfs_fs sfs, void buf, uint32_t blkno, uint32_t nblks);
+        int sfs_wblock(struct sfs_fs sfs, void buf, uint32_t blkno, uint32_t nblks);
+        int sfs_rbuf(struct sfs_fs sfs, void buf, size_t len, uint32_t blkno, off_t offset);
+        int sfs_wbuf(struct sfs_fs sfs, void buf, size_t len, uint32_t blkno, off_t offset);
+        int sfs_sync_super(struct sfs_fs sfs);
+        int sfs_sync_freemap(struct sfs_fs sfs);
+        int sfs_clear_block(struct sfs_fs sfs, uint32_t blkno, uint32_t nblks);
+        int sfs_load_inode(struct sfs_fs sfs, struct inode node_store, uint32_t ino);
+        #endif / !__KERN_FS_SFS_SFS_H__ /
+        =============================================================
+        tools/mksfs.c
+        ======================= tools/mksfs.c===========================
+        ......
+        #define SFS_MAGIC                               0x2f8dbe2a
+        #define SFS_NDIRECT                             12
+        #define SFS_BLKSIZE                             4096                                    // 4K
+        #define SFS_MAX_NBLKS                           (1024UL  512)                          // 4K  512K
+        #define SFS_MAX_INFO_LEN                        31
+        #define SFS_MAX_FNAME_LEN                       255
+        #define SFS_MAX_FILE_SIZE                       (1024UL  1024  128)                   // 128M
+        #define SFS_BLKBITS                             (SFS_BLKSIZE  CHAR_BIT)
+        #define SFS_TYPE_FILE                           1
+        #define SFS_TYPE_DIR                            2
+        #define SFS_TYPE_LINK                           3
+        #define SFS_BLKN_SUPER                          0
+        #define SFS_BLKN_ROOT                           1
+        #define SFS_BLKN_FREEMAP                        2
+        struct cache_block {
+            uint32_t ino;
+            struct cache_block hash_next;
+            void cache;
+        };
+        struct cache_inode {
+            struct inode {
+                uint32_t size;
+                uint16_t type;
+                uint16_t nlinks;
+                uint32_t blocks;
+                uint32_t direct[SFS_NDIRECT];
+                uint32_t indirect;
+                uint32_t db_indirect;
+            } inode;
+            ino_t real;
+            uint32_t ino;
+            uint32_t nblks;
+            struct cache_block l1, l2;
+            struct cache_inode hash_next;
+        };
+        struct sfs_fs {
+            struct {
+                uint32_t magic;
+                uint32_t blocks;
+                uint32_t unused_blocks;
+                char info[SFS_MAX_INFO_LEN + 1];
+            } super;
+            struct subpath {
+                struct subpath next, prev;
+                char subname;
+            } __sp_nil, sp_root, sp_end;
+            int imgfd;
+            uint32_t ninos, next_ino;
+            struct cache_inode root;
+            struct cache_inode inodes[HASH_LIST_SIZE];
+            struct cache_block blocks[HASH_LIST_SIZE];
+        };
+        struct sfs_entry {
+            uint32_t ino;
+            char name[SFS_MAX_FNAME_LEN + 1];
+        };
+        static uint32_t
+        sfs_alloc_ino(struct sfs_fs sfs) {
+            if (sfs-&gt;next_ino &lt; sfs-&gt;ninos) {
+                sfs-&gt;super.unused_blocks --;
+                return sfs-&gt;next_ino ++;
+            }
+            bug("out of disk space.
+    ");
+        }
+        ......
+        #define show_fullpath(sfs, name) subpath_show(stderr, sfs, name)
+        void open_dir(struct sfs_fs sfs, struct cache_inode current, struct cache_inode parent);
+        void open_file(struct sfs_fs sfs, struct cache_inode file, const char filename, int fd);
+        void open_link(struct sfs_fs sfs, struct cache_inode file, const char filename);
+        #define SFS_BLK_NENTRY                          (SFS_BLKSIZE / sizeof(uint32_t))
+        #define SFS_L0_NBLKS                            SFS_NDIRECT
+        #define SFS_L1_NBLKS                            (SFS_BLK_NENTRY + SFS_L0_NBLKS)
+        #define SFS_L2_NBLKS                            (SFS_BLK_NENTRY  SFS_BLK_NENTRY + SFS_L1_NBLKS)
+        #define SFS_LN_NBLKS                            (SFS_MAX_FILE_SIZE / SFS_BLKSIZE)
+        static void
+        update_cache(struct sfs_fs sfs, struct cache_block cbp, uint32_t inop) {
+            uint32_t ino = inop;
+            struct cache_block cb = cbp;
+            if (ino == 0) {
+                cb = alloc_cache_block(sfs, 0);
+                ino = cb-&gt;ino;
+            }
+            else if (cb == NULL || cb-&gt;ino != ino) {
+                cb = search_cache_block(sfs, ino);
+                assert(cb != NULL &amp;&amp; cb-&gt;ino == ino);
+            }
+            cbp = cb, inop = ino;
+        }
+        static void
+        append_block(struct sfs_fs sfs, struct cache_inode file, size_t size, uint32_t ino, const char filename) {
+            static_assert(SFS_LN_NBLKS &lt;= SFS_L2_NBLKS);
+            assert(size &lt;= SFS_BLKSIZE);
+            uint32_t nblks = file-&gt;nblks;
+            struct inode inode = &amp;(file-&gt;inode);
+            if (nblks &gt;= SFS_LN_NBLKS) {
+                open_bug(sfs, filename, "file is too big.
+    ");
+            }
+            if (nblks &lt; SFS_L0_NBLKS) { / ……(4)…… /
+                inode-&gt;direct[nblks] = ino; / ……(5)…… /
+            }
+            else if (nblks &lt; SFS_L1_NBLKS) {    / ……(6)…… /
+                nblks -= SFS_L0_NBLKS;      / ……(7)…… /
+                update_cache(sfs, &amp;(file-&gt;l1), &amp;(inode-&gt;indirect));
+                uint32_t data = file-&gt;l1-&gt;cache;
+                data[nblks] = ino;          / ……(8)…… /
+            }
+            else if (nblks &lt; SFS_L2_NBLKS) {    / ……(9)…… /
+                nblks -= SFS_L1_NBLKS;      / ……(10)…… /
+                update_cache(sfs, &amp;(file-&gt;l2), &amp;(inode-&gt;db_indirect));
+                uint32_t data2 = file-&gt;l2-&gt;cache;
+                update_cache(sfs, &amp;(file-&gt;l1), &amp;data2;[nblks / SFS_BLK_NENTRY]);
+                uint32_t data1 = file-&gt;l1-&gt;cache;
+                data1[nblks % SFS_BLK_NENTRY] = ino;    / ……(11)…… /
+            }
+            file-&gt;nblks ++;
+            inode-&gt;size += size;
+            inode-&gt;blocks ++;   / ……(12)…… /
+        }
+        ......
+        =============================================================</code></p>
+<ul>
+<li>[x]</li>
+</ul>
+<p>知识点:文件系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>第1问6分；第2问6分；第3问6分；
+1）文件内部数据块存储位置和顺序的组织方法
+（3分）前12块的数据块编号组成一个直接索引数组，存于"uint32_t direct[SFS_NDIRECT]; / direct blocks /"
+（3分）后面的数据块编号组成一个一级索引数组，指向该索引的指针为"uint32_t indirect; / indirect blocks /"
+2）在一个SFS文件的最后附加一个新数据块实现方法：
+通过判断数据块编号是在直接索引、一级索引还是二级索引（3分）；在相应数组元素处填入数据块编号（3分）；
+3）每两个空1分；
+    <code>/ inode (on disk) /
+    struct sfs_disk_inode {
+        uint32_t size;                                  / size of the file (in bytes) /
+        uint16_t type;                                  / one of SYS_TYPE_ above /
+        uint16_t nlinks;                                / # of hard links to this file /
+        uint32_t blocks;                                / ……(1)……文件占用数据块数 /
+        uint32_t direct[SFS_NDIRECT];                   / ……(2)……直接索引数组 /
+        uint32_t indirect;                              / ……(3)……1级索引指针 /
+    //    uint32_t db_indirect;                           / double indirect blocks /
+    //   unused
+    };
+        if (nblks &lt; SFS_L0_NBLKS) {   / ……(4)……最后一个数据块序号位于直接索引块 /
+            inode-&gt;direct[nblks] = ino;   / ……(5)……将最后一个数据块的序号存入对应直接索引数组元素中 /
+        }
+        else if (nblks &lt; SFS_L1_NBLKS) {  / ……(6)…… 最后一个数据块序号位于1级索引块  /
+            nblks -= SFS_L0_NBLKS;        / ……(7)……计算1级索引数组下标 /
+            update_cache(sfs, &amp;(file-&gt;l1), &amp;(inode-&gt;indirect));
+            uint32_t data = file-&gt;l1-&gt;cache;
+            data[nblks] = ino;            / ……(8)……将最后一个数据块的序号存入对应1级索引数组元素中/
+        }
+        else if (nblks &lt; SFS_L2_NBLKS) {  / ……(9)…… 最后一个数据块序号位于2级索引块/
+            nblks -= SFS_L1_NBLKS;        / ……(10)……计算2级索引数组下标/
+            update_cache(sfs, &amp;(file-&gt;l2), &amp;(inode-&gt;db_indirect));
+            uint32_t data2 = file-&gt;l2-&gt;cache;
+            update_cache(sfs, &amp;(file-&gt;l1), &amp;data2;[nblks / SFS_BLK_NENTRY]);
+            uint32_t data1 = file-&gt;l1-&gt;cache;
+            data1[nblks % SFS_BLK_NENTRY] = ino;  / ……(11)…… 将最后一个数据块的序号存入对应2级索引数组中第2级子数组元素中/
+        }
+        file-&gt;nblks ++;
+        inode-&gt;size += size;
+        inode-&gt;blocks ++; / ……(12)……文件数据占用的数据块总数加1 /
+    }</code></p>
+</blockquote></article><article><h2>原题编号 1069.md</h2><p>4
+(6分)设文件F1的当前引用计数值为1，先建立F1的符号链接（软链接）文件F2，再建立F1的硬链接文件F3，然后删除F1。此时，F2和F3的引用计数值分别是
+多少？要求说明理由。
+- [x]</p>
+<p>知识点:文件系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>每个3分；建立符号链接不影响引用计数（1分），于是F2引用计数值是1（2分）；F3与F1指向同一文件，删除F1导致引用计数值减1（1分），
+F3的引用计数值是1（2分）；</p>
+</blockquote></article><article><h2>原题编号 1070.md</h2><p>4
+(11分)I/O子系统是操作系统中负责计算机系统与外界进行信息交互功能。键盘和显示器是计算机系统中最基本的I/O设备。
+1）试描述ucore内核中是如何实现命令行状态的键盘输入时屏幕回显的；
+2）试解释下面与I/O子系统中指定代码行的作用。注意：需要解释的代码共有10处。
+    <code>``
+        kern-ucore/arch/i386/driver/console.c
+        ============ kern-ucore/arch/i386/driver/console.c=================
+        #include
+        #include
+        #include
+        #include
+        #include
+        #include
+        #include
+        #include
+        #include
+        #include
+        / stupid I/O delay routine necessitated by historical PC design flaws /
+        static void
+        delay(void) {
+            inb(0x84);
+            inb(0x84);
+            inb(0x84);
+            inb(0x84);
+        }
+        ......
+        static uint16_t crt_buf;
+        static uint16_t crt_pos;
+        static uint16_t addr_6845;
+        / TEXT-mode CGA/VGA display output /
+        static void
+        cga_init(void) {
+            volatile uint16_t cp = (uint16_t )(CGA_BUF + KERNBASE);
+            uint16_t was = cp;
+            cp = (uint16_t) 0xA55A;
+            if (cp != 0xA55A) {
+                cp = (uint16_t)(MONO_BUF + KERNBASE);
+                addr_6845 = MONO_BASE;
+            } else {
+                cp = was;
+                addr_6845 = CGA_BASE;
+            }
+            // Extract cursor location
+            uint32_t pos;
+            outb(addr_6845, 14);
+            pos = inb(addr_6845 + 1) &lt;&lt; 8; / ……(1)…… /
+            outb(addr_6845, 15);
+            pos |= inb(addr_6845 + 1); / ……(2)…… /
+            crt_buf = (uint16_t) cp;    / ……(3)…… /
+            crt_pos = pos;
+        }
+        static bool serial_exists = 0;
+        static void
+        serial_init(void) {
+        ......
+        }
+        ......
+        / cga_putc - print character to console /
+        static void
+        cga_putc(int c) {
+            // set black on white
+            if (!(c &amp; ~0xFF)) {
+                c |= 0x0700;
+            }
+            switch (c &amp; 0xff) {
+            case '':
+                if (crt_pos &gt; 0) {
+                    crt_pos --;
+                    crt_buf[crt_pos] = (c &amp; ~0xff) | ' ';
+                }
+                break;
+            case '
+    ':
+                crt_pos += CRT_COLS;
+            case '
+':
+                crt_pos -= (crt_pos % CRT_COLS);
+                break;
+            default:
+                crt_buf[crt_pos ++] = c;     // write the character
+                break;
+            }
+            // What is the purpose of this?
+            if (crt_pos &gt;= CRT_SIZE) {
+                int i;
+                memmove(crt_buf, crt_buf + CRT_COLS, (CRT_SIZE - CRT_COLS)  sizeof(uint16_t));
+                for (i = CRT_SIZE - CRT_COLS; i &lt; CRT_SIZE; i ++) {
+                    crt_buf[i] = 0x0700 | ' ';
+                }
+                crt_pos -= CRT_COLS;
+            }
+            // move that little blinky thing
+            outb(addr_6845, 14);
+            outb(addr_6845 + 1, crt_pos &gt;&gt; 8);
+            outb(addr_6845, 15);
+            outb(addr_6845 + 1, crt_pos);
+        }
+        ......
+        / 
+          Here we manage the console input buffer, where we stash characters
+          received from the keyboard or serial port whenever the corresponding
+          interrupt occurs.
+          /
+        #define CONSBUFSIZE 512
+        static struct {
+            uint8_t buf[CONSBUFSIZE];
+            uint32_t rpos;
+            uint32_t wpos;
+        } cons;
+        / 
+          cons_intr - called by device interrupt routines to feed input
+          characters into the circular console input buffer.
+          /
+        static void
+        cons_intr(int (proc)(void)) {
+            int c;
+            while ((c = (proc)()) != -1) {
+                if (c != 0) {
+                    cons.buf[cons.wpos ++] = c; / ……(4)…… /
+                    if (cons.wpos == CONSBUFSIZE) {
+                        cons.wpos = 0;  / ……(5)…… /
+                    }
+                }
+            }
+        }
+        / serial_proc_data - get data from serial port /
+        static int
+        serial_proc_data(void) {
+            if (!(inb(COM1 + COM_LSR) &amp; COM_LSR_DATA)) {
+                return -1;
+            }
+            int c = inb(COM1 + COM_RX);
+            if (c == 127) {
+                c = '';
+            }
+            return c;
+        }
+        / serial_intr - try to feed input characters from serial port /
+        void
+        serial_intr(void) {
+            if (serial_exists) {
+                cons_intr(serial_proc_data);
+            }
+        }
+        / Keyboard input code /
+        #define NO              0
+        #define SHIFT           (1&lt;&lt;0)
+        #define CTL             (1&lt;&lt;1)
+        #define ALT             (1&lt;&lt;2)
+        #define CAPSLOCK        (1&lt;&lt;3)
+        #define NUMLOCK         (1&lt;&lt;4)
+        #define SCROLLLOCK      (1&lt;&lt;5)
+        #define E0ESC           (1&lt;&lt;6)
+        static uint8_t shiftcode[256] = {
+            [0x1D] CTL,
+            [0x2A] SHIFT,
+            [0x36] SHIFT,
+            [0x38] ALT,
+            [0x9D] CTL,
+            [0xB8] ALT
+        };
+        static uint8_t togglecode[256] = {
+            [0x3A] CAPSLOCK,
+            [0x45] NUMLOCK,
+            [0x46] SCROLLLOCK
+        };
+        static uint8_t normalmap[256] = {
+            NO,   0x1B, '1',  '2',  '3',  '4',  '5',  '6',  // 0x00
+            '7',  '8',  '9',  '0',  '-',  '=',  '', '  ',
+            'q',  'w',  'e',  'r',  't',  'y',  'u',  'i',  // 0x10
+            'o',  'p',  '[',  ']',  '
+    ', NO,   'a',  's',
+            'd',  'f',  'g',  'h',  'j',  'k',  'l',  ';',  // 0x20
+            '\'', '</code>',  NO,   '\', 'z',  'x',  'c',  'v',
+            'b',  'n',  'm',  ',',  '.',  '/',  NO,   '',  // 0x30
+            NO,   ' ',  NO,   NO,   NO,   NO,   NO,   NO,
+            NO,   NO,   NO,   NO,   NO,   NO,   NO,   '7',  // 0x40
+            '8',  '9',  '-',  '4',  '5',  '6',  '+',  '1',
+            '2',  '3',  '0',  '.',  NO,   NO,   NO,   NO,   // 0x50
+            [0xC7] KEY_HOME,    [0x9C] '
+    ' /KP_Enter/,
+            [0xB5] '/' /KP_Div/,  [0xC8] KEY_UP,
+            [0xC9] KEY_PGUP,    [0xCB] KEY_LF,
+            [0xCD] KEY_RT,      [0xCF] KEY_END,
+            [0xD0] KEY_DN,      [0xD1] KEY_PGDN,
+            [0xD2] KEY_INS,     [0xD3] KEY_DEL
+        };
+        static uint8_t shiftmap[256] = {
+            NO,   033,  '!',  '@',  '#',  '$',  '%',  '^',  // 0x00
+            '&amp;',  '',  '(',  ')',  '_',  '+',  '', '   ',
+            'Q',  'W',  'E',  'R',  'T',  'Y',  'U',  'I',  // 0x10
+            'O',  'P',  '{',  '}',  '
+    ', NO,   'A',  'S',
+            'D',  'F',  'G',  'H',  'J',  'K',  'L',  ':',  // 0x20
+            '"',  '~',  NO,   '|',  'Z',  'X',  'C',  'V',
+            'B',  'N',  'M',  '&lt;',  '&gt;',  '?',  NO,   '',  // 0x30
+            NO,   ' ',  NO,   NO,   NO,   NO,   NO,   NO,
+            NO,   NO,   NO,   NO,   NO,   NO,   NO,   '7',  // 0x40
+            '8',  '9',  '-',  '4',  '5',  '6',  '+',  '1',
+            '2',  '3',  '0',  '.',  NO,   NO,   NO,   NO,   // 0x50
+            [0xC7] KEY_HOME,    [0x9C] '
+    ' /KP_Enter/,
+            [0xB5] '/' /KP_Div/,  [0xC8] KEY_UP,
+            [0xC9] KEY_PGUP,    [0xCB] KEY_LF,
+            [0xCD] KEY_RT,      [0xCF] KEY_END,
+            [0xD0] KEY_DN,      [0xD1] KEY_PGDN,
+            [0xD2] KEY_INS,     [0xD3] KEY_DEL
+        };
+        #define C(x) (x - '@')
+        static uint8_t ctlmap[256] = {
+            NO,      NO,      NO,      NO,      NO,      NO,      NO,      NO,
+            NO,      NO,      NO,      NO,      NO,      NO,      NO,      NO,
+            C('Q'),  C('W'),  C('E'),  C('R'),  C('T'),  C('Y'),  C('U'),  C('I'),
+            C('O'),  C('P'),  NO,      NO,      '
+',    NO,      C('A'),  C('S'),
+            C('D'),  C('F'),  C('G'),  C('H'),  C('J'),  C('K'),  C('L'),  NO,
+            NO,      NO,      NO,      C('\'), C('Z'),  C('X'),  C('C'),  C('V'),
+            C('B'),  C('N'),  C('M'),  NO,      NO,      C('/'),  NO,      NO,
+            [0x97] KEY_HOME,
+            [0xB5] C('/'),      [0xC8] KEY_UP,
+            [0xC9] KEY_PGUP,    [0xCB] KEY_LF,
+            [0xCD] KEY_RT,      [0xCF] KEY_END,
+            [0xD0] KEY_DN,      [0xD1] KEY_PGDN,
+            [0xD2] KEY_INS,     [0xD3] KEY_DEL
+        };
+        static uint8_t charcode[4] = {
+            normalmap,
+            shiftmap,
+            ctlmap,
+            ctlmap
+        };
+        / 
+          kbd_proc_data - get data from keyboard</p>
+<pre><code>      The kbd_proc_data() function gets data from the keyboard.
+      If we finish a character, return it, else 0. And return -1 if no data.
+      /
+    static int
+    kbd_proc_data(void) {
+        int c;
+        uint8_t data;
+        static uint32_t shift;
+        if ((inb(KBSTATP) &amp; KBS_DIB) == 0) {
+            return -1;
+        }
+        data = inb(KBDATAP);
+        if (data == 0xE0) {
+            // E0 escape character
+            shift |= E0ESC;
+            return 0;
+        } else if (data &amp; 0x80) {
+            // Key released
+            data = (shift &amp; E0ESC ? data : data &amp; 0x7F);
+            shift &amp;= ~(shiftcode[data] | E0ESC);
+            return 0;
+        } else if (shift &amp; E0ESC) {
+            // Last character was an E0 escape; or with 0x80
+            data |= 0x80;
+            shift &amp;= ~E0ESC;
+        }
+        shift |= shiftcode[data]; / ……(6)…… /
+        shift ^= togglecode[data];
+        c = charcode[shift &amp; (CTL | SHIFT)][data];
+        if (shift &amp; CAPSLOCK) {
+            if ('a' &lt;= c &amp;&amp; c &lt;= 'z')
+                c += 'A' - 'a'; / ……(7)…… /
+            else if ('A' &lt;= c &amp;&amp; c &lt;= 'Z')
+                c += 'a' - 'A';
+        }
+        // Process special keys
+        // Ctrl-Alt-Del: reboot
+        if (!(~shift &amp; (CTL | ALT)) &amp;&amp; c == KEY_DEL) {
+            kprintf("Rebooting!
+");
+            outb(0x92, 0x3); // courtesy of Chris Frost
+        }
+        return c;
+    }
+    / kbd_intr - try to feed input characters from keyboard /
+    void
+    kbd_intr(void) {
+        cons_intr(kbd_proc_data);   / ……(8)…… /
+    }
+    static void
+    kbd_init(void) {
+        // drain the kbd buffer
+        kbd_intr();
+        pic_enable(IRQ_KBD);
+    }
+    / cons_init - initializes the console devices /
+    void
+    cons_init(void) {
+        cga_init();
+        serial_init();
+        kbd_init();
+        if (!serial_exists) {
+            kprintf("serial port does not exist!!
+");
+        }
+    }
+    / cons_putc - print a single character @c to console devices /
+    void
+    cons_putc(int c) {
+        bool intr_flag;
+        local_intr_save(intr_flag);
+        {
+            lpt_putc(c);
+            cga_putc(c);
+            serial_putc(c);
+        }
+        local_intr_restore(intr_flag);
+    }
+    / 
+      cons_getc - return the next input character from console,
+      or 0 if none waiting.
+      /
+    int
+    cons_getc(void) {
+        int c = 0;
+        bool intr_flag;
+        local_intr_save(intr_flag);
+        {
+            // poll for any pending input characters,
+            // so that this function works even when interrupts are disabled
+            // (e.g., when called from the kernel monitor).
+            serial_intr();
+            kbd_intr();
+            // grab the next character from the input buffer.
+            if (cons.rpos != cons.wpos) {
+                c = cons.buf[cons.rpos ++]; / ……(9)…… /
+                if (cons.rpos == CONSBUFSIZE) {
+                    cons.rpos = 0;  / ……(10)…… /
+                }
+            }
+        }
+        local_intr_restore(intr_flag);
+        return c;
+    }
+    =============================================================
+    ```
+</code></pre>
+<ul>
+<li>[x]</li>
+</ul>
+<p>知识点:管程
+出处:网络
+难度:1</p>
+<blockquote>
+<p>第1问6分，第2问5分；
+1）命令行状态的键盘输入时的屏幕回显：
+键盘输入产生中断；
+中断处理例程扫描键盘，将数据写入缓冲区；
+并在屏幕回显；
+2）每两个1分；
+    <code>// Extract cursor location
+        uint32_t pos;
+        outb(addr_6845, 14);
+        pos = inb(addr_6845 + 1) &lt;&lt; 8; / ……(1)……读取光标位置的高8位，并左移8位 /
+        outb(addr_6845, 15);
+        pos |= inb(addr_6845 + 1); / ……(2)……读取光标位置的低8位，并与高8位合并在一个16位 /
+        crt_buf = (uint16_t) cp;  / ……(3)……读取显示缓存区起始地址 /
+        crt_pos = pos;
+            if (c != 0) {
+                cons.buf[cons.wpos ++] = c;   / ……(4)……键盘输入保存到缓冲区对应的位置，并指针加1 /
+                if (cons.wpos == CONSBUFSIZE) {
+                    cons.wpos = 0;    / ……(5)……缓冲区写指针位置移回缓冲区开始地址 /
+        shift |= shiftcode[data]; / ……(6)……依据控制键码表得到控制键编码 /
+        shift ^= togglecode[data];
+        c = charcode[shift &amp; (CTL | SHIFT)][data];
+        if (shift &amp; CAPSLOCK) {
+            if ('a' &lt;= c &amp;&amp; c &lt;= 'z')
+                c += 'A' - 'a';   / ……(7)……小写字符编码转在大写字符 /
+            else if ('A' &lt;= c &amp;&amp; c &lt;= 'Z')
+                c += 'a' - 'A';
+        }
+    void
+    kbd_intr(void) {
+        cons_intr(kbd_proc_data); / ……(8)……从键盘输入并保存到输入缓冲区 /
+    }
+            if (cons.rpos != cons.wpos) {
+                c = cons.buf[cons.rpos ++];   / ……(9)……从输入缓冲区读取输入字符编码，并后移读出指针 /
+                if (cons.rpos == CONSBUFSIZE) {
+                    cons.rpos = 0;    / ……(10)……将缓冲区读出指针移到缓冲区开头 /
+                }
+            }</code></p>
+</blockquote></article><article><h2>原题编号 1071.md</h2><p>4
+在一个只允许单向行驶的十字路口，分别有若干由东向西，由南向北的车辆在等待通过十字路口。为了安全，每次只允许一辆车通过。当有车辆通过时其它车辆必须等候，当无车
+辆在路口行驶时则允许一辆车通过。请用PV操作实现保证十字路口安全行驶的自动管理系统。
+- [x]</p>
+<p>知识点:同步互斥
+出处:网络
+难度:1</p>
+<blockquote>
+<p>S：表示临界资源十字路口，S＝1
+    <code>int  S=1;
+       main()
+       { pew();  psn();}
+       pew()                                           psn()
+       {                                               {
+         p(s);     wait(s)                               p(s);
+         由东向西通过十字路口；                        由南向北通过十字路口；
+         v(s);    signal(s)                              v(s);
+       }                                               }</code></p>
+</blockquote></article><article><h2>原题编号 1072.md</h2><p>4
+有4位哲学家围着一个圆桌在思考和进餐，每人思考时手中什么都不拿，当需要进餐时，每人需要用刀和叉各一把，餐桌上的布置如图2-12所示，共有2把刀和2把叉，每把
+刀或叉供相邻的两个人使用。请用信号量及PV操作说明4位哲学家的同步过程。
+- [x]</p>
+<p>知识点:同步互斥
+出处:网络
+难度:1</p>
+<blockquote>
+<p><code>Int fork1=1,fork2=1,knife1=1,knife2=1;
+    Pa()
+    { while(1)
+      { p(knife1);
+        p(fork1);
+        进餐；
+        v(knife1);
+        v(fork1);
+      }
+    }</code></p>
+</blockquote></article><article><h2>原题编号 1073.md</h2><p>4
+桌上有一个空盘子，只允许放一个水果。爸爸可以向盘中放苹果，也可以向盘中放桔子，儿子专等吃盘中的桔子，女儿专等吃盘中的苹果。规定当盘空时，一次只能放一只水果，
+请用PV操作实现爸爸、儿子、女儿3个并发进程的同步。
+- [x]</p>
+<p>知识点:同步互斥
+出处:网络
+难度:1</p>
+<blockquote>
+<p><code>Int sp=1; sa=0;so=0;
+    Main()
+    { father(); son();daughter();}
+    Father()                                                 son()
+    {while(1)                                                {while(1)
+      {p(sp);                                                   {p(so);
+        将水果放入盘中；                                        从盘中取出桔子；
+       if (放入的是桔子)                                        v(sp);
+          v(so);                                                    吃桔子；
+       else  v(sa);                                             }
+      }                                                      }
+    }</code></p>
+</blockquote></article><article><h2>原题编号 1076.md</h2><p>4
+在一个页式存储管理系统中，页面大小为1KB，主存中用户区的起始地址为1000，假定页表如下。现有一逻辑地址，页号为2，页内地址为20，试设计相应的物理地址，
+并画图说明地址转换过程。
+- [x]</p>
+<p>知识点:非连续内存分配
+出处:网络
+难度:1</p>
+<blockquote>
+<p>物理地址＝块号块长+块内地址+用户区基址=91024+20+1000=10236</p>
+</blockquote></article><article><h2>原题编号 1077.md</h2><p>4
+设一页式存储管理系统，向用户提供逻辑地址空间最大为16页，每页2048字节，主存总共有8个存储块，试问逻辑地址应为多少位？主存空间有多大？
+- [x]</p>
+<p>知识点:非连续内存分配
+出处:网络
+难度:1</p>
+<blockquote>
+<p>逻辑地址：页号+页内地址 24＝16, 211＝2048 所以15位；
+主存空间：82K＝16K</p>
+</blockquote></article><article><h2>原题编号 1078.md</h2><p>4
+在一个页式存储管理系统中，某作业的页表如下表所示。已知页面大小为1024字节，用户区的基址为1000，试将逻辑地址1011、2148、3000、4000、5
+012转换为相应的物理地址。  页号| 块号
+---|---
+0| 2
+1| 3
+2| 1
+3| 6
+- [x]</p>
+<p>知识点:非连续内存分配
+出处:网络
+难度:1</p>
+<blockquote>
+<p><code>页号＝[逻辑地址/页长]
+    页内地址＝逻辑地址 mod 页长
+    物理地址＝块号块长+块内地址+用户区基址
+    1011： 21024+1011+1000＝4059
+    2148： 页号：2    块号：3
+               31024+100+1000＝</code></p>
+</blockquote></article><article><h2>原题编号 1079.md</h2><p>4
+在一个请求分页存储管理的系统中，一个程序的页面走向为6,0,1,2,0,3,0,4,2,3,分别采用最佳置换算法、先进先出置换算法、最近最久未使用算法，完成
+下列要求。设分配给该程序的存储块数M=3,每调进一个新页就发生一次缺页中断。
+完成下表，求缺页中断次数和缺页率
+时刻| 1| 2| 3| 4| 5| 6| 7| 8| 9| 10
+---|---|---|---|---|---|---|---|---|---|---
+访问顺序| 6| 0| 1| 2| 0| 3| 0| 4| 2| 3
+M=3| | | | | | | | | |
+| | | | | | | | |
+| | | | | | | | |
+f| | | | | | | | | |
+- [x]</p>
+<p>知识点:非连续内存分配
+出处:网络
+难度:1</p>
+<blockquote>
+<p>OPT
+时刻| 1| 2| 3| 4| 5| 6| 7| 8| 9| 10
+---|---|---|---|---|---|---|---|---|---|---
+访问顺序| 6| 0| 1| 2| 0| 3| 0| 4| 2| 3
+M=3| 6| 6| 6| 2| 2| 2| 2| 2| 2| 2
+| 0| 0| 0| 0| 0| 0| 4| 4| 4
+| | 1| 1| 1| 3| 3| 3| 3| 3
+f| 1| 2| 3| 4| | 5| | 6| |
+FIFO
+时刻| 1| 2| 3| 4| 5| 6| 7| 8| 9| 10
+---|---|---|---|---|---|---|---|---|---|---
+访问顺序| 6| 0| 1| 2| 0| 3| 0| 4| 2| 3
+M=3| 6| 6| 6| 0| 0| 1| 2| 3| 0| 4
+| 0| 0| 1| 1| 2| 3| 0| 4| 2
+| | 1| 2| 2| 3| 0| 4| 2| 3
+f| 1| 2| 3| 4| | 5| 6| 7| 8| 9
+LRU
+时刻| 1| 2| 3| 4| 5| 6| 7| 8| 9| 10
+---|---|---|---|---|---|---|---|---|---|---
+访问顺序| 6| 0| 1| 2| 0| 3| 0| 4| 2| 3
+M=3| | | 1| 2| 0| 3| 0| 4| 2| 3
+| 0| 0| 1| 2| 0| 3| 0| 4| 2
+6| 6| 6| 0| 1| 2| 2| 3| 0| 4
+f| 1| 2| 3| 4| | 5| | 6| 7| 8</p>
+</blockquote></article><article><h2>原题编号 1080.md</h2><p>4
+假定磁带记录密度为每英寸800字符，每一逻辑记录为160字符，块间隙为0.6英寸。今有1500个逻辑记录需要存储，试计算磁带的利用率？若要使磁带空间利用率不
+少于50%，至少应以多少个逻辑记录为一组？这说明了什么问题？
+- [x]</p>
+<p>知识点:I/O子系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>一个记录占据的长度：160/800＝0.2
+1500个记录占据的长度：(0.2+0.6)1500=1200
+磁带的利用率：0.2/(0.2+0.6)=25%
+一组记录数：0.6/0.2＝3</p>
+</blockquote></article><article><h2>原题编号 1081.md</h2><p>4
+某软盘有40个磁道，磁头从一个磁道移到另一个磁道需要6ms。文件在磁盘上非连续存放，逻辑上相邻数据块的平均距离为13磁道，每块的旋转延迟时间及传输时间分别为
+100ms、25ms，问读取一个100块的文件需要多少时间？如果系统对磁盘进行了整理，让同一个磁盘块尽可能靠拢，从而使逻辑上相邻的数据块的平均距离降为2磁道
+，这时读取一个100块的文件需要多少时间？
+- [x]</p>
+<p>知识点:I/O子系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>磁盘访问时间＝寻道时间＋延迟时间＋传输时间
+整理前：读取一个数据块的时间为：136+100+25＝203ms
+读取一个100块的文件需要：100203＝20300ms
+整理后：100(26+100+25)=13700ms</p>
+</blockquote></article><article><h2>原题编号 1082.md</h2><p>4
+若磁头的当前位置为100磁道，磁头正向磁道号增加的方向移动。现有一磁盘读写请求队列：23、376、205、132、19、61、190、398、29、4、18
+、40。若采用先来先服务、最短寻道时间优先和扫描（电梯调度）算法，试计算平均寻道长度各为多少？
+- [x]</p>
+<p>知识点:I/O子系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>FCFS:133; SSTF:58.3; SCAN:57.7</p>
+</blockquote></article><article><h2>原题编号 1083.md</h2><p>4
+磁盘请求以10、22、20、2、40、6、38柱面的次序到达磁盘驱动器。寻道时每个柱面移动需要6ms，计算以下寻道次序和寻道时间。
+（1）先来先服务
+（2）电梯调度算法（起始向磁道号大的方向移动）
+在所有情况下磁头臂起始都位于柱面20号上。
+- [x]</p>
+<p>知识点:I/O子系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p><code>10、22、20、2、40、6、38
+    FCFS:                （10＋12＋2＋ 18＋ 38＋34＋32）6＝876
+    SCAN:               （2＋16＋2＋ 20＋ 10＋4＋4）6＝348
+                               22、38、40、20、10、6、2</code></p>
+</blockquote></article><article><h2>原题编号 1084.md</h2><p>4
+有一磁盘组共有10个盘面，每个盘面上有100个磁道，每个磁道有16个扇区。假定分配以扇区为单位，若使用位示图管理磁盘空间，问位示图需要占用多少空间？若空闲文
+件目录的每条记录占用5个字节，问什么时候空闲文件目录大于位示图？
+- [x]</p>
+<p>知识点:文件系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p><code>解：扇区总数：1010016＝16000
+          则位示图的位数：16000/8＝2000字节
+          位示图中空闲块数：216&gt;16000  所以要用2字节存储
+         则位示图的大小为：2000+0＝2002字节
+    空闲文件目录的每条记录占用5个字节
+    2002字节可以存放的表目数为：2002/5＝400
+    当空闲文件目录数为400时，空闲文件目录大于位示图</code></p>
+</blockquote></article><article><h2>原题编号 1085.md</h2><p>4
+假定磁盘块的大小为1KB，对于540MB的硬盘，其文件分配表FAT需要占用多少存储空间？当硬盘容量为1.2GB时，FAT需要占用多少空间？
+- [x]</p>
+<p>知识点:文件系统
+出处:网络
+难度:1</p>
+<blockquote>
+<p>硬盘总块数为：540M/1K＝540K个；因为：220&gt;540K，即文件分配表的每个表目为20/8＝2.5字节，则FAT占用：2.5540＝1350K</p>
+</blockquote></article><article><h2>原题编号 1086.md</h2><p>4
+    <code>在一个单道批处理系统中，一组作业的提交时间和运行时间作业
+                     提交时间     运行时间
+        J1             8：00         1.0
+        J2             8：50         0.50
+        J3             9：00         0.20
+        J4             9：10         0.10
+        试计算以下三种作业调度算法的平均周转时间和平均带权周转时间（1）先来先服务 （2）短作业优先  （3）响应比高者优先</code></p>
+<ul>
+<li>[x]</li>
+</ul>
+<p>知识点:处理机调度
+出处:网络
+难度:1</p>
+<blockquote>
+<p><code>（1）先来先服务 平均周转时间＝(1.0+0.67+0.7+0.63)/4=0.75
+    平均带权周转时间＝(1.0+1.34+3.5+6.3)/4=3.035
+    (2)短作业优先
+    作业执行顺序：J1  J3  J4  J2
+    平均周转时间＝（1.0+0.94+0.2+0.13）/4=0.5675
+    平均带权周转时间＝（1.0+1.94+1.0+1.3）=1.31
+    (3)响应比高者优先
+    同（1）</code></p>
+</blockquote></article><article><h2>原题编号 1087.md</h2><p>4
+1）操作系统的微内核结构特征是什么？2）它有什么优点和缺点？3）在微内核结构中，内存管理、进程通信、文件系统、I/O管理这几种操作系统功能中，哪些是放在内核
+中的？哪些是放在用户态的？
+- [x]</p>
+<p>知识点:操作系统概述
+出处:网络
+难度:1</p>
+<blockquote>
+<p>1）只把必要的功能放在内核中；（1分） 2）优点：扩展和移植（1分，写对一个就行）、可靠和安全（1分，写对一个就行）；
+缺点：内核与用户态的切换（1分）性能和进程间通信（1分）性能效率低（1分）； 3）内核功能：内存管理（放在哪都对）（1分）、进程通信（1分）
+应用功能：文件系统（1分）、I/O管理（1分）</p>
+</blockquote></article><article><h2>原题编号 1088.md</h2><p>4
+1）试描述进程执行中利用堆栈实现函数调用和返回的过程。2）请补全下面print_stackframe()函数所缺的代码，以利用函数调用时保存在堆栈中的信息输
+出嵌套调用的函数入口地址和参数信息。
+    ```
+        =============kern-ucore/arch/i386/debug/kdebug.c=============
+        / 
+          print_debuginfo - read and print the stat information for the address @eip,
+          and info.eip_fn_addr should be the first address of the related function.
+          /
+        void
+        print_debuginfo(uintptr_t eip) {
+        ……
+        }
+        static uint32_t read_eip(void) <strong>attribute</strong>((noinline));
+        static uint32_t
+        read_eip(void) {
+        ……
+        }
+        / 
+          print_stackframe - print a list of the saved eip values from the nested 'call'
+          instructions that led to the current point of execution</p>
+<pre><code>      The x86 stack pointer, namely esp, points to the lowest location on the stack
+      that is currently in use. Everything below that location in stack is free. Pushing
+      a value onto the stack will invole decreasing the stack pointer and then writing
+      the value to the place that stack pointer pointes to. And popping a value do the
+      opposite.
+
+      The ebp (base pointer) register, in contrast, is associated with the stack
+      primarily by software convention. On entry to a C function, the function's
+      prologue code normally saves the previous function's base pointer by pushing
+      it onto the stack, and then copies the current esp value into ebp for the duration
+      of the function. If all the functions in a program obey this convention,
+      then at any given point during the program's execution, it is possible to trace
+      back through the stack by following the chain of saved ebp pointers and determining
+      exactly what nested sequence of function calls caused this particular point in the
+      program to be reached. This capability can be particularly useful, for example,
+      when a particular function causes an assert failure or panic because bad arguments
+      were passed to it, but you aren't sure who passed the bad arguments. A stack
+      backtrace lets you find the offending function.
+
+      The inline function read_ebp() can tell us the value of current ebp. And the
+      non-inline function read_eip() is useful, it can read the value of current eip,
+      since while calling this function, read_eip() can read the caller's eip from
+      stack easily.
+
+      In print_debuginfo(), the function debuginfo_eip() can get enough information about
+      calling-chain. Finally print_stackframe() will trace and print them for debugging.
+
+      Note that, the length of ebp-chain is limited. In boot/bootasm.S, before jumping
+      to the kernel entry, the value of ebp has been set to zero, that's the boundary.
+      /
+    void
+    print_stackframe(void) {
+        uint32_t ebp = read_ebp(), eip = read_eip();
+        int i, j;
+        for (i = 0; ebp != 0 &amp;&amp; i &lt; 10; i ++) {
+            kprintf("ebp:0x%08x eip:0x%08x args:", ebp, eip);
+            uint32_t args = (uint32_t ) _--YOUR CODE 1--_;
+            for (j = 0; j &lt; 4; j ++) {
+                kprintf("0x%08x ", args[j]);
+            }
+            kprintf("
+");
+            print_debuginfo(eip - 1);
+            eip = ((uint32_t ) _--YOUR CODE 2--_;
+            ebp = ((uint32_t ) _--YOUR CODE 3--_;
+        }
+    }
+    ```
+</code></pre>
+<ul>
+<li>[x]</li>
+</ul>
+<p>知识点:进程状态与控制
+出处:网络
+难度:1</p>
+<blockquote>
+<p>1）函数调用和返回的过程：
+1.参数压栈；2.函数调用跳转（指令指针（2分）和栈顶指针（2分）压栈（2分））；3.函数执行；4. 函数返回（指令指针和栈顶指针退栈（2分））
+没有指针压退栈，但有参数压退栈的，给1分；
+2）（6分，每空2分）
+    <code>uint32_t args = (uint32_t ) _--YOUR CODE 1--_;
+            uint32_t args = (uint32_t )ebp + 2;
+           eip = ((uint32_t ) _--YOUR CODE 2--_;
+           eip = ((uint32_t )ebp)[1];
+            ebp = ((uint32_t ) _--YOUR CODE 3--_;
+            ebp = ((uint32_t )ebp)[0];</code></p>
+</blockquote></article><article><h2>原题编号 1089.md</h2><p>4
+1）系统调用接口是操作系统内核向用户进程提供操作系统服务的接口。试描述用户进程通过系统调用使用操作系统服务的过程。2）gettime_msec是一个获取当前
+系统时间的系统调用。请补全该系统调用的实现代码。
+    <code>=============libs-user-ucore/ulib.c=============
+        unsigned int
+        gettime_msec(void) {
+            return (unsigned int)sys_gettime();
+        }
+        =============libs-user-ucore/syscall.c=============
+        size_t
+        sys_gettime(void) {
+            return (size_t) _--YOUR CODE 4--_;
+        }
+        =============libs-user-ucore/arch/i386/syscall.c=============
+        #define MAX_ARGS            5
+        uint32_t
+        syscall(int num, ...) {
+            va_list ap;
+            va_start(ap, num);
+            uint32_t a[MAX_ARGS];
+            int i;
+            for (i = 0; i &lt; MAX_ARGS; i ++) {
+                a[i] = va_arg(ap, uint32_t);
+            }
+            va_end(ap);
+            uint32_t ret;
+            asm volatile (
+                "int %1;"
+                : "=a" (ret)
+                : "i" (T_SYSCALL),
+                  "a" (num),
+                  "d" (a[0]),
+                  "c" (a[1]),
+                  "b" (a[2]),
+                  "D" (a[3]),
+                  "S" (a[4])
+                : "cc", "memory");
+            return ret;
+        }
+        =============libs-user-ucore/common/unistd.h=============
+        / syscall number /
+        #define SYS_exit            1
+        #define SYS_fork            2
+        #define SYS_wait            3
+        #define SYS_exec            4
+        #define SYS_clone           5
+        #define SYS_exit_thread     9
+        #define SYS_yield           10
+        #define SYS_sleep           11
+        #define SYS_kill            12
+        #define SYS_gettime         17
+        #define SYS_getpid          18
+        #define SYS_brk             19
+        ……
+        =============kern-ucore/arch/i386/glue-ucore/trap.c=============
+        static void
+        trap_dispatch(struct trapframe tf) {
+            char c;
+            int ret;
+            switch (tf-&gt;tf_trapno) {
+            case T_DEBUG:
+            case T_BRKPT:
+                debug_monitor(tf);
+                break;
+            case T_PGFLT:
+                if ((ret = pgfault_handler(tf)) != 0) {
+                    print_trapframe(tf);
+                    if (pls_read(current) == NULL) {
+                        panic("handle pgfault failed. %e
+    ", ret);
+                    }
+                    else {
+                        if (trap_in_kernel(tf)) {
+                            panic("handle pgfault failed in kernel mode. %e
+    ", ret);
+                        }
+                        kprintf("killed by kernel.
+    ");
+                        do_exit(-E_KILLED);
+                    }
+                }
+                break;
+            case T_SYSCALL:
+                _--YOUR CODE 5--_;
+                break;
+            case IRQ_OFFSET + IRQ_TIMER:
+                ticks ++;
+                assert(pls_read(current) != NULL);
+                run_timer_list();
+                break;
+            case IRQ_OFFSET + IRQ_COM1:
+            case IRQ_OFFSET + IRQ_KBD:
+                if ((c = cons_getc()) == 13) {
+                    debug_monitor(tf);
+                }
+                else {
+                    extern void dev_stdin_write(char c);
+                    dev_stdin_write(c);
+                }
+                break;
+            case IRQ_OFFSET + IRQ_IDE1:
+            case IRQ_OFFSET + IRQ_IDE2:
+                / do nothing /
+                break;
+            default:
+                print_trapframe(tf);
+                if (pls_read(current) != NULL) {
+                    kprintf("unhandled trap.
+    ");
+                    do_exit(-E_KILLED);
+                }
+                panic("unexpected trap in kernel.
+    ");
+            }
+        }
+        void
+        trap(struct trapframe tf) {
+            // used for previous projects
+            if (pls_read(current) == NULL) {
+                trap_dispatch(tf);
+            }
+            else {
+                // keep a trapframe chain in stack
+                struct trapframe otf = pls_read(current)-&gt;tf;
+                pls_read(current)-&gt;tf = tf;
+                bool in_kernel = trap_in_kernel(tf);
+                _--YOUR CODE 6--_;
+                pls_read(current)-&gt;tf = otf;
+                if (!in_kernel) {
+                    may_killed();
+                    if (pls_read(current)-&gt;need_resched) {
+                        schedule();
+                    }
+                }
+            }
+        }
+        =============kern-ucore/arch/i386/syscall/syscall.c=============
+        ……
+        static uint32_t
+        sys_gettime(uint32_t arg[]) {
+            return (int)ticks;
+        }
+        ……
+        static uint32_t (syscalls[])(uint32_t arg[]) = {
+            [SYS_exit]              sys_exit,
+            [SYS_fork]              sys_fork,
+            [SYS_wait]              sys_wait,
+            [SYS_exec]              sys_exec,
+            [SYS_clone]             sys_clone,
+            [SYS_exit_thread]       sys_exit_thread,
+            [SYS_yield]             sys_yield,
+            [SYS_kill]              sys_kill,
+            [SYS_sleep]             sys_sleep,
+            [SYS_gettime]           _--YOUR CODE 7--_,
+            [SYS_getpid]            sys_getpid,
+        ……
+        };
+        #define NUM_SYSCALLS        ((sizeof(syscalls)) / (sizeof(syscalls[0])))
+        void
+        syscall(void) {
+            struct trapframe tf = pls_read(current)-&gt;tf;
+            uint32_t arg[5];
+            int num = tf-&gt;tf_regs.reg_eax;
+            if (num &gt;= 0 &amp;&amp; num &lt; NUM_SYSCALLS) {
+                if (syscalls[num] != NULL) {
+                    arg[0] = tf-&gt;tf_regs.reg_edx;
+                    arg[1] = tf-&gt;tf_regs.reg_ecx;
+                    arg[2] = tf-&gt;tf_regs.reg_ebx;
+                    arg[3] = tf-&gt;tf_regs.reg_edi;
+                    arg[4] = tf-&gt;tf_regs.reg_esi;
+                    tf-&gt;tf_regs.reg_eax = _--YOUR CODE 8--_;
+                    return ;
+                }
+            }
+            print_trapframe(tf);
+            panic("undefined syscall %d, pid = %d, name = %s.
+    ",
+                    num, pls_read(current)-&gt;pid, pls_read(current)-&gt;name);
+        }</code></p>
+<ul>
+<li>[x]</li>
+</ul>
+<p>知识点:中断、异常与系统调用
+出处:网络
+难度:1</p>
+<blockquote>
+<p>1）系统调用的过程：（8分，每个关键词1分）
+1.准备参数和系统调用号；2. 执行系统中断；3. CPU响应中断，并依据中断号找到系统调用处理例程；4.
+系统调用处理例程依据系统调用号找到对应系统调用实现代码；5.获取系统调用参数；6.
+执行系统调用功能7.准备返回结果；8.执行中断返回到用户态；9.获取返回结果；
+2）（10分，每个空2分）
+    <code>return (size_t) _--YOUR CODE 4--_;
+        return (size_t)syscall(SYS_gettime);//必须有参数
+            _--YOUR CODE 5--_;
+    syscall();//不能有参数
+            _--YOUR CODE 6--_;
+    trap_dispatch(tf);
+        [SYS_gettime]           _--YOUR CODE 7--_,
+    [SYS_gettime]           sys_gettime,
+                tf-&gt;tf_regs.reg_eax = _--YOUR CODE 8--_;
+    tf-&gt;tf_regs.reg_eax = syscalls[num](arg);</code></p>
+</blockquote></article><article><h2>原题编号 1091.md</h2><p>4
+1）试用图示描述32位X86系统在采用4KB页面大小时的页表结构。2）在采用4KB页面大小的32位X86的ucore虚拟存储系统中，进程页面的起始地址由宏V
+PT确定。
+    <code>#define VPT                 0xFAC00000</code>
+请计算：2a)页目录（PDE）在虚拟地址空间中的起始地址；2b)虚拟地址0X87654321对应的页目录项和页表项的虚拟地址。
+- [x]</p>
+<p>知识点:虚拟内存管理实验
+出处:网络
+难度:1</p>
+<blockquote>
+<p>1）（7分）地址划分：10＋10＋12（3分）
+每个页表项占4字节（2分），每页1024项（2分）
+2a）（9分）每个地址3分，每个地址中的三段，每段1分；（二进制对了，就给全分）
+    <code>FAC0 0000
+    _1111 1010 11_00 0000 0000 0000 0000 0000
+    _1111 1010 11_ 11 11 10 10 11 _11 11 10 10 11_ 00
+    FAFE B_FAC_
+    2b）
+    87654321
+    _1000 0111 01_10 0101 0100 0011 0010 0001
+    PDE:
+    _1111 1010 11_ 11 11 10 10 11 _1000 0111 01_ 00
+    FAFE B874
+    PTE:
+    _1111 1010 11_ _10 00 01 11 01_ 10 0101 0100 00
+    FAE1 D950</code></p>
+</blockquote></article><article><h2>原题编号 1092.md</h2><p>4
+1）试描述ucore的进程创建系统调用fork（）的基本过程。2）请补全fork系统调用的实现代码。
+    <code>=============kern-ucore/process/proc.c=============
+        // get_pid - alloc a unique pid for process
+        static int
+        get_pid(void) {
+        ……
+        }
+        ……
+        int
+        do_fork(uint32_t clone_flags, uintptr_t stack, struct trapframe tf) {
+            int ret = -E_NO_FREE_PROC;
+            struct proc_struct proc;
+            if (nr_process &gt;= MAX_PROCESS) {
+                goto fork_out;
+            }
+            ret = -E_NO_MEM;
+            if ((proc = alloc_proc()) == NULL) {
+                goto fork_out;
+            }
+            proc-&gt;parent = _--YOUR CODE 13--_;
+            list_init(&amp;(proc-&gt;thread_group));
+            assert(current-&gt;wait_state == 0);
+            assert(current-&gt;time_slice &gt;= 0);
+            proc-&gt;time_slice = current-&gt;time_slice / 2;
+            current-&gt;time_slice -= proc-&gt;time_slice;
+            if (setup_kstack(proc) != 0) {
+                goto bad_fork_cleanup_proc;
+            }
+            if (copy_sem(clone_flags, proc) != 0) {
+                goto bad_fork_cleanup_kstack;
+            }
+            if (copy_fs(clone_flags, proc) != 0) {
+                goto bad_fork_cleanup_sem;
+            }
+            if (copy_mm(clone_flags, proc) != 0) {
+                goto bad_fork_cleanup_fs;
+            }
+            if (copy_thread(clone_flags, proc, stack, tf) != 0) {
+                goto bad_fork_cleanup_sem;
+            }
+            bool intr_flag;
+            local_intr_save(intr_flag);
+            {
+                proc-&gt;pid = _--YOUR CODE 14--_;
+                hash_proc(proc);
+                set_links(proc);
+                if (clone_flags &amp; CLONE_THREAD) {
+                    list_add_before(&amp;(current-&gt;thread_group), &amp;(proc-&gt;thread_group));
+                }
+            }
+            local_intr_restore(intr_flag);
+            wakeup_proc(proc);
+            ret = _--YOUR CODE 15--_;
+        fork_out:
+            return ret;
+        bad_fork_cleanup_fs:
+            put_fs(proc);
+        bad_fork_cleanup_sem:
+            put_sem_queue(proc);
+        bad_fork_cleanup_kstack:
+            put_kstack(proc);
+        bad_fork_cleanup_proc:
+            kfree(proc);
+            goto fork_out;
+        }
+        =============kern-ucore/arch/i386/process/proc.c=============
+        // forkret -- the first kernel entry point of a new thread/process
+        // NOTE: the addr of forkret is setted in copy_thread function
+        //       after switch_to, the current proc will execute here.
+        static void
+        forkret(void) {
+            forkrets(pls_read(current)-&gt;tf);
+        }
+        ……
+        // copy_thread - setup the trapframe on the  process's kernel stack top and
+        //             - setup the kernel entry point and stack of process
+        int
+        copy_thread(uint32_t clone_flags, struct proc_struct proc,
+                    uintptr_t esp, struct trapframe tf) {
+            proc-&gt;tf = (struct trapframe )(proc-&gt;kstack + KSTACKSIZE) - 1;
+            (proc-&gt;tf) = tf;
+            proc-&gt;tf-&gt;tf_regs.reg_eax = 0;
+            proc-&gt;tf-&gt;tf_esp = esp;
+            proc-&gt;tf-&gt;tf_eflags |= FL_IF;
+            proc-&gt;context.eip = (uintptr_t) _--YOUR CODE 16--_;
+            proc-&gt;context.esp = (uintptr_t)(proc-&gt;tf);
+            return 0;
+        }</code></p>
+<ul>
+<li>[x]</li>
+</ul>
+<p>知识点:进程状态与控制
+出处:网络
+难度:1</p>
+<blockquote>
+<p>1）fork()系统调用的执行过程： 进程通过调用fork（）进入内核，在内核完成子进程的复制（2分）后，放入就绪队列；父进程返回子进程的标识（2分）；子进
+程在调度执行时返回用户态，返回值为0（2分），从fork（）后的指令开始子进程的执行（1分）； 2）
+    <code>proc-&gt;parent = _--YOUR CODE 13--_;
+     proc-&gt;parent = current; （1分）
+            proc-&gt;pid = _--YOUR CODE 14--_;
+    proc-&gt;pid = get_pid();//分配新标识（2分）
+        ret = _--YOUR CODE 15--_;
+       ret = proc-&gt;pid;//返回子进程标识；（2分）
+        proc-&gt;context.eip = (uintptr_t) _--YOUR CODE 16--_;
+    proc-&gt;context.rip = (uintptr_t)forkret;//IP指向forkret （2分）</code></p>
+</blockquote></article><article><h2>原题编号 1094.md</h2><p>4
+在管道通信机制中,用信号量描述读进程和写进程访问管道文件的过程,假设管 道文件大小为10KB.
+- [x]</p>
+<p>知识点:实验环境准备实验
+出处:网络
+难度:1</p>
+<blockquote>
+<p>UNIX系统中,利用一个打开的共享文件来连接两个相互通信的进程,这个共享文 件叫管道.作为管道输入的发送进程,以字符流的形式将信息送入管道,而作为管道
+输出的接收进程,从管道中获取信息.管道通信机制要提供三方面的协调能力:(1)互 斥.当一个进程对管道进行读/写操作时,另一个进程必须等待.(2)
+同步.当写进程 把数据写入管道后便去睡眠等待,直到输出进程取走数据后唤醒它.若一次写入的数据
+超过缓冲区剩余空间的大小,当缓冲区满时,写进程必须阻塞,并唤醒读进程。(3)对 方是否存在.只有确定对方存在时,才能够进行通信.本题只需要考虑互斥,同步问
+题。由于只有一对进程访问管道,因此不需要设置互斥信号量,只要设置两个同步信号 量empty,full.分别表示管道可写和可读.
+    <code>begin
+    pipe:array[09] of kilobytes;
+    ts=10,length,in=0,out=0:integer;
+    empty,full:semaphore=1,0;
+    cobegin
+    process PipeWriter
+      begin
+      repeat
+      产生数据;
+      p(empty);
+      length = data length;
+      while(length&gt;0 and ts&gt;0)
+      begin
+       pipe[in] = data of 1KB;
+       in = (in+1) mod n;
+       ts = ts-1;
+       length = length - 1;
+      end
+      v(full);
+      end
+    process Consumer
+      begin
+      repeat;
+      p(full);
+      从缓冲区取出一件物品;
+      out = (out+1) mod n;
+      ts = ts +1;
+      v(empty);
+      end
+    coend
+    end</code></p>
+</blockquote></article><article><h2>原题编号 1095.md</h2><p>4
+桌上有一空盘,允许存放一只水果。爸爸可向盘中放苹果,也可向盘中放桔子,儿 子专等吃盘中的桔子,女儿专等吃盘中的苹果。规定当盘空时一次只能放一只水果供
+吃者取用,请用P、V原语实现爸爸、儿子、女儿三个并发进程的同步
+- [x]</p>
+<p>知识点:实验环境准备实验
+出处:网络
+难度:1</p>
+<blockquote>
+<p>在本题中,爸爸、儿子、女儿共用一个盘子,盘中一次只能放一个水果。当盘子为 空时,爸爸可将一个水果放入果盘中。若放入果盘中的是桔子,则允许儿子吃,女儿必
+须等待;若放入果盘中的是苹果,则允许女儿吃,儿子必须等待。本题实际上是生产 者-消费者问题的一种变形。这里,生产者放入缓冲区的产品有两类,消费者也有两类,
+每类消费者只消费其中固定的一类产品。
+在本题中,应设置三个信号量S、So、Sa,信号量S表示盘子是否为空,其初值为l;
+信号量So表示盘中是否有桔子,其初值为0;信号量Sa表示盘中是否有苹果,其初值为0。 同步描述如下:
+    <code>S=1; Sa=0; So=0;
+    cobegin
+     Procedure father;
+     Procedure son;
+     Procedure daughter;
+    coend
+    Procedure father:
+      begin
+      while(TRUE)
+      begin
+      P(S);
+      将水果放入盘中;
+      if(放入的是桔子)
+      V(So);
+      else
+      V(Sa);
+      end
+      end
+    Procedure son:
+      begin
+      while(TRUE)
+      begin
+      P(So);
+      从盘中取出桔子;
+      V(S);
+      吃桔子;
+      end
+      end
+    Procedure daughter:
+      begin
+      while(TRUE)
+      begin
+      P(Sa);
+      从盘中取出苹果;
+      V(S);
+      吃苹果;
+      end
+    end</code></p>
+</blockquote></article><article><h2>原题编号 1096.md</h2><p>4
+在南开大学至天津大学间有一条弯曲的路,每次只允许一辆自行车通过,但中间
+有小的安全岛M(同时允许两辆车),可供两辆车在已进入两端小车错车,设计算法并使用P,V实现。
+- [x]</p>
+<p>知识点:实验环境准备实验
+出处:网络
+难度:1</p>
+<blockquote>
+<p>由于安全岛M仅仅允许两辆车停留,本应该作为临界资源而要设置信号量, 但根据 题意,任意时刻进入安全岛的车不会超过两辆(两个方向最多各有一辆), 因此,不需要
+为M设置信号量,在路口s和路口t都需要设置信号量,以控制来自两个方向的车对路口资
+源的争夺.这两个信号量的初值都是1.此外,由于从s到t的一段路只允许一辆车通过,所
+以还需要设置另外的信号量用于控制,由于M的存在,可以为两端的小路分别设置一个互 斥信号量.
+    <code>var T2N, N2T,L,M,K:semaphore;
+    T2N:=1;
+    N2T:=1;
+    L:=1;
+    K:=1;
+    M:=2;
+    cobegin
+      Procedure Bike T2N
+      begin
+        p(T2N);
+        p(L);
+          go T to L;
+        p(M);
+          go into  M;
+        V(L);
+        P(k);
+         go K to s;
+        V(M);
+        V(k);
+        V(T2N);
+      end
+      Procedure Bike N2T
+      begin
+        P(N2T);
+        p(k);
+         go v to k;
+        p(M);
+          go into M;
+        V(k);
+        P(L);
+          go L to T;
+        V(M);
+        V(L);
+        V(N2T);
+      end
+    coend</code></p>
+</blockquote></article><script>document.querySelector("#q").oninput=function(){document.querySelectorAll("article").forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(this.value.toLowerCase()))}</script></html>
